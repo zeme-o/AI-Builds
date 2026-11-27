@@ -187,3 +187,8 @@ tr.flag td { background: var(--urgent-soft); }
   .item .open { grid-column: 1; justify-self: start; padding-left: 0; }
   .item .icon-btn { grid-row: 1; grid-column: 2; }
 }
+
+/* Pull from claude.ai */
+.head-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.pull-status { margin: -4px 0 12px; font-size: .9rem; }
+.pull-status.is-ok { color: var(--ok); }

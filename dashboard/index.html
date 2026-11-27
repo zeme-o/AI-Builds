@@ -26,8 +26,12 @@
         <h1>Overview</h1>
         <p id="checked">What needs your attention across your apps.</p>
       </div>
-      <button type="button" class="btn" id="refresh" hidden>Refresh</button>
+      <div class="head-actions">
+        <a class="btn primary" id="pull" href="#" target="_blank" rel="noopener noreferrer" hidden title="Opens the AI-Builds Push page on claude.ai in a new tab">Pull from claude.ai</a>
+        <button type="button" class="btn" id="refresh" hidden>Refresh</button>
+      </div>
     </div>
+    <p class="pull-status muted" id="pull-status" role="status" aria-live="polite" hidden></p>
 
     <div id="connect-box" hidden></div>
 

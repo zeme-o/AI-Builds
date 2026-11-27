@@ -183,11 +183,47 @@
     renderAll();
   }
 
+  // ---------- Pull from claude.ai ----------
+  // The browser can't read claude.ai data, so "Pull" opens the AI-Builds Push page on claude.ai in a
+  // new tab (you start the push there). Meanwhile this page re-checks GitHub every 30 s for up to
+  // 10 minutes and reloads everything as soon as a new "sync from claude.ai" commit lands.
+  let pullTimer = null;
+  function pullStatus(text, ok) {
+    const el = $('pull-status');
+    el.hidden = !text; el.textContent = text || '';
+    el.classList.toggle('is-ok', !!ok);
+  }
+  function watchForPush() {
+    if (!connected()) { pullStatus('Start the push on claude.ai, then connect here to see the new data.'); return; }
+    clearInterval(pullTimer);
+    const since = lastSync instanceof Date ? lastSync.getTime() : 0;
+    const until = Date.now() + 10 * 60e3;
+    pullStatus('Waiting for the push from claude.ai… start it in the tab that just opened.');
+    pullTimer = setInterval(async () => {
+      if (Date.now() > until) {
+        clearInterval(pullTimer);
+        pullStatus('No new push arrived in 10 minutes. If claude.ai had no changes, nothing new is saved; press Refresh to check again.');
+        return;
+      }
+      try {
+        const list = await AIB.commits(10);
+        const c = list.find((x) => /^sync from claude\.ai/.test(x.commit.message || ''));
+        if (c && new Date(c.commit.author.date).getTime() > since) {
+          clearInterval(pullTimer);
+          await runChecks();
+          pullStatus('Pulled the latest claude.ai changes (' + fmtTime(new Date(c.commit.author.date)) + ').', true);
+        }
+      } catch { /* network blip: try again on the next tick */ }
+    }, 30e3);
+  }
+  $('pull').addEventListener('click', watchForPush);
+
   $('refresh').addEventListener('click', runChecks);
   fetch('./data/site.json', { cache: 'no-store' })
     .then((r) => r.json())
     .then((site) => {
       SITE = site;
+      if (/^https:\/\/claude\.ai\//.test(site.pushUrl || '')) { $('pull').href = site.pushUrl; $('pull').hidden = false; }
       renderAll();
       if (connected()) runChecks();
       document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && connected()) runChecks(); });

@@ -39,6 +39,10 @@ A scheduled Claude task runs every day at 5:42 am (Eastern). It exports the clau
 changed there into the data repo (see `tools/sync_claude.py` in `ai-builds-data`). It can also be started from the
 **AI-Builds Push** page on claude.ai.
 
+**Pull from claude.ai** (Overview page) opens that Push page in a new tab (URL in `data/site.json` → `pushUrl`).
+Start the push there; the Overview re-checks GitHub every 30 seconds for up to 10 minutes and reloads as soon
+as a new `sync from claude.ai` commit arrives. A push with no changes makes no commit, so nothing new appears.
+
 ## Writing app code
 `apps/writing/index.html` is generated from Prompt Desk on claude.ai by `tools/port_writing.py`, then
 `tools/csp.py`. Don't edit it by hand: the next push overwrites it. The daily push (and **Save & push** in
