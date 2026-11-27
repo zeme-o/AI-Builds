@@ -173,6 +173,11 @@
       try { RESULTS[p.id] = CHECKS[p.id] ? CHECKS[p.id](await AIB.readApp(p.id)) : { notes: [] }; }
       catch (e) { RESULTS[p.id] = { error: (e && e.message) || 'unknown error', notes: [] }; }
     });
+    // The Push page link is private: it lives in apps/site.json in the private data repo.
+    tasks.push(AIB.readApp('site').then((cfg) => {
+      const url = cfg && cfg.pushUrl;
+      if (/^https:\/\/claude\.ai\/[\w\/-]+$/.test(url || '')) { $('pull').href = url; $('pull').hidden = false; }
+    }).catch(() => {}));
     tasks.push(AIB.commits(30).then((list) => {
       const c = list.find((x) => /^sync from claude\.ai/.test(x.commit.message || ''));
       lastSync = c ? new Date(c.commit.author.date) : null;
@@ -185,7 +190,7 @@
 
   // ---------- Pull from claude.ai ----------
   // The browser can't read claude.ai data, so "Pull" opens the AI-Builds Push page on claude.ai in a
-  // new tab (you start the push there). Meanwhile this page re-checks GitHub every 30 s for up to
+  // new tab (link read from the private data repo, so it's shown only once connected) (you start the push there). Meanwhile this page re-checks GitHub every 30 s for up to
   // 10 minutes and reloads everything as soon as a new "sync from claude.ai" commit lands.
   let pullTimer = null;
   function pullStatus(text, ok) {
@@ -223,7 +228,6 @@
     .then((r) => r.json())
     .then((site) => {
       SITE = site;
-      if (/^https:\/\/claude\.ai\//.test(site.pushUrl || '')) { $('pull').href = site.pushUrl; $('pull').hidden = false; }
       renderAll();
       if (connected()) runChecks();
       document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && connected()) runChecks(); });

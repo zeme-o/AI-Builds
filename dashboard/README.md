@@ -39,7 +39,8 @@ A scheduled Claude task runs every day at 5:42 am (Eastern). It exports the clau
 changed there into the data repo (see `tools/sync_claude.py` in `ai-builds-data`). It can also be started from the
 **AI-Builds Push** page on claude.ai.
 
-**Pull from claude.ai** (Overview page) opens that Push page in a new tab (URL in `data/site.json` → `pushUrl`).
+**Pull from claude.ai** (Overview page) opens that Push page in a new tab. Its link is private: it's read from `apps/site.json` (`pushUrl`)
+in the private data repo, so the button appears only once your data is connected.
 Start the push there; the Overview re-checks GitHub every 30 seconds for up to 10 minutes and reloads as soon
 as a new `sync from claude.ai` commit arrives. A push with no changes makes no commit, so nothing new appears.
 

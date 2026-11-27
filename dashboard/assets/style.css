@@ -192,3 +192,4 @@ tr.flag td { background: var(--urgent-soft); }
 .head-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .pull-status { margin: -4px 0 12px; font-size: .9rem; }
 .pull-status.is-ok { color: var(--ok); }
+.btn[hidden] { display: none; }
