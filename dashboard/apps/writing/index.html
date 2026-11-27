@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-YsW5aZkHQfAQYzF0p5B/OLCAdBLl2o4ZGdP2l3WdB+s='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-tvgIvZE0evkq7yQbJhWnz31Zsi7J7Kgdn0T2R5rHpe8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <script src="../../shared/aib-store.js" data-app="writing" data-home="../../" data-title="Writing"></script>
@@ -409,6 +409,11 @@ details.add summary{cursor:pointer;font-weight:500}
 .mbox .actions{justify-content:flex-end}
 .hist{border:1px solid var(--rule);border-radius:var(--r);padding:10px 12px;margin-bottom:8px;font-size:14px;background:var(--paper)}
 
+/* option buttons, paused prompt */
+.cbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.cbtns .go{margin-top:0;flex:1}
+.btn.pz:disabled{opacity:1;background:var(--pencil-soft);color:var(--pencil);border-color:transparent}
+
 /* history, push dialog */
 .vpage{font-family:var(--font-body);font-size:15px;line-height:1.6;border:1px solid var(--rule);border-radius:var(--r);padding:16px 18px;background:var(--paper);max-height:60vh;overflow:auto}
 .vpage h1{font-family:var(--font-display);font-size:22px;margin:0 0 10px}
@@ -571,6 +576,7 @@ details.form .spec h3{display:none}
       <div id="optBox"></div>
     </section>
 
+    <section class="drafts" id="pausedBox" aria-labelledby="pausedH" hidden></section>
     <section class="drafts" aria-labelledby="draftsH">
       <h2 id="draftsH">Your drafts</h2>
       <div class="dlist" id="draftList"><div class="hint">Loading your drafts…</div></div>
@@ -786,11 +792,14 @@ const localStore = {
   async del(id){ const o=this._all(); delete o[id]; this._save(o); },
   async archList(){ try { return JSON.parse(localStorage.getItem("promptdesk.archive")||"[]"); } catch { return []; } },
   async archPut(a){ const l = (await this.archList()).filter(x => x.id !== a.id); l.unshift(a); try { localStorage.setItem("promptdesk.archive", JSON.stringify(l.slice(0,200))); } catch {} },
-  async archDel(id){ const l = (await this.archList()).filter(x => x.id !== id); try { localStorage.setItem("promptdesk.archive", JSON.stringify(l)); } catch {} }
+  async archDel(id){ const l = (await this.archList()).filter(x => x.id !== id); try { localStorage.setItem("promptdesk.archive", JSON.stringify(l)); } catch {} },
+  async pausedGet(){ try { return JSON.parse(localStorage.getItem("promptdesk.paused") || "null"); } catch { return null; } },
+  async pausedSet(p){ try { p ? localStorage.setItem("promptdesk.paused", JSON.stringify(p)) : localStorage.removeItem("promptdesk.paused"); } catch {} }
 };
 function dbStore(db, userId){
   const col = db.collection("data/users/" + userId);
   const arch = db.doc("data/users/" + userId + "/meta").collection("archive");
+  const paused = db.doc("data/users/" + userId + "/meta").collection("paused").doc("slot");
   return {
     async list(){ const s = await col.orderBy("updatedAt","desc").limit(30).get(); return s.docs.map(d=>d.data()).filter(Boolean); },
     async get(id){ const s = await col.doc(id).get(); return s.exists ? JSON.parse(JSON.stringify(s.data())) : null; },
@@ -798,7 +807,9 @@ function dbStore(db, userId){
     async del(id){ await col.doc(id).delete(); },
     async archList(){ const s = await arch.orderBy("archivedAt","desc").limit(200).get(); return s.docs.map(d=>d.data()).filter(Boolean); },
     async archPut(a){ await arch.doc(a.id).set(JSON.parse(JSON.stringify(a))); },
-    async archDel(id){ await arch.doc(id).delete(); }
+    async archDel(id){ await arch.doc(id).delete(); },
+    async pausedGet(){ const s = await paused.get(); return s.exists ? JSON.parse(JSON.stringify(s.data())) : null; },
+    async pausedSet(p){ if (p) await paused.set(JSON.parse(JSON.stringify(p))); else await paused.delete(); }
   };
 }
 store = localStore;
@@ -914,11 +925,48 @@ function renderOptions(){
       <p class="why"><b>Angle:</b> ${esc(p.angle)}</p>
       <p class="why"><b>Why now:</b> ${esc(p.whyNow)}</p>
       <p class="why"><b>Format:</b> ${esc(CATS[p.category].structure.map(s=>s[0]).join(" → "))}. ${esc(CITE_STYLES[CATS[p.category].cite])} citations; target <span class="num">${Number(p.wordTarget)||CATS[p.category].range[0]}</span> words.</p>
-      <button class="btn primary go" data-i="${i}">Start writing</button>
+      <div class="cbtns"><button class="btn primary go" data-i="${i}">Start writing</button>
+      <button class="btn pz" data-pause="${i}" ${pausedPrompt && pausedPrompt.prompt === p.prompt ? "disabled" : ""} title="Keep this prompt for later. Its countdown starts only when you start writing it.">${pausedPrompt && pausedPrompt.prompt === p.prompt ? "Paused" : "Pause for later"}</button></div>
     </article>`).join("")}</div>
     <div class="actions" style="margin-top:12px"><button class="btn small" id="rerollBtn">Get 3 new prompts</button><span class="hint">Hot topics come from Claude's training data and may be out of date. Check that an issue is still current before you publish.</span></div>`;
   $("#rerollBtn").onclick = generate;
   $$("#optBox .go").forEach(b => b.onclick = () => startDraft(ui.options[+b.dataset.i]));
+  $$("#optBox [data-pause]").forEach(b => b.onclick = () => {
+    const p = ui.options[+b.dataset.pause];
+    if (pausedPrompt && pausedPrompt.prompt !== p.prompt && !b.dataset.armed){
+      b.dataset.armed = "1"; b.textContent = "Replace paused prompt?";
+      setTimeout(() => { if (b.isConnected && b.dataset.armed){ delete b.dataset.armed; b.textContent = "Pause for later"; } }, 4000);
+      return;
+    }
+    pausePrompt(p);
+  });
+}
+
+/* ---------- paused prompt: keep one prompt for later; its clock starts when you start it ---------- */
+let pausedPrompt = null;
+async function loadPaused(){ try { pausedPrompt = await store.pausedGet(); } catch { pausedPrompt = null; } renderPaused(); }
+async function pausePrompt(p){
+  pausedPrompt = { ...p, pausedAt: Date.now() };
+  try { await store.pausedSet(pausedPrompt); } catch { toast("Couldn't save the paused prompt. Try again."); return; }
+  renderPaused(); renderOptions();
+  toast("Prompt paused. Start it from Paused prompt when you're ready.");
+}
+async function clearPaused(){ pausedPrompt = null; try { await store.pausedSet(null); } catch {} renderPaused(); renderOptions(); }
+function renderPaused(){
+  const box = $("#pausedBox"); if (!box) return;
+  const p = pausedPrompt;
+  if (!p){ box.innerHTML = ""; box.hidden = true; return; }
+  box.hidden = false;
+  const lock = promptLock();
+  box.innerHTML = `<h2 id="pausedH">Paused prompt</h2>
+    <div class="drow" style="align-items:flex-start">
+      <div class="t"><b>${esc(p.title || "Prompt")}</b><span>${esc(CATS[p.category]?.name || "")} · ${p.inputs?.mode === "hot" ? "hot topic" : "random topic"} · paused ${new Date(p.pausedAt).toLocaleDateString([], {month:"short", day:"numeric"})} · no countdown until you start</span>
+      <p class="q" style="margin:6px 0 0;font-family:var(--font-body);font-size:15px">${esc(p.prompt)}</p></div>
+      <div class="abtns"><button class="btn small primary" id="pzStart" ${lock ? "disabled" : ""} title="${lock ? esc(lock) : "Start the 72-hour countdown on this prompt"}">Start writing</button>
+      <button class="btn small ghost danger" id="pzDrop">Remove</button></div>
+    </div>`;
+  $("#pzStart").onclick = () => { const q = pausedPrompt; if (promptLock()){ toast(promptLock()); return; } clearPaused(); startDraft(q); };
+  $("#pzDrop").onclick = e => armed(e.currentTarget, clearPaused);
 }
 /* ---------- drafts list + archive ---------- */
 let drafts = {};   // id -> draft (as last loaded/saved)
@@ -953,6 +1001,7 @@ async function renderDrafts(){
   $$("[data-open]").forEach(b => b.onclick = () => openDraft(b.dataset.open));
   $$("#draftList [data-act]").forEach(b => b.onclick = () => b.dataset.act === "reopen" ? reopenDraft(getD(b.dataset.id)) : armed(b, () => act(b.dataset.act, getD(b.dataset.id))));
   renderArchive();
+  loadPaused();
   applyLocks();
 }
 // Two-step confirm for destructive buttons (the page can't use confirm()).
@@ -1058,7 +1107,8 @@ function persist(d){ if (draft && draft.id === d.id) scheduleSave(); else { draf
 // One-time reset (requested Nov 14): every draft that isn't complete restarts all its clocks from this moment.
 const TIMER_RESET = Date.parse("2026-11-14T22:44:00Z");
 function resetClocks(d){
-  if (d.complete || (d.timerReset || 0) >= TIMER_RESET) return false;
+  // Only drafts created before the reset moment. (Bug fixed Nov 27: new drafts were backdated to Nov 14 and deleted.)
+  if (d.complete || (d.timerReset || 0) >= TIMER_RESET || (d.createdAt || 0) >= TIMER_RESET) return false;
   Object.assign(d, { startAt:TIMER_RESET, deadline:TIMER_RESET + H72, arch:null, finishing:null, closed:false, earned12:false, used12:false, used36:false, timerReset:TIMER_RESET });
   return true;
 }
@@ -1215,7 +1265,7 @@ function applyLocks(){
   const now = Date.now(), pl = promptLock(now);
   $("#lockBanner").hidden = !pl; $("#lockBanner").textContent = pl;
   $("#genBtn").disabled = !sampleFn || !!pl || ui.generating;
-  $$("#optBox .go, [data-reopen]").forEach(b => b.disabled = !!pl);
+  $$("#optBox .go, [data-reopen], #pzStart").forEach(b => b.disabled = !!pl);
   if (draft){
     const L = lockInfo(draft, now), ro = !!(L.locked || L.readOnly || reviewOn);
     if ($("#editor").isContentEditable === ro) $("#editor").contentEditable = ro ? "false" : "true";
@@ -1387,7 +1437,7 @@ function startDraft(p){
   const c = CATS[p.category];
   const head = p.workingHeadline || p.title || "Untitled";
   draft = { id:uid(), category:p.category, prompt:p, inputs:p.inputs, citeStyle:c.cite, citations:[],
-    html:`<h1>${esc(head)}</h1><p><br></p>`, research:null, notes:null, notesAt:null, createdAt:Date.now(), startAt:Date.now(), updatedAt:Date.now(), deadline:Date.now()+H72, words:0 };
+    html:`<h1>${esc(head)}</h1><p><br></p>`, research:null, notes:null, notesAt:null, createdAt:Date.now(), startAt:Date.now(), updatedAt:Date.now(), deadline:Date.now()+H72, timerReset:Date.now(), words:0 };
   loadWorkspace();
   saveNow();
   runArt();
