@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-wLRQ9fpg/8sGzOMETNtnfD6YoS/QdVkZE6fLFBfTnQ0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-YsW5aZkHQfAQYzF0p5B/OLCAdBLl2o4ZGdP2l3WdB+s='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <script src="../../shared/aib-store.js" data-app="writing" data-home="../../" data-title="Writing"></script>
@@ -409,6 +409,57 @@ details.add summary{cursor:pointer;font-weight:500}
 .mbox .actions{justify-content:flex-end}
 .hist{border:1px solid var(--rule);border-radius:var(--r);padding:10px 12px;margin-bottom:8px;font-size:14px;background:var(--paper)}
 
+/* history, push dialog */
+.vpage{font-family:var(--font-body);font-size:15px;line-height:1.6;border:1px solid var(--rule);border-radius:var(--r);padding:16px 18px;background:var(--paper);max-height:60vh;overflow:auto}
+.vpage h1{font-family:var(--font-display);font-size:22px;margin:0 0 10px}
+.vpage h2{font-family:var(--font-display);font-size:18px}
+.vpage p{margin:0 0 10px}
+.vpage .sb{display:none}
+.steps2{margin:0 0 14px;padding-left:20px;font-size:14px}
+.steps2 li{margin-bottom:6px}
+.steps2 code{font-size:12px;background:var(--paper);padding:2px 4px;border-radius:4px;word-break:break-word}
+.tab[hidden]{display:none}
+a.btn{text-decoration:none}
+
+/* review mode */
+.reviewbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 20px;background:var(--pencil-soft);color:var(--pencil);border-bottom:1px solid var(--rule);font-size:13px}
+.reviewbar b{font-size:14px}
+.reviewbar span{color:var(--ink)}
+.reviewbar .grow{flex:1}
+.reviewbar[hidden]{display:none}
+.tb.rvb{background:var(--pencil);color:#fff;font-weight:600;border-radius:999px;padding:4px 12px}
+.sug{position:relative;white-space:normal;border-radius:3px;background:var(--pencil-soft);padding:1px 2px;cursor:help}
+.sug del{color:var(--cut);text-decoration:line-through;text-decoration-thickness:1.5px;background:var(--cut-soft)}
+.sug ins{color:var(--keep);text-decoration:underline;text-decoration-thickness:1.5px;background:var(--keep-soft);margin-left:2px}
+.sug .sb{display:inline-flex;gap:2px;margin-left:4px;vertical-align:middle}
+.sug .sb button{border:1px solid var(--rule);background:var(--surface);border-radius:999px;width:22px;height:22px;display:inline-grid;place-items:center;cursor:pointer;font-size:12px;line-height:1;padding:0;font-family:var(--font-ui)}
+.sug .sb .acc{color:var(--keep)} .sug .sb .acc .ic{width:13px;height:13px}
+.sug .sb .dec{color:var(--cut)}
+.sug .sb button:hover{background:var(--paper)}
+
+.whys{margin:10px 0 0;padding-left:18px;font-size:13px}
+.whys li{margin-bottom:6px}
+.whys .src{display:block}
+
+/* notes: finished box, typos */
+.donebox{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--rule);border-radius:var(--r);padding:10px 12px;margin-bottom:14px;cursor:pointer;background:var(--paper)}
+.donebox input{width:18px;height:18px;margin-top:2px;accent-color:var(--keep)}
+.donebox span{display:flex;flex-direction:column}
+.donebox small{color:var(--muted);font-size:12px}
+.donebox:has(input:checked){border-color:var(--keep);background:var(--keep-soft)}
+::highlight(jump){background-color:var(--pencil);color:#fff}
+.quote.jump{display:block;width:100%;text-align:left;border:0;border-left:2px solid var(--rule);background:none;cursor:pointer;color:inherit;font:inherit;font-family:var(--font-body);font-style:italic;font-size:14px;padding:2px 0 2px 10px;margin:6px 0;border-radius:0 4px 4px 0}
+.quote.jump:hover,.quote.jump:focus-visible{background:var(--pencil-soft);border-left-color:var(--pencil)}
+.quote.jump::after{content:" ↗ show in draft";font-style:normal;font-family:var(--font-ui);font-size:11px;color:var(--pencil);opacity:0}
+.quote.jump:hover::after,.quote.jump:focus-visible::after{opacity:1}
+::highlight(typo){background-color:#ffe866;color:#1a1a1a;text-decoration:underline wavy #b38600}
+.typos{display:flex;flex-wrap:wrap;gap:6px}
+.typo{display:inline-flex;align-items:center;gap:6px;background:#fff6c2;color:#3d3200;border-radius:6px;padding:3px 4px 3px 8px;font-size:13px}
+.typo s{opacity:.75}
+.typo.done{background:var(--keep-soft);color:var(--keep)}
+
+.abtns{display:flex;flex-direction:column;gap:6px;align-items:stretch;flex:0 0 auto}
+
 /* five forms + draw */
 details.form{border-top:1px solid var(--rule);padding:10px 0}
 details.form:first-child{border-top:0}
@@ -475,12 +526,14 @@ details.form .spec h3{display:none}
   <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
 </svg>
 <header class="top">
-  <h1 class="brand">Writing<small>prompts, drafts and an editor's eye</small></h1>
+  <h1 class="brand">Writing</h1>
   <nav aria-label="Views">
     <button class="tab" id="nav-prompts" aria-current="true">Prompts</button>
     <button class="tab" id="nav-write" aria-current="false" disabled>Write</button>
   </nav>
   <span class="status" id="saveStatus" hidden>Not saved yet</span>
+  <button class="btn small" id="saveBtn" hidden title="Save now (Ctrl+S)">Save</button>
+  <button class="btn small primary" id="pushBtn" title="Save, then send your data and Prompt Desk's features to GitHub">Save &amp; push</button>
 </header>
 
 <main>
@@ -495,7 +548,7 @@ details.form .spec h3{display:none}
         <li class="on"><span>1</span>Set the scene</li><li><span>2</span>Pick a prompt</li><li><span>3</span>Write</li>
       </ol>
       <h2 id="newH">Start a new piece</h2>
-      <p class="lede">Give a situation, a place and a feeling. Claude returns three prompts, each in a randomly drawn form and topic source, so you can choose across forms.</p>
+      <p class="lede">Describe a situation, a place and a feeling. Claude writes three prompts, each in a different form chosen at random, and each tied to either a current issue or a random subject.</p>
       <div class="row3">
         <div class="field"><label for="in-sit">Situation</label><input id="in-sit" type="text" autocomplete="off" placeholder="e.g. the last night shift before a ward closes"></div>
         <div class="field"><label for="in-loc">Location</label><input id="in-loc" type="text" autocomplete="off" placeholder="e.g. Hamilton, Ontario"></div>
@@ -524,7 +577,7 @@ details.form .spec h3{display:none}
     </section>
     <section class="drafts" aria-labelledby="archH">
       <h2 id="archH">Prompt archive</h2>
-      <p class="hint sub">Deleted drafts of more than 300 words leave their prompt and a four-sentence summary here.</p>
+      <p class="hint sub">Deleted drafts over 300 words are kept here with their prompt and a four-sentence summary. Reinstate one to keep writing it, with a 24-hour countdown.</p>
       <div class="dlist" id="archList"></div>
     </section>
   </div>
@@ -559,6 +612,7 @@ details.form .spec h3{display:none}
       <button class="tb" id="breakBtn" title="Section or scene break">* * *</button>
       <span class="sep"></span>
       <button class="tb" id="citeQuick" title="Insert a citation">Cite</button>
+      <button class="tb rvb" id="reviewBtn" hidden>Review edits</button>
       <span class="sep"></span>
       <label class="fsize" for="fontSize">Text size
         <select id="fontSize">
@@ -569,13 +623,14 @@ details.form .spec h3{display:none}
       <button class="tb" data-cmd="undo" title="Undo">↶</button>
       <button class="tb" data-cmd="redo" title="Redo">↷</button>
     </div>
+    <div class="reviewbar" id="reviewBar" hidden></div>
     <div class="scroller" id="scroller">
       <article class="page"><div id="editor" contenteditable="true" spellcheck="true" aria-label="Manuscript"></div></article>
       <div class="refs" id="refs"></div>
     </div>
     <div class="foot">
       <div class="wcount"><span class="num" id="wc">0 words</span><span id="target"></span></div>
-      <div class="meter" title="Progress toward the form's word range; red tick marks 1,000 words (editor's notes start)"><i id="meterFill"></i><b id="meterTick"></b></div>
+      <div class="meter" title="Progress toward this form's word range. The red tick marks 1,000 words, when reviews begin."><i id="meterFill"></i><b id="meterTick"></b></div>
       <div class="fbtns">
         <details class="menu" id="exportMenu"><summary class="btn small">Export</summary>
           <div class="mlist" role="menu">
@@ -585,9 +640,10 @@ details.form .spec h3{display:none}
           </div></details>
         <details class="menu up" id="draftMenu"><summary class="btn small">Draft</summary>
           <div class="mlist" role="menu">
-            <button class="mi" id="completeBtn" role="menuitem">Complete draft<small>Finish and make read-only</small></button>
-            <button class="mi" id="restartBtn" role="menuitem">Restart draft<small>Clear text and analysis, reset clocks</small></button>
-            <button class="mi danger" id="deleteBtn" role="menuitem">Delete draft<small>Erase; prompt kept in archive if 300+ words</small></button>
+            <button class="mi" id="reopenBtn" role="menuitem" hidden>Reopen for 6 hours<small>Revise it, then it completes itself</small></button>
+            <button class="mi" id="completeBtn" role="menuitem">Complete draft<small>Marks it finished and read-only</small></button>
+            <button class="mi" id="restartBtn" role="menuitem">Restart draft<small>Clears the text and analysis; new 72 hours</small></button>
+            <button class="mi danger" id="deleteBtn" role="menuitem">Delete draft<small>Over 300 words: moves to the archive. Shorter: erased.</small></button>
           </div></details>
       </div>
     </div>
@@ -600,6 +656,7 @@ details.form .spec h3{display:none}
       <button class="tab" data-pane="cites" aria-current="false">Citations</button>
       <button class="tab" data-pane="ink" aria-current="false" title="Ink illustrations">Ink</button>
       <button class="tab" data-pane="format" aria-current="false">Format</button>
+      <button class="tab" data-pane="history" aria-current="false" hidden>History</button>
       <span class="railw">Panel <span class="seg" role="group" aria-label="Side panel width"><button data-rail="30">30%</button><button data-rail="40">40%</button><button data-rail="50">50%</button></span></span>
     </div>
     <div class="rbody">
@@ -608,6 +665,7 @@ details.form .spec h3{display:none}
       <div class="rpane" id="p-notes"></div>
       <div class="rpane" id="p-cites"></div>
       <div class="rpane spec" id="p-format"></div>
+      <div class="rpane" id="p-history"></div>
     </div>
   </aside>
 </section>
@@ -727,7 +785,8 @@ const localStore = {
   async put(d){ const o=this._all(); o[d.id]=d; if(!this._save(o)) throw new Error("Browser storage unavailable"); },
   async del(id){ const o=this._all(); delete o[id]; this._save(o); },
   async archList(){ try { return JSON.parse(localStorage.getItem("promptdesk.archive")||"[]"); } catch { return []; } },
-  async archPut(a){ const l = await this.archList(); l.unshift(a); try { localStorage.setItem("promptdesk.archive", JSON.stringify(l.slice(0,200))); } catch {} }
+  async archPut(a){ const l = (await this.archList()).filter(x => x.id !== a.id); l.unshift(a); try { localStorage.setItem("promptdesk.archive", JSON.stringify(l.slice(0,200))); } catch {} },
+  async archDel(id){ const l = (await this.archList()).filter(x => x.id !== id); try { localStorage.setItem("promptdesk.archive", JSON.stringify(l)); } catch {} }
 };
 function dbStore(db, userId){
   const col = db.collection("data/users/" + userId);
@@ -738,7 +797,8 @@ function dbStore(db, userId){
     async put(d){ await col.doc(d.id).set(JSON.parse(JSON.stringify(d))); },
     async del(id){ await col.doc(id).delete(); },
     async archList(){ const s = await arch.orderBy("archivedAt","desc").limit(200).get(); return s.docs.map(d=>d.data()).filter(Boolean); },
-    async archPut(a){ await arch.doc(a.id).set(JSON.parse(JSON.stringify(a))); }
+    async archPut(a){ await arch.doc(a.id).set(JSON.parse(JSON.stringify(a))); },
+    async archDel(id){ await arch.doc(id).delete(); }
   };
 }
 store = localStore;
@@ -753,7 +813,7 @@ async function initPlatform(){
   }catch(e){ /* stay on browser storage */ }
 }
 function setAIHint(){
-  $("#aiHint").textContent = sampleFn ? "" : "Claude isn't connected in this view: you can still use your own prompt and the editor.";
+  $("#aiHint").textContent = sampleFn ? "" : "Claude isn't available here, so prompts can't be generated. You can still open and edit your drafts.";
   $("#genBtn").disabled = !sampleFn;
 }
 
@@ -763,7 +823,7 @@ async function saveNow(){
   if (!draft) return;
   if (saving){ saveAgain=true; return; }
   saving=true;
-  draft.html = $("#editor").innerHTML;
+  draft.html = editorHTML();
   draft.words = wordCount();
   draft.title = titleFromDoc();
   draft.updatedAt = Date.now();
@@ -821,11 +881,11 @@ function fillExample(){ const e = EXAMPLES[Math.floor(Math.random()*EXAMPLES.len
 async function generate(){
   const pl = promptLock(); if (pl){ toast(pl); return; }
   const sit=$("#in-sit").value.trim(), loc=$("#in-loc").value.trim(), emo=$("#in-emo").value.trim();
-  if (!sit && !loc && !emo){ $("#optBox").innerHTML = `<div class="err">Add at least one of situation, location or emotion so the prompts have something to work from.</div>`; return; }
+  if (!sit && !loc && !emo){ $("#optBox").innerHTML = `<div class="err">Fill in at least one field. Claude needs a situation, a place or a feeling to start from.</div>`; return; }
   const slots = drawSlots(); renderDraw(slots);
   $("#optSec").hidden = false; setStep(2); $("#optSec").scrollIntoView({behavior: reduceMotion() ? "auto" : "smooth", block:"start"});
   ui.generating = true; $("#genBtn").disabled = true;
-  $("#optBox").innerHTML = loadingHTML("Claude is drafting three prompts…");
+  $("#optBox").innerHTML = loadingHTML("Writing three prompts…");
   const slotText = slots.map((s,i) => { const c = CATS[s.category]; return `${i+1}. ${c.name} [${c.structure.map(x=>x[0]).join(">")}; ${c.range[0]}-${c.range[1]}w] | ${s.mode==="hot" ? "HOT: real current public issue tied to location; asOf=month/year" : "RANDOM: surprising real subject linked to inputs"} | ${s.kind==="question" ? "a question" : "a brief (directive)"}`; }).join("\n");
   const ask = `Writing prompts. Date ${today()}. Situation: ${sit||"-"}; location: ${loc||"-"}; emotion (the engine, not a label): ${emo||"-"}.
 One prompt per line spec, in order, distinct angles:
@@ -854,9 +914,9 @@ function renderOptions(){
       <p class="why"><b>Angle:</b> ${esc(p.angle)}</p>
       <p class="why"><b>Why now:</b> ${esc(p.whyNow)}</p>
       <p class="why"><b>Format:</b> ${esc(CATS[p.category].structure.map(s=>s[0]).join(" → "))}. ${esc(CITE_STYLES[CATS[p.category].cite])} citations; target <span class="num">${Number(p.wordTarget)||CATS[p.category].range[0]}</span> words.</p>
-      <button class="btn primary go" data-i="${i}">Write this piece</button>
+      <button class="btn primary go" data-i="${i}">Start writing</button>
     </article>`).join("")}</div>
-    <div class="actions" style="margin-top:12px"><button class="btn small" id="rerollBtn">Draw three new forms</button><span class="hint">Hot topics come from Claude's knowledge, which has a cutoff. Check that the issue is still current before you publish.</span></div>`;
+    <div class="actions" style="margin-top:12px"><button class="btn small" id="rerollBtn">Get 3 new prompts</button><span class="hint">Hot topics come from Claude's training data and may be out of date. Check that an issue is still current before you publish.</span></div>`;
   $("#rerollBtn").onclick = generate;
   $$("#optBox .go").forEach(b => b.onclick = () => startDraft(ui.options[+b.dataset.i]));
 }
@@ -867,14 +927,15 @@ async function renderDrafts(){
   await loadDrafts();
   const box = $("#draftList"), now = Date.now();
   const list = allList().sort((a,b) => (b.updatedAt||0) - (a.updatedAt||0));
-  if (!list.length){ box.innerHTML = `<div class="hint">No drafts yet. Your drafts are saved ${storeKind==="account"?"to your account":"in this browser"} as you write.</div>`; }
+  if (!list.length){ box.innerHTML = `<div class="hint">No drafts yet. Pick a prompt to start one. Drafts save ${storeKind==="account"?"to your account":"in this browser"} as you type.</div>`; }
   else box.innerHTML = list.map(d => {
     const s = stateOf(d, now), L = lockInfo(d, now);
-    const chip = s==="complete" ? `<span class="chip keep state">Complete</span>` : s==="closed" ? `<span class="chip cut state">Closed</span>` : s==="decide" ? `<span class="chip cut state">Decide</span>` : `<span class="tchip">${ic(d.arch && !d.arch.met ? "archive" : "hourglass")}<span class="timer" data-deadline="${deadlineOf(d)}"></span></span>`;
+    const chip = s==="reopen" ? `<span class="tchip">${ic("pen")}<span class="timer" data-deadline="${d.reopen.end}"></span></span>` : s==="complete" ? `<span class="chip keep state">Complete</span>` : s==="closed" ? `<span class="chip cut state">Closed</span>` : s==="decide" ? `<span class="chip cut state">Decide</span>` : `<span class="tchip">${ic(d.arch && !d.arch.met ? "archive" : "hourglass")}<span class="timer" data-deadline="${deadlineOf(d)}"></span></span>`;
     return `<div class="drow ${L.gated?"gated":""}">
     <div class="t"><b>${esc(titleOf(d))}</b><span>${esc(CATS[d.category]?.name||"")} · <span class="num">${(d.words||0).toLocaleString()}</span> words · ${Math.floor((now-startOf(d))/HR)}h since start</span></div>
     ${chip}
     <button class="btn small" data-open="${esc(d.id)}" ${L.gated?"disabled":""}>Open</button>
+    ${s==="complete" ? `<button class="btn small" data-act="reopen" data-id="${esc(d.id)}" title="Revise it for 6 hours, then it completes itself">Reopen</button>` : ""}
     ${s==="closed" ? `<button class="btn small" data-act="complete" data-id="${esc(d.id)}">Complete</button><button class="btn small" data-act="restart" data-id="${esc(d.id)}">Restart</button>` : ""}
     ${L.gated ? "" : `<button class="btn small ghost danger" data-act="delete" data-id="${esc(d.id)}">Delete</button>`}</div>`; }).join("");
   const cur = list.find(d => !d.complete && !lockInfo(d, now).gated);
@@ -890,14 +951,14 @@ async function renderDrafts(){
       </div></section>`; })() : "";
   tickTimers();
   $$("[data-open]").forEach(b => b.onclick = () => openDraft(b.dataset.open));
-  $$("#draftList [data-act]").forEach(b => b.onclick = () => armed(b, () => act(b.dataset.act, getD(b.dataset.id))));
+  $$("#draftList [data-act]").forEach(b => b.onclick = () => b.dataset.act === "reopen" ? reopenDraft(getD(b.dataset.id)) : armed(b, () => act(b.dataset.act, getD(b.dataset.id))));
   renderArchive();
   applyLocks();
 }
 // Two-step confirm for destructive buttons (the page can't use confirm()).
 function armed(b, fn){
   if (b.dataset.armed){ delete b.dataset.armed; fn(); return; }
-  const t = b.textContent; b.dataset.armed = "1"; b.textContent = "Confirm " + t.toLowerCase();
+  const t = b.textContent; b.dataset.armed = "1"; b.textContent = "Click again to " + t.charAt(0).toLowerCase() + t.slice(1);
   setTimeout(() => { if (b.isConnected && b.dataset.armed){ delete b.dataset.armed; b.textContent = t; } }, 4000);
 }
 async function renderArchive(){
@@ -907,9 +968,13 @@ async function renderArchive(){
     <div class="t"><b>${esc(a.prompt?.title || "Prompt")}</b><span>${esc(CATS[a.category]?.name||"")} · ${a.words||0} words when deleted · ${new Date(a.archivedAt).toLocaleDateString()}</span>
     <p class="q" style="margin:6px 0 0;font-family:var(--font-body);font-size:15px">${esc(a.prompt?.prompt||"")}</p>
     ${a.summary ? `<p class="hint" style="margin:6px 0 0;white-space:normal">${esc(a.summary)}</p>` : ""}</div>
-    <button class="btn small" data-reopen="${i}" ${lock?"disabled":""}>New draft</button></div>`).join("")
-    : `<div class="hint">Nothing archived yet.</div>`;
+    <div class="abtns">
+      ${a.html ? `<button class="btn small primary" data-reinstate="${i}" ${lock?"disabled":""} title="Restore the text with a 24-hour countdown">Reinstate draft</button>` : `<span class="hint">Text wasn't saved</span>`}
+      <button class="btn small" data-reopen="${i}" ${lock?"disabled":""} title="Begin a new draft from this prompt on a blank page">Start over from prompt</button>
+    </div></div>`).join("")
+    : `<div class="hint">No deleted drafts.</div>`;
   $$("[data-reopen]").forEach(b => b.onclick = () => { const a = l[+b.dataset.reopen]; startDraft({...a.prompt, category:a.category}); });
+  $$("[data-reinstate]").forEach(b => b.onclick = () => armed(b, () => reinstate(l[+b.dataset.reinstate])));
 }
 
 /* =====================================================================
@@ -922,6 +987,7 @@ function showView(v){
   $("#nav-write").setAttribute("aria-current", v==="write");
   try { history.replaceState(null, "", v==="write" && draft ? "#" + draft.id : "#prompts"); } catch {}
   $("#saveStatus").hidden = v !== "write";
+  $("#saveBtn").hidden = v !== "write";
   if (v==="prompts") renderDrafts();
 }
 /* ---------- 72-hour countdown ---------- */
@@ -955,6 +1021,7 @@ const isOpen = d => !!(draft && d && draft.id === d.id && $("#v-write").classLis
 const wordsOf = d => isOpen(d) ? wordCount() : (d.words || 0);
 function allList(){ const m = {...drafts}; if (draft) m[draft.id] = draft; return Object.values(m); }
 function stateOf(d, now = Date.now()){
+  if (d.reopen) return "reopen";
   if (d.complete) return "complete";
   if (d.closed) return "closed";
   if (d.finishing) return wordsOf(d) >= d.finishing.base + 300 ? "finished300" : "finishing";
@@ -964,9 +1031,10 @@ function stateOf(d, now = Date.now()){
 }
 function lockInfo(d, now = Date.now()){
   const s = stateOf(d, now);
-  if (s === "complete") return { readOnly:true, reason:"This draft is complete and read-only. You can still copy or download it." };
-  if (s === "closed") return { locked:true, reason:"Closed when a newer draft was completed at its one-week mark. Complete, restart or delete it to unlock new prompts." };
-  if (s === "decide") return { locked:true, reason:"A week has passed since this prompt was chosen. Choose complete, restart or delete." };
+  if (s === "complete") return { readOnly:true, reason:"This draft is complete, so it's read-only. Reopen it for 6 hours from the Draft menu, or export it." };
+  if (s === "reopen") return { reason:`Reopened. Edits close and the draft is completed again at ${when(d.reopen.end)}.` };
+  if (s === "closed") return { locked:true, reason:"This draft was closed when a newer one reached its one-week mark. Complete, restart or delete it to unlock new prompts." };
+  if (s === "decide") return { locked:true, reason:"This draft has run a full week. Choose Complete, Restart or Delete to continue." };
   if (s === "finishing") return { reason:`Finishing round: write ${d.finishing.base + 300 - wordsOf(d)} more words, or press Complete draft, to unlock new prompts and older drafts.` };
   for (const x of allList()){
     if (x.id === d.id || startOf(d) >= startOf(x)) continue;
@@ -978,9 +1046,9 @@ function lockInfo(d, now = Date.now()){
 function promptLock(now = Date.now()){
   for (const x of allList()){
     const s = stateOf(x, now);
-    if (s === "expired") return `New prompts are locked: “${titleOf(x)}” hit zero. Write 300 more words in it, or delete it, to unlock.`;
-    if (s === "decide") return `New prompts are locked: “${titleOf(x)}” has run a full week. Complete, restart or delete it.`;
-    if (s === "finishing") return `New prompts are locked: write ${x.finishing.base + 300 - wordsOf(x)} more words in “${titleOf(x)}”, or complete it.`;
+    if (s === "expired") return `New prompts are locked because “${titleOf(x)}” ran out of time. Write 300 more words in it, or delete it.`;
+    if (s === "decide") return `New prompts are locked because “${titleOf(x)}” has run a full week. Complete, restart or delete it.`;
+    if (s === "finishing") return `New prompts are locked until you write ${x.finishing.base + 300 - wordsOf(x)} more words in “${titleOf(x)}” or complete it.`;
     if (s === "closed") return `New prompts are locked until you complete, restart or delete “${titleOf(x)}”.`;
   }
   return "";
@@ -1001,22 +1069,23 @@ async function tickRules(){
   try{
     for (const d of allList()){
       let ch = resetClocks(d);
+      if (d.reopen){ if (now >= d.reopen.end) completeDraft(d, true); else if (ch) persist(d); continue; } // a reopened draft only has its 6-hour window
       if (d.complete || d.closed || d.finishing){ if (ch) persist(d); continue; } // a finishing round replaces the countdown rules
       if (!d.deadline){ d.deadline = deadlineOf(d); ch = true; }
       const w = wordsOf(d), mine = isOpen(d);
-      if (!d.earned12 && !d.used12 && !d.complete && w >= 1500 && d.deadline - now > 10*HR){ d.earned12 = true; ch = true; if (mine) toast("1,500 words: +12 hours available"); }
+      if (!d.earned12 && !d.used12 && !d.complete && w >= 1500 && d.deadline - now > 10*HR){ d.earned12 = true; ch = true; if (mine) toast("You reached 1,500 words. +12 hours is ready to add."); }
       if (d.deadline <= now){
         if (!d.arch){ const st = Math.max(d.deadline, ARCH_LAUNCH); d.arch = { start:st, end:st + 12*HR, base:w, met:false, steps:0 }; ch = true; }
         else if (d.arch.met){ const rest = d.arch.left || 0; d.arch = { start:now, end:now + rest, base:w, met:false, steps:0 }; ch = true; }
       }
       if (d.arch && !d.arch.met){
-        if (w >= d.arch.base + 300){ d.arch.met = true; d.arch.left = Math.max(0, d.arch.end - now); d.deadline = now + 6*HR; ch = true; if (mine) toast("300 words: +6 hours, archive countdown paused"); }
+        if (w >= d.arch.base + 300){ d.arch.met = true; d.arch.left = Math.max(0, d.arch.end - now); d.deadline = now + 6*HR; ch = true; if (mine) toast("300 words written. 6 hours added and the archive countdown is paused."); }
         else if (now >= d.arch.end){ await deleteDraft(d, true); continue; }
       }
       if (d.arch && d.arch.met){
         const earned = Math.floor(Math.max(0, w - d.arch.base - 300) / 200);
         while (d.arch.steps < earned && d.deadline - now < 15*HR){ d.deadline += 3*HR; d.arch.steps++; ch = true; }
-        if (d.deadline - now >= 15*HR){ d.arch = null; ch = true; if (mine) toast("Above 15 hours: archive countdown cleared"); }
+        if (d.deadline - now >= 15*HR){ d.arch = null; ch = true; if (mine) toast("15+ hours left. The archive countdown is gone."); }
       }
       if (ch) persist(d);
     }
@@ -1037,11 +1106,13 @@ function clockModel(now){
   const d = draft, dl = deadlineOf(d), left = dl - now, A = d.arch, L = lockInfo(d, now), w = wordCount();
   const th = (d.used12 ? 6 : 10) * HR, live = left > 0 && !L.locked && !L.readOnly;
   let mode = "run", label = "Countdown", icon = "hourglass";
-  if (d.complete){ mode = "done"; label = "Complete"; icon = "check"; }
+  if (d.reopen){ mode = left < HR ? "hot" : "warm"; label = "Reopened"; icon = "pen"; }
+  else if (d.complete){ mode = "done"; label = "Complete"; icon = "check"; }
   else if (d.finishing){ mode = "finish"; label = "Finishing round"; icon = "pen"; }
   else if (A && !A.met){ mode = "arch"; label = "Countdown ended"; icon = "flag"; }
   else if (left <= 0){ mode = "over"; label = "Time's up"; icon = "flag"; }
   else if (left < 6*HR) mode = "hot"; else if (left < 24*HR) mode = "warm";
+  if (d.reopen) return { d, dl, left, A:null, w, th, mode, label, icon, x12:"gone", x36:"gone" };
   const x12 = d.used12 ? "used" : d.earned12 ? (live ? "ready" : "wait") : (left > 10*HR && !d.complete ? "earn" : "missed");
   const x36 = d.used36 ? "used" : left <= 0 || d.complete ? "gone" : left < th ? (live ? "ready" : "wait") : "soon";
   return { d, dl, left, A, w, th, mode, label, icon, x12, x36 };
@@ -1146,11 +1217,12 @@ function applyLocks(){
   $("#genBtn").disabled = !sampleFn || !!pl || ui.generating;
   $$("#optBox .go, [data-reopen]").forEach(b => b.disabled = !!pl);
   if (draft){
-    const L = lockInfo(draft, now), ro = !!(L.locked || L.readOnly);
+    const L = lockInfo(draft, now), ro = !!(L.locked || L.readOnly || reviewOn);
     if ($("#editor").isContentEditable === ro) $("#editor").contentEditable = ro ? "false" : "true";
-    $(".left").classList.toggle("locked", ro);
+    $(".left").classList.toggle("locked", ro && !reviewOn);
     $("#draftBanner").hidden = !L.reason; $("#draftBanner").textContent = L.reason || "";
     const done = stateOf(draft, now) === "complete";
+    $("#reopenBtn").hidden = !done;
     $("#completeBtn").hidden = done || !!L.gated; $("#restartBtn").hidden = done || !!L.gated; $("#deleteBtn").hidden = !!L.gated;
   }
   const dec = allList().find(d => stateOf(d, now) === "decide");
@@ -1164,9 +1236,9 @@ setInterval(tickRules, 5000);
 function showDecision(d){
   const hrs = Math.floor((Date.now() - startOf(d)) / HR);
   $("#mbox").innerHTML = `<h2 id="modalTitle">A week on “${esc(titleOf(d))}”</h2>
-  <p>${hrs} hours have passed since you chose this prompt. Until you decide, new prompts and writing in this and older drafts are locked.</p>
-  <p class="hint"><b>Complete</b> keeps it open and editable for a finishing round; older drafts and new prompts stay locked until you write 300 more words in it or press Complete draft. <b>Restart</b> clears the text and analysis, keeps a four-sentence summary and outline, and resets every countdown (+12h and +36h stay used). <b>Delete</b> erases it; a draft over 300 words leaves its prompt and summary in the archive.</p>
-  <div class="actions"><button class="btn ghost danger" id="mDel">Delete</button><button class="btn" id="mRe">Restart</button><button class="btn primary" id="mDone">Complete</button></div>`;
+  <p>It's been ${hrs} hours since you chose this prompt. New prompts, and writing in this draft and older ones, are locked until you choose.</p>
+  <p class="hint"><b>Complete</b> opens a finishing round: keep editing, and everything unlocks when you add 300 words or select Complete draft. <b>Restart</b> clears the text and analysis, keeps a four-sentence summary and outline, and gives you a new 72 hours with +12h and +36h available again. <b>Delete</b> moves a draft over 300 words to the archive, where you can reinstate it.</p>
+  <div class="actions"><button class="btn ghost danger" id="mDel">Delete draft</button><button class="btn" id="mRe">Restart draft</button><button class="btn primary" id="mDone">Complete draft</button></div>`;
   $("#modal").hidden = false;
   $("#mDone").onclick = e => armed(e.currentTarget, () => act("complete-week", d));
   $("#mRe").onclick = e => armed(e.currentTarget, () => act("restart", d));
@@ -1183,24 +1255,24 @@ async function summarize(d){
 }
 async function act(kind, d){
   if (!d) return;
-  if (draft && draft.id === d.id){ draft.html = $("#editor").innerHTML; draft.words = wordCount(); }
+  if (draft && draft.id === d.id){ draft.html = editorHTML(); draft.words = wordCount(); }
   if (kind === "complete" || kind === "complete-week"){
     if (kind === "complete-week"){
       // One-week box → Complete: the draft stays open for a finishing round; older drafts and new prompts
       // stay locked until 300 more words are written here or the draft is completed.
       d.finishing = { base: wordsOf(d), at: Date.now() }; d.arch = null; persist(d);
-      toast("Finishing round: 300 more words or Complete draft unlocks everything");
-    } else { d.complete = true; d.completedAt = Date.now(); d.arch = null; persist(d); toast("Draft completed"); }
+      toast("Finishing round started. Add 300 words or complete the draft to unlock everything.");
+    } else completeDraft(d, false);
   } else if (kind === "restart"){
-    toast("Summarising before restart…");
+    toast("Saving a summary before restarting…");
     const summary = await summarize(d);
     d.history = (d.history || []).concat([{ at:Date.now(), words:d.words || 0, summary, outline:outlineOf(d.html) }]);
     const head = d.prompt?.workingHeadline || d.prompt?.title || "Untitled";
     Object.assign(d, { html:`<h1>${esc(head)}</h1><p><br></p>`, words:0, research:null, notes:null, notesAt:null, notesHash:null,
-      startAt:Date.now(), deadline:Date.now() + H72, arch:null, finishing:null, earned12:false, used12:false, used36:false, closed:false }); // +12h and +36h: once each, renewed by a restart
+      startAt:Date.now(), deadline:Date.now() + H72, arch:null, finishing:null, earned12:false, used12:false, used36:false, closed:false, doneAdj:false, doneFlag:false }); // one-time bonuses renewed by a restart
     persist(d);
     if (draft && draft.id === d.id) loadWorkspace();
-    toast("Draft restarted: every countdown reset");
+    toast("Draft restarted. Your new 72 hours start now.");
   } else if (kind === "delete"){ await deleteDraft(d, false); return; }
   $("#modal").hidden = true; lastLockKey = "";
   renderDrafts();
@@ -1209,16 +1281,105 @@ async function deleteDraft(d, auto){
   const words = isOpen(d) ? wordCount() : (d.words || 0);
   if (words > 300){
     const summary = await summarize(d);
-    try { await store.archPut({ id:"a" + d.id, prompt:d.prompt, category:d.category, summary, words, archivedAt:Date.now() }); } catch {}
+    const html = isOpen(d) ? editorHTML() : (d.html || "");
+    // The story text, citations and earlier attempts are kept so the story can be reinstated.
+    try { await store.archPut({ id:"a" + d.id, draftId:d.id, prompt:d.prompt, category:d.category, inputs:d.inputs, summary, words, archivedAt:Date.now(),
+      html, citations:d.citations || [], citeStyle:d.citeStyle, history:d.history || [], createdAt:d.createdAt }); } catch {}
   }
   try { await store.del(d.id); } catch {}
   try { await localStore.del(d.id); } catch {}
   delete drafts[d.id];
   if (draft && draft.id === d.id){ clearTimeout(saveTimer); draft = null; $("#nav-write").disabled = true; showView("prompts"); }
   $("#modal").hidden = true; lastLockKey = "";
-  toast(auto ? `“${titleOf(d)}” was deleted: its archive countdown ran out` : "Draft deleted");
+  toast(auto ? `“${titleOf(d)}” was moved to the archive because its archive countdown ran out` : "Draft deleted");
   renderDrafts();
 }
+// Reinstate an archived story: text, citations and earlier attempts come back, with fresh clocks.
+async function reinstate(a){
+  if (!a || !a.html) return;
+  const pl = promptLock(); if (pl){ toast(pl); return; }
+  const id = a.draftId || a.id.replace(/^a/, ""), now = Date.now();
+  if (draft) await saveNow();
+  draft = { id, category:a.category, prompt:a.prompt, inputs:a.inputs || a.prompt?.inputs || {}, citeStyle:a.citeStyle || CATS[a.category].cite,
+    citations:a.citations || [], history:a.history || [], html:a.html, words:a.words || 0, research:null, notes:null, notesAt:null,
+    createdAt:a.createdAt || now, startAt:now, deadline:now + 24*HR, updatedAt:now, reinstatedAt:now, timerReset:now, doneAdj:false,
+    earned12:false, used12:false, used36:false, arch:null, finishing:null, closed:false, complete:false };
+  try { await store.put(draft); } catch { toast("Couldn't reinstate the draft because saving failed. Try again."); draft = null; return; }
+  try { await store.archDel(a.id); } catch {}
+  drafts[id] = draft;
+  loadWorkspace();
+  toast("Story reinstated. You have 24 hours.");
+}
+/* ---------- complete, reopen for 6 hours, version history ---------- */
+const REOPEN = 6*HR;
+function versionsOf(d){
+  // Drafts completed before history existed get their completed text as the first draft.
+  if (!d.versions && d.complete && d.html) d.versions = [{ label:"First draft", html:d.html, words:d.words || 0, at:d.completedAt || d.updatedAt || Date.now() }];
+  return d.versions || [];
+}
+function completeDraft(d, auto){
+  const mine = isOpen(d), html = mine ? editorHTML() : (d.html || ""), words = mine ? wordCount() : (d.words || 0);
+  if (mine && reviewOn) exitReview();
+  const v = versionsOf(d);
+  v.push({ label: v.length ? `Revision ${v.length}` : "First draft", html, words, at: Date.now() });
+  d.versions = v; d.html = html; d.words = words;
+  Object.assign(d, { complete:true, completedAt:Date.now(), reopen:null, arch:null, finishing:null });
+  persist(d); if (mine){ clockKey = ""; renderHistory(); }
+  toast(auto ? `The 6 hours are up. “${titleOf(d)}” is complete again.` : "Draft completed");
+}
+async function reopenDraft(d){
+  if (!d || !d.complete) return;
+  versionsOf(d);
+  const now = Date.now();
+  Object.assign(d, { complete:false, reopen:{ start:now, end:now + REOPEN }, deadline:now + REOPEN, arch:null, finishing:null, closed:false });
+  persist(d);
+  if (!isOpen(d)) await openDraft(d.id); else { clockKey = ""; applyLocks(); renderHistory(); }
+  toast(`Reopened until ${when(d.reopen.end)}. It completes itself after that.`);
+}
+function renderHistory(){
+  const tab = $('[data-pane="history"]'), box = $("#p-history"); if (!draft || !tab) return;
+  const v = versionsOf(draft);
+  tab.hidden = !v.length;
+  if (!v.length){ if (box.classList.contains("on")) switchPane("research"); return; }
+  box.innerHTML = `<div class="sec"><h3>Version history</h3><p class="hint" style="margin:0 0 12px">Each time this draft is completed, that version is kept here. ${draft.reopen ? `Reopened until <b>${when(draft.reopen.end)}</b>.` : draft.complete ? "Reopen it from the Draft menu to revise it for 6 hours." : ""}</p>
+    ${v.map((x, i) => `<div class="hist"><b>${esc(x.label)}</b> · <span class="num">${(x.words||0).toLocaleString()}</span> words · ${new Date(x.at).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}
+      <div class="actions" style="margin-top:8px"><button class="btn small" data-vview="${i}">View</button><button class="btn small ghost" data-vcopy="${i}">Copy text</button></div></div>`).reverse().join("")}
+    </div><div id="vPreview"></div>`;
+  $$("[data-vview]").forEach(b => b.onclick = () => {
+    const x = v[+b.dataset.vview];
+    $("#vPreview").innerHTML = `<div class="sec"><h3>${esc(x.label)} <span class="grow"></span><button class="btn small ghost" id="vClose">Close</button></h3><div class="vpage">${x.html}</div></div>`;
+    $("#vPreview").querySelectorAll("[contenteditable]").forEach(n => n.removeAttribute("contenteditable"));
+    $("#vClose").onclick = () => $("#vPreview").innerHTML = "";
+    $("#vPreview").scrollIntoView({ block:"start", behavior: reduceMotion() ? "auto" : "smooth" });
+  });
+  $$("[data-vcopy]").forEach(b => b.onclick = async () => {
+    try { await navigator.clipboard.writeText(htmlText(v[+b.dataset.vcopy].html)); toast("Copied as plain text"); } catch { toast("Your browser blocked copying. Open View and copy from there."); }
+  });
+}
+
+/* ---------- manual save, save and push ---------- */
+const PUSH_SESSION = "https://claude.ai/code/session_01S6ntnJgW4AQayB8hkohxMZ";
+const PUSH_COMMAND = "Run the AI-Builds push now: fetch and reset this repository to origin/main, then follow tools/PUSH.md exactly.";
+const onGitHub = /github\.io$|^localhost$|^127\./.test(location.hostname); // the GitHub site saves to GitHub directly
+async function manualSave(){
+  if (!draft){ toast("Nothing to save. Open a draft first."); return; }
+  await saveNow(); toast("Saved");
+}
+async function saveAndPush(){
+  if (draft) await saveNow();
+  let copied = false;
+  try { await navigator.clipboard.writeText(PUSH_COMMAND); copied = true; } catch {}
+  $("#mbox").innerHTML = `<h2 id="modalTitle">Push to GitHub</h2>
+    <p>${draft ? "Your draft is saved. " : ""}The push copies your drafts and archive to the private data repo, and Prompt Desk's latest features to the Writing app on your GitHub site.</p>
+    <ol class="steps2"><li>${copied ? "The push command is copied." : `Copy this command: <code>${esc(PUSH_COMMAND)}</code>`}</li>
+    <li>Open your push session, paste the command and send it. For safety, that session only acts on messages you send yourself.</li>
+    <li>It usually finishes in a few minutes and replies with the commit links.</li></ol>
+    <div class="actions"><button class="btn" id="pushClose">Close</button><a class="btn primary" href="${PUSH_SESSION}" target="_blank" rel="noopener" id="pushOpen">Open push session</a></div>`;
+  $("#modal").hidden = false;
+  $("#pushClose").onclick = () => { $("#modal").hidden = true; };
+  $("#pushOpen").addEventListener("click", () => setTimeout(() => { $("#modal").hidden = true; }, 300));
+}
+
 function extend(hours, flag){ if (!draft || draft[flag]) return; clockKey = ""; draft[flag] = true; draft.deadline = deadlineOf(draft) + hours*HR; scheduleSave(); toast(`+${hours} hours added`); applyLocks(); }
 
 function startDraft(p){
@@ -1236,9 +1397,10 @@ async function openDraft(id){
   let d = null;
   try { d = await store.get(id); } catch {}
   if (!d && store !== localStore) d = await localStore.get(id);
-  if (!d){ toast("That draft couldn't be found"); showView("prompts"); return; }
+  if (!d){ toast("Couldn't open this draft. It may have been deleted."); showView("prompts"); return; }
   const L = lockInfo(d); if (L.gated){ toast(L.reason); return; }
   if (draft && draft.id !== d.id) await saveNow();
+  if (reviewOn) exitReview();
   draft = d; draft.citations = draft.citations || [];
   if (resetClocks(draft)) scheduleSave();
   loadWorkspace();
@@ -1254,28 +1416,39 @@ function loadWorkspace(){
   const p = draft.prompt, c = CATS[draft.category];
   $("#briefMeta").innerHTML = `<span class="chip">${esc(c.name)}</span><span class="chip alt">${p.kind==="question"?"Question":"Brief"}</span>${[draft.inputs?.situation,draft.inputs?.location,draft.inputs?.emotion].filter(Boolean).map(x=>`<span class="chip alt">${esc(x)}</span>`).join("")}`;
   $("#briefText").textContent = p.prompt;
+  reviewOn = false;
   $("#editor").innerHTML = draft.html || "<p><br></p>";
+  renderReviewBar(); renderHistory();
   $("#breakBtn").style.display = (draft.category==="cnf"||draft.category==="fic") ? "" : "none";
   renderSpec($("#p-format"), draft.category);
-  $("#p-format").insertAdjacentHTML("beforeend", `<div class="actions" style="margin-top:14px"><button class="btn small" id="skelBtn">Insert this structure at the end of the draft</button></div>`);
-  $("#skelBtn").onclick = () => { $("#editor").insertAdjacentHTML("beforeend", c.skeleton.join("")); onEdit(); toast("Structure added"); };
-  if ((draft.history||[]).length) $("#p-format").insertAdjacentHTML("beforeend", `<div class="h4" style="margin-top:20px">Earlier attempts (before restart)</div>` + draft.history.map((x,i) => `<div class="hist"><b>Attempt ${i+1}</b> · ${x.words} words · ${new Date(x.at).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}<p style="margin:6px 0">${esc(x.summary || "Summary unavailable.")}</p>${x.outline && x.outline.length ? `<div class="src">Structure: ${x.outline.map(esc).join(" › ")}</div>` : ""}</div>`).join(""));
+  $("#p-format").insertAdjacentHTML("beforeend", `<div class="actions" style="margin-top:14px"><button class="btn small" id="skelBtn">Add this structure to the end of the draft</button></div>`);
+  $("#skelBtn").onclick = () => { snapshot("Before adding the form's structure"); $("#editor").insertAdjacentHTML("beforeend", c.skeleton.join("")); onEdit(); toast("Structure added"); };
+  $("#p-format").insertAdjacentHTML("beforeend", `<div id="prevBox"></div>`); renderPrev();
+  if ((draft.history||[]).length) $("#p-format").insertAdjacentHTML("beforeend", `<div class="h4" style="margin-top:20px">Earlier attempts</div>` + draft.history.map((x,i) => `<div class="hist"><b>Attempt ${i+1}</b> · ${x.words} words · ${new Date(x.at).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}<p style="margin:6px 0">${esc(x.summary || "Summary unavailable.")}</p>${x.outline && x.outline.length ? `<div class="src">Structure: ${x.outline.map(esc).join(" › ")}</div>` : ""}</div>`).join(""));
   autoNotesDone = false;
   prevWords = wordCount();
   renderArt(); renderResearch(); renderNotes(); renderCites(); refreshCites(); updateCount();
   showView("write");
   lastLockKey = "x"; applyLocks();
   $("#saveStatus").textContent = storeKind==="account" ? "Saved to your account" : "Saved in this browser";
-  // "On every refresh": opening a draft that already has 1,000+ words runs the editor's notes.
-  // Skipped when the text is unchanged since the last review, to save tokens.
-  if (wordCount() >= 1000 && draft.notesHash !== hashText(docToText())){ autoNotesDone = true; runNotes(true); }
+  maybeAutoNotes(wordCount());
+  highlightTypos();
 }
 
 /* ---------- editor ---------- */
 const editor = () => $("#editor");
+// While review mode shows suggestions inline, counts, text and saves use the draft as it stands (pending edits not applied).
+let reviewOn = false;
+function cleanEditor(){
+  const ed = editor(); if (!reviewOn) return ed;
+  const c = ed.cloneNode(true);
+  c.querySelectorAll(".sug").forEach(s => s.replaceWith(document.createTextNode(s.dataset.orig || "")));
+  return c;
+}
+const editorHTML = () => cleanEditor().innerHTML;
 function wordCount(){
-  const ed = editor(); if (!ed) return 0;
-  let n = (ed.innerText.match(/[A-Za-z0-9À-ɏ'’-]+/g) || []).length;
+  const ed = cleanEditor(); if (!ed) return 0;
+  let n = ((reviewOn ? ed.textContent : ed.innerText).match(/[A-Za-z0-9À-ɏ'’-]+/g) || []).length;
   ed.querySelectorAll(".cite").forEach(c => n -= (c.textContent.match(/[A-Za-z0-9À-ɏ'’-]+/g) || []).length);
   return Math.max(0, n);
 }
@@ -1288,11 +1461,12 @@ function updateCount(){
   $("#meterFill").style.width = Math.min(100, n/max*100) + "%";
   $("#meterTick").style.left = Math.min(100, 1000/max*100) + "%";
   $("#target").textContent = `Target ${c.range[0].toLocaleString()}–${c.range[1].toLocaleString()}`;
-  if (!autoNotesDone && prevWords < 1000 && n >= 1000){ autoNotesDone = true; runNotes(true); }
+  maybeAutoNotes(n);
+  setNotesGate(n);
   prevWords = n;
   return n;
 }
-function onEdit(){ updateCount(); refreshCites(); scheduleSave(); }
+function onEdit(){ updateCount(); refreshCites(); scheduleSave(); clearTimeout(typoTimer); typoTimer = setTimeout(highlightTypos, 700); }
 
 function saveSelection(){
   const s = window.getSelection();
@@ -1311,7 +1485,8 @@ function wireToolbar(){
   $$(".toolbar [data-block]").forEach(b => b.onclick = () => { restoreSelection(); document.execCommand("formatBlock", false, "<" + b.dataset.block + ">"); onEdit(); });
   $$(".toolbar [data-cmd]").forEach(b => b.onclick = () => { restoreSelection(); document.execCommand(b.dataset.cmd, false, null); onEdit(); });
   $("#breakBtn").onclick = () => { restoreSelection(); document.execCommand("insertHTML", false, '<p class="break">* * *</p><p><br></p>'); onEdit(); };
-  $("#citeQuick").onclick = () => { saveSelection(); switchPane("cites"); toast("Pick a source and press Cite"); };
+  $("#citeQuick").onclick = () => { saveSelection(); switchPane("cites"); toast("Choose a source, then select Cite at cursor"); };
+  $("#reviewBtn").onclick = enterReview;
   const ed = editor();
   ed.addEventListener("input", onEdit);
   ed.addEventListener("paste", e => {
@@ -1328,7 +1503,7 @@ function wireToolbar(){
 
 function docToText(){
   const out = [];
-  editor().childNodes.forEach(n => {
+  cleanEditor().childNodes.forEach(n => {
     if (n.nodeType === 3){ if (n.textContent.trim()) out.push(n.textContent.trim()); return; }
     if (n.nodeType !== 1) return;
     const t = n.innerText.trim(); if (!t) return;
@@ -1476,7 +1651,7 @@ function renderCites(){
   $("#citeStyle").onchange = e => { draft.citeStyle = e.target.value; refreshCites(); renderCites(); scheduleSave(); };
   $("#sf-add").onclick = () => {
     const s = { type:$("#sf-type").value, authors:$("#sf-auth").value.trim(), title:$("#sf-title").value.trim(), container:$("#sf-cont").value.trim(), year:$("#sf-year").value.trim(), url:$("#sf-url").value.trim(), accessed:$("#sf-acc").value.trim() };
-    if (!s.title){ toast("A source needs at least a title"); return; }
+    if (!s.title){ toast("Add a title to save this source."); return; }
     addSource(s); toast("Source added");
   };
   $$("[data-cite]").forEach(b => b.onclick = () => insertCite(b.dataset.cite, ($("#loc-"+b.dataset.cite)?.value||"").trim()));
@@ -1491,9 +1666,9 @@ let researchBusy = false;
 async function runResearch(){
   if (!draft || researchBusy) return;
   const el = $("#resBox");
-  if (!sampleFn){ el.innerHTML = `<div class="note">Claude isn't connected in this view, so research can't run. Your writing and citations still work.</div>`; return; }
+  if (!sampleFn){ el.innerHTML = `<div class="note">Claude isn't available here, so research can't run. Writing and citations still work.</div>`; return; }
   researchBusy = true;
-  el.innerHTML = loadingHTML("Claude is researching the topic…");
+  el.innerHTML = loadingHTML("Researching the topic. This takes about a minute.");
   const p = draft.prompt, i = draft.inputs || {};
   const ask = `Research brief for a ${CATS[draft.category].name} piece. Date ${today()}.
 Prompt: ${p.prompt}
@@ -1513,12 +1688,12 @@ JSON only: {"asOf":"","snapshot":{"summary":"","points":[],"openQuestions":[]},"
 }
 function renderResearch(){
   const el = $("#resBox"), r = draft?.research;
-  if (!r){ if (!researchBusy) el.innerHTML = `<div class="empty">No research yet.</div><div class="actions" style="margin-top:10px"><button class="btn small primary" id="rGo">Research this prompt</button></div>`; const g=$("#rGo"); if(g) g.onclick=runResearch; return; }
+  if (!r){ if (!researchBusy) el.innerHTML = `<div class="empty">No research for this draft yet.</div><div class="actions" style="margin-top:10px"><button class="btn small primary" id="rGo">Run research</button></div>`; const g=$("#rGo"); if(g) g.onclick=runResearch; return; }
   const src = s => s ? `<div class="src">Source: ${esc(s)}</div>` : "";
-  const list = (a, f) => (a||[]).length ? a.map(f).join("") : `<p class="src">Nothing Claude could state confidently.</p>`;
+  const list = (a, f) => (a||[]).length ? a.map(f).join("") : `<p class="src">Nothing Claude could confirm.</p>`;
   el.innerHTML = `
   <div class="rhead"><span class="chip warn">From Claude's knowledge${r.asOf?" · as of "+esc(r.asOf):""}</span><span class="grow"></span><button class="btn small" id="rRefresh">Refresh research</button></div>
-  <p class="note" style="margin-bottom:16px">Not a live web search. Every fact names its source so you can confirm it before it goes into the piece.</p>
+  <p class="note" style="margin-bottom:16px">This comes from Claude's training data, not a live search. Check each source before you use a fact.</p>
   <div class="sec"><h3>State of the topic</h3><p>${esc(r.snapshot?.summary)}</p><ul>${(r.snapshot?.points||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
     ${(r.snapshot?.openQuestions||[]).length?`<p style="margin-top:8px"><b>Open questions</b></p><ul>${r.snapshot.openQuestions.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</div>
   ${(r.changes||[]).length?`<div class="sec"><h3>Check before publishing</h3><ul>${r.changes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
@@ -1638,58 +1813,236 @@ function renderArt(){
    Editor's notes (recommendations)
    ===================================================================== */
 let notesBusy = false;
+// Auto review: first at 1,000 words, then every 500 new words since the last review.
+const nextAutoAt = d => d.notesWords ? Math.max(1000, d.notesWords + 500) : 1000;
+let notesFailAt = 0;
+function maybeAutoNotes(n){
+  if (!draft || notesBusy || !sampleFn || draft.complete || Date.now() - notesFailAt < 10*60e3) return;
+  if (n >= nextAutoAt(draft)) runNotes(true);
+}
+// Manual review unlocks at 2,000 words or when "Draft finished" is ticked.
+const canReview = n => !!draft && (n >= 2000 || !!draft.doneFlag);
+function setNotesGate(n){
+  const b = $("#nGo"); if (!b) return;
+  b.disabled = notesBusy || !canReview(n);
+  const g = $("#nGate"); if (g) g.textContent = canReview(n) ? "" : `Unlocks at 2,000 words (${(2000 - n).toLocaleString()} to go) or when Draft finished is ticked.`;
+  const a = $("#nAuto"); if (a) a.textContent = draft.complete ? "" : `Next auto-review at ${nextAutoAt(draft).toLocaleString()} words`;
+}
+
+/* ---------- typo highlights (CSS Custom Highlight API: marks the text without changing it) ---------- */
+const canHL = !!(window.CSS && CSS.highlights && window.Highlight);
+let typoTimer = null;
+function highlightTypos(){
+  if (!canHL) return;
+  CSS.highlights.delete("typo");
+  const list = (draft?.notes?.typos || []).filter(t => t && t.wrong && t.wrong !== t.fix);
+  if (!list.length) return;
+  const re = new RegExp("(^|[^\\p{L}\\p{N}'’])(" + list.map(t => t.wrong.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")(?=$|[^\\p{L}\\p{N}'’])", "gu");
+  const ranges = [], walk = document.createTreeWalker($("#editor"), NodeFilter.SHOW_TEXT);
+  for (let n = walk.nextNode(); n; n = walk.nextNode()){
+    if (n.parentElement && n.parentElement.closest(".cite,.sug")) continue;
+    re.lastIndex = 0; let m;
+    while ((m = re.exec(n.data))){ const s = m.index + m[1].length, r = new Range(); r.setStart(n, s); r.setEnd(n, s + m[2].length); ranges.push(r); }
+  }
+  if (ranges.length) CSS.highlights.set("typo", new Highlight(...ranges));
+}
+function fixTypo(i){
+  const t = draft?.notes?.typos?.[i]; if (!t || !t.fix) return;
+  snapshot(`Before fixing “${t.wrong}”`);
+  const re = new RegExp("(^|[^\\p{L}\\p{N}'’])" + t.wrong.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?=$|[^\\p{L}\\p{N}'’])", "gu");
+  const walk = document.createTreeWalker($("#editor"), NodeFilter.SHOW_TEXT); let count = 0;
+  for (let n = walk.nextNode(); n; n = walk.nextNode()){
+    if (n.parentElement && n.parentElement.closest(".cite")) continue;
+    const v = n.data.replace(re, (all, pre) => { count++; return pre + t.fix; });
+    if (v !== n.data) n.data = v;
+  }
+  t.done = true; onEdit(); renderNotes(); toast(count ? `Fixed ${count} × “${t.wrong}”` : "Already fixed");
+}
+
 async function runNotes(auto){
   if (!draft || notesBusy) return;
   if (!sampleFn){ renderNotes("Claude isn't connected in this view, so recommendations can't run."); return; }
   const n = wordCount();
   notesBusy = true; renderNotes();
-  if (auto) toast("1,000+ words: your editor is reading");
+  await saveNow(); // autosave whenever a review runs
+  if (auto) toast(`Saved. Editor's review started at ${n.toLocaleString()} words`);
   const c = CATS[draft.category];
   const ask = `${FRAMEWORK}
 Form: ${c.name} — ${c.structure.map(s=>s[0]).join(" > ")}; ${c.range[0]}-${c.range[1]} words (now ${n}).
-Prompt: ${draft.prompt.prompt}
+${draft.doneFlag
+  ? `The writer marked this draft finished. Ignore the original prompt in every note. Only check it here: list the prompt's key concepts (3-8); if the draft references fewer than 40% of them (more than 60% missing), set promptGap to one sentence naming what's missing; otherwise set promptGap to "". Prompt: ${draft.prompt.prompt}`
+  : `Starting prompt (a point of departure, not a rubric: never grade the draft on how closely it follows the prompt or push it back toward it; judge the piece the draft is becoming): ${draft.prompt.prompt}`}
 ${draft.notes ? "Your last verdict: " + (draft.notes.headline||"") + " — say what changed.\n" : ""}Draft:
 """
 ${docToText().slice(0, 40000)}
 """
 Quotes exact, <=20 words. Notes 1-2 sentences. Max 3 items in leaveAlone, cut, confidence.
-JSON only: {"headline":"","readiness":"early draft|working draft|near final|ready","standards":[{"name":"Interior life|Language|Moral weight|In the room|Voice|Truth or comfort|Format & structure","rating":"strong|mixed|weak","note":"","quote":"","example":"rewrite"}],"leaveAlone":[{"quote":"","why":""}],"cut":[{"quote":"","why":"","instead":""}],"priorities":["3, in order"],"confidence":[{"claim":"","level":"%","trustworthyWhen":""}],"selfCritique":""}
+typos: clear spelling mistakes only, max 15; "wrong" exactly as it appears in the draft. Exclude names, dialect, foreign words, deliberate coinages or stylistic breaks (restraint).
+edits: up to 8 line edits you would mark on the manuscript (tighten, cut, fix grammar or rhythm). "find" = 3-30 consecutive words copied exactly from one paragraph; "replace" = your version ("" to cut); "why" <= 12 words. Leave voice and deliberate rule-breaking alone.
+JSON only: {"typos":[{"wrong":"","fix":""}],"edits":[{"find":"","replace":"","why":""}],"headline":"","readiness":"early draft|working draft|near final|ready","standards":[{"name":"Interior life|Language|Moral weight|In the room|Voice|Truth or comfort|Format & structure","rating":"strong|mixed|weak","note":"","quote":"","example":"rewrite"}],"leaveAlone":[{"quote":"","why":""}],"cut":[{"quote":"","why":"","instead":""}],"priorities":["3, in order"],"confidence":[{"claim":"","level":"%","trustworthyWhen":""}],"selfCritique":""${draft.doneFlag ? ',"promptGap":""' : ""}}
 All 7 standards.`;
   try{
+    if (reviewOn) exitReview();
     draft.notes = await askJSON(ask, "complex");
     draft.notesAt = Date.now(); draft.notesWords = n; draft.notesHash = hashText(docToText());
-    scheduleSave();
-  }catch(e){ notesBusy=false; renderNotes(aiError(e)); return; }
+    await saveNow();
+  }catch(e){ notesBusy=false; notesFailAt = Date.now(); renderNotes(aiError(e)); return; }
   notesBusy = false;
   renderNotes();
+  highlightTypos();
   if (!auto) switchPane("notes");
 }
 function renderNotes(errMsg){
   const el = $("#p-notes"); if (!draft) return;
   const n = wordCount(), N = draft.notes;
-  const head = `<div class="rhead"><span class="num">${n.toLocaleString()} words</span>
-    ${n<1000?`<span class="chip alt">Auto-review at 1,000</span>`:`<span class="chip keep">Auto-review on</span>`}
-    <span class="grow"></span><button class="btn small primary" id="nGo" ${notesBusy?"disabled":""}>Get recommendations</button></div>
-    <p class="hint" style="margin:-6px 0 14px">Notes run automatically whenever you reopen or refresh a draft of 1,000+ words, and once when you cross 1,000. The button works at any length.</p>`;
+  const head = `<label class="donebox"><input type="checkbox" id="doneFlag" ${draft.doneFlag ? "checked" : ""} ${draft.complete ? "disabled" : ""}><span><b>Draft finished</b><small>You're done but still editing. Unlocks Review now. Also sets your deadline once, to 24 hours from now or 12 hours before the week ends, whichever is later.</small></span></label>
+    <div class="rhead"><span class="num">${n.toLocaleString()} words</span><span class="chip alt" id="nAuto"></span>
+    <span class="grow"></span><button class="btn small primary" id="nGo">Review now</button></div>
+    <p class="hint" id="nGate" style="margin:-6px 0 14px"></p>`;
   let body = "";
   if (errMsg) body = `<div class="err">${esc(errMsg)}</div>`;
-  else if (notesBusy) body = loadingHTML("Your editor is reading the draft…");
-  else if (!N) body = `<div class="empty">No notes yet. Keep writing, or ask for recommendations now.</div>`;
+  else if (notesBusy) body = loadingHTML("Your editor is reading the draft. This takes about a minute.");
+  else if (!N) body = `<div class="empty">No notes yet. The first review runs at 1,000 words.</div>`;
   else {
     body = `
     <div class="sec"><div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap"><span class="chip">${esc(N.readiness||"")}</span><span class="chip alt">Read at ${(draft.notesWords||0).toLocaleString()} words · ${new Date(draft.notesAt).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}</span></div>
       <p class="verdict">${esc(N.headline)}</p></div>
-    <div class="sec"><h3>Priorities</h3><ol style="padding-left:20px;margin:0;font-size:14px">${(N.priorities||[]).map(p=>`<li style="margin-bottom:6px">${esc(p)}</li>`).join("")}</ol></div>
+    ${N.promptGap ? `<p class="note" style="margin:0 0 14px"><b>Far from the prompt:</b> ${esc(N.promptGap)}</p>` : ""}
+    ${(N.priorities||[]).length ? `<div class="sec"><h3>Priorities</h3><ol style="padding-left:20px;margin:0;font-size:14px">${N.priorities.map(p=>`<li style="margin-bottom:6px">${esc(p)}</li>`).join("")}</ol></div>` : ""}<!--ET-->
     <div class="sec"><h3>Against the standard</h3>${(N.standards||[]).map(s=>`
       <div class="std ${esc(s.rating)}"><h4>${esc(s.name)} <span class="chip ${s.rating==="strong"?"keep":s.rating==="weak"?"cut":"warn"}">${esc(s.rating)}</span></h4>
-      <p>${esc(s.note)}</p>${s.quote?`<div class="quote">“${esc(s.quote)}”</div>`:""}${s.example?`<div class="better"><b>Try:</b> ${esc(s.example)}</div>`:""}</div>`).join("")}</div>
-    <div class="sec"><h3>Restraint: leave these alone</h3>${(N.leaveAlone||[]).map(k=>`<div class="mark keep"><div class="quote">“${esc(k.quote)}”</div>${esc(k.why)}</div>`).join("") || `<p class="src">Nothing flagged.</p>`}</div>
-    <div class="sec"><h3>Ruthlessness: cut or change</h3>${(N.cut||[]).map(k=>`<div class="mark cut"><div class="quote">“${esc(k.quote)}”</div>${esc(k.why)}${k.instead?`<div class="better" style="color:var(--ink)"><b>Instead:</b> ${esc(k.instead)}</div>`:""}</div>`).join("") || `<p class="src">Nothing flagged.</p>`}</div>
+      <p>${esc(s.note)}</p>${s.quote?`<button class="quote jump" data-q="${esc(s.quote)}" title="Show in the draft">“${esc(s.quote)}”</button>`:""}${s.example?`<div class="better"><b>Try:</b> ${esc(s.example)}</div>`:""}</div>`).join("")}</div>
+    <div class="sec"><h3>Restraint: leave these alone</h3>${(N.leaveAlone||[]).map(k=>`<div class="mark keep"><button class="quote jump" data-q="${esc(k.quote)}" title="Show in the draft">“${esc(k.quote)}”</button>${esc(k.why)}</div>`).join("") || `<p class="src">Nothing flagged.</p>`}</div>
+    <div class="sec"><h3>Ruthlessness: cut or change</h3>${(N.cut||[]).map(k=>`<div class="mark cut"><button class="quote jump" data-q="${esc(k.quote)}" title="Show in the draft">“${esc(k.quote)}”</button>${esc(k.why)}${k.instead?`<div class="better" style="color:var(--ink)"><b>Instead:</b> ${esc(k.instead)}</div>`:""}</div>`).join("") || `<p class="src">Nothing flagged.</p>`}</div>
     <div class="sec"><h3>Confidence</h3><ul>${(N.confidence||[]).map(c=>`<li><b>${esc(c.level)}</b> — ${esc(c.claim)} <span class="src">Holds when: ${esc(c.trustworthyWhen)}</span></li>`).join("")}</ul></div>
     <div class="sec"><h3>The editor's self-critique</h3><p style="font-family:var(--font-body);font-size:15px">${esc(N.selfCritique)}</p></div>`;
   }
+  let etBlock = "";
+  const E = (N && N.edits || []).filter(e => e && e.find);
+  if (N && !notesBusy && !errMsg && E.length){
+    const pend = E.filter(e => !e.status).length, acc = E.filter(e => e.status === "accepted").length, dec = E.filter(e => e.status === "declined").length;
+    etBlock += `<div class="sec"><h3>Line edits <span class="chip ${pend ? "" : "keep"}">${pend} to review</span></h3>
+      <p class="hint" style="margin:0 0 8px">${acc} accepted · ${dec} declined${E.some(e => e.status === "gone") ? " · some no longer match the text" : ""}</p>
+      ${pend ? (reviewOn ? `<button class="btn small" id="nRvExit">Back to writing</button>` : `<button class="btn small primary" id="nRv">Review edits in the draft</button>`) : ""}
+      ${pend ? `<ul class="whys">${E.filter(e => !e.status).map(e => `<li><span class="src">“${esc(e.find.length > 60 ? e.find.slice(0,57) + "…" : e.find)}”</span> ${esc(e.why || "")}</li>`).join("")}</ul>` : ""}</div>`;
+  }
+  const T = (N && N.typos || []).filter(t => t && t.wrong && t.wrong !== t.fix);
+  if (N && !notesBusy && !errMsg) etBlock += `<div class="sec"><h3>Typos <span class="chip ${T.length ? "warn" : "keep"}">${T.length}</span></h3>${T.length ? `<p class="hint" style="margin:0 0 8px">${canHL ? "Highlighted in yellow in the draft." : "Your browser can't highlight them in the draft."}</p><div class="typos">${T.map(t => { const i = N.typos.indexOf(t); return `<span class="typo ${t.done ? "done" : ""}"><s>${esc(t.wrong)}</s> → <b>${esc(t.fix)}</b>${t.done ? "" : ` <button class="btn small ghost" data-fix="${i}">Fix</button>`}</span>`; }).join("")}</div>` : `<p class="src">None found.</p>`}</div>`;
+  body = body.includes("<!--ET-->") ? body.replace("<!--ET-->", etBlock) : etBlock + body;
   el.innerHTML = head + body;
   $("#nGo").onclick = () => runNotes(false);
+  $("#doneFlag").onchange = e => {
+    draft.doneFlag = e.target.checked;
+    const now = Date.now();
+    if (draft.doneFlag && !draft.doneAdj && !draft.complete && !draft.finishing && !(draft.arch && !draft.arch.met) && deadlineOf(draft) > now){
+      draft.deadline = Math.max(now + 24*HR, startOf(draft) + WEEK - 12*HR);
+      draft.doneAdj = true; clockKey = "";
+      toast(`Countdown set to ${when(draft.deadline)}`);
+    }
+    scheduleSave(); setNotesGate(wordCount()); applyLocks(); renderNotes();
+  };
+  $$("[data-fix]").forEach(b => b.onclick = () => fixTypo(+b.dataset.fix));
+  if ($("#nRv")) $("#nRv").onclick = enterReview;
+  $$("#p-notes .jump").forEach(b => b.onclick = () => jumpTo(b.dataset.q));
+  if ($("#nRvExit")) $("#nRvExit").onclick = () => exitReview();
+  setNotesGate(n);
+  if ($("#reviewBtn")) renderReviewBar();
+}
+
+/* ---------- jump from a note to the quoted text ---------- */
+// Matches across formatting and line breaks, ignoring case, curly quotes and spacing; falls back to the longest matching opening words.
+function jumpTo(q){
+  const norm = s => s.replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/[—–]/g, "-").toLowerCase();
+  const nodes = [], walk = document.createTreeWalker(editor(), NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest(".sb,.cite") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  let text = "", map = [];
+  for (let n = walk.nextNode(); n; n = walk.nextNode()){
+    for (let i = 0; i < n.data.length; i++){
+      const ch = n.data[i];
+      if (/\s/.test(ch)){ if (text.endsWith(" ")) continue; text += " "; map.push([n, i]); }
+      else { text += norm(ch); map.push([n, i]); }
+    }
+    if (!text.endsWith(" ")){ text += " "; map.push([n, n.data.length]); }
+  }
+  let needle = norm(q).replace(/\s+/g, " ").replace(/^[\s".…]+|[\s".…]+$/g, "").trim();
+  let k = text.indexOf(needle);
+  while (k < 0 && needle.split(" ").length > 3){ needle = needle.split(" ").slice(0, -1).join(" "); k = text.indexOf(needle); }
+  if (k < 0 || !needle){ toast("Couldn't find that passage. It may have changed since the review."); return; }
+  const [sn, so] = map[k], [en, eo] = map[k + needle.length - 1];
+  const r = document.createRange(); r.setStart(sn, so); r.setEnd(en, Math.min(eo + 1, en.data.length));
+  const el = sn.parentElement; el.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "center" });
+  if (canHL){ CSS.highlights.set("jump", new Highlight(r)); clearTimeout(jumpTo._t); jumpTo._t = setTimeout(() => CSS.highlights.delete("jump"), 4000); }
+  if (!reviewOn){ const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+}
+
+/* ---------- safety copy: saved before the app changes your text, restorable from the Format tab ---------- */
+function snapshot(reason){
+  if (!draft) return;
+  draft.prev = { html: editorHTML(), words: wordCount(), at: Date.now(), reason };
+  saveNow(); renderPrev();
+}
+function renderPrev(){
+  const box = $("#prevBox"); if (!box || !draft) return;
+  const P = draft.prev;
+  box.innerHTML = P ? `<div class="h4" style="margin-top:20px">Version before the last automatic change</div>
+    <div class="hist"><b>${esc(P.reason)}</b> · ${(P.words||0).toLocaleString()} words · ${new Date(P.at).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}
+    <div class="actions" style="margin-top:8px"><button class="btn small" id="prevRestore">Restore this version</button></div></div>` : "";
+  const b = $("#prevRestore");
+  if (b) b.onclick = () => armed(b, () => {
+    if (reviewOn) exitReview();
+    const old = draft.prev; snapshot("Restore of an earlier version");
+    $("#editor").innerHTML = old.html; onEdit(); highlightTypos(); toast("Earlier version restored");
+  });
+}
+
+/* ---------- review mode: the editor's line edits, inline, accept or decline ---------- */
+const pendingEdits = () => (draft?.notes?.edits || []).map((e, i) => ({...e, i})).filter(e => e && e.find && !e.status);
+function enterReview(){
+  if (!draft || draft.complete) return;
+  const L = lockInfo(draft); if (L.locked){ toast(L.reason); return; }
+  snapshot("Before reviewing line edits");
+  draft.html = editorHTML(); reviewOn = true;
+  const ed = editor(); let placed = 0;
+  for (const e of pendingEdits()){
+    const walk = document.createTreeWalker(ed, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest(".sug,.cite") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    let hit = false;
+    for (let n = walk.nextNode(); n; n = walk.nextNode()){
+      const k = n.data.indexOf(e.find); if (k < 0) continue;
+      const after = n.splitText(k); after.splitText(e.find.length);
+      const s = document.createElement("span");
+      s.className = "sug" + (e.replace ? "" : " cutonly"); s.contentEditable = "false"; s.dataset.i = e.i; s.dataset.orig = e.find; s.title = e.why || "";
+      s.innerHTML = `<del>${esc(e.find)}</del>${e.replace ? `<ins>${esc(e.replace)}</ins>` : ""}<span class="sb"><button class="acc" data-acc="${e.i}" aria-label="Accept edit" title="Accept">${ic("check")}</button><button class="dec" data-dec="${e.i}" aria-label="Decline edit" title="Decline">✕</button></span>`;
+      after.replaceWith(s); hit = true; placed++; break;
+    }
+    if (!hit) draft.notes.edits[e.i].status = "gone";
+  }
+  ed.querySelectorAll("[data-acc]").forEach(b => b.onclick = () => resolveEdit(+b.dataset.acc, true));
+  ed.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => resolveEdit(+b.dataset.dec, false));
+  applyLocks(); renderReviewBar(); renderNotes();
+  if (!placed){ toast("These edits no longer match your text. Select Review now for fresh ones."); exitReview(); }
+}
+function resolveEdit(i, accept){
+  const s = editor().querySelector(`.sug[data-i="${i}"]`), e = draft.notes.edits[i]; if (!s || !e) return;
+  s.replaceWith(document.createTextNode(accept ? e.replace : e.find));
+  e.status = accept ? "accepted" : "declined";
+  editor().normalize();
+  onEdit(); renderReviewBar(); renderNotes();
+  if (!editor().querySelector(".sug")) exitReview(true);
+}
+function resolveAll(accept){ [...editor().querySelectorAll(".sug")].forEach(s => resolveEdit(+s.dataset.i, accept)); }
+function exitReview(done){
+  editor().querySelectorAll(".sug").forEach(s => s.replaceWith(document.createTextNode(s.dataset.orig || "")));
+  editor().normalize();
+  reviewOn = false; renderReviewBar(); applyLocks(); renderNotes(); scheduleSave();
+  if (done) toast("All edits reviewed");
+}
+function renderReviewBar(){
+  const bar = $("#reviewBar"), left = reviewOn ? editor().querySelectorAll(".sug").length : 0;
+  bar.hidden = !reviewOn;
+  if (reviewOn) bar.innerHTML = `<b>Reviewing edits</b><span>${left} left · hover a mark to see why</span><span class="grow"></span>
+    <button class="btn small" id="rvAcc">Accept all</button><button class="btn small" id="rvDec">Decline all</button><button class="btn small primary" id="rvDone">Back to writing</button>`;
+  if (reviewOn){ $("#rvAcc").onclick = () => resolveAll(true); $("#rvDec").onclick = () => resolveAll(false); $("#rvDone").onclick = () => exitReview(); }
+  const n = pendingEdits().length, tb = $("#reviewBtn");
+  tb.hidden = !n || reviewOn; tb.textContent = `Review edits (${n})`;
 }
 
 /* =====================================================================
@@ -1762,16 +2115,16 @@ async function download(kind){
     if (r && r.status === "saved") toast("Saved to your computer");
   }catch(e){
     if (e && e.code === "declined") return;
-    if (e && (e.code === "unavailable" || e.code === "not_granted")){ $("#dlDocx").hidden = $("#dlMd").hidden = true; toast("Downloads aren't available in this view"); return; }
-    toast((e && e.message) || "The download didn't work");
+    if (e && (e.code === "unavailable" || e.code === "not_granted")){ $("#dlDocx").hidden = $("#dlMd").hidden = true; toast("Downloads aren't available here. Use Copy as text instead."); return; }
+    toast((e && e.message) || "Download failed. Try again, or use Copy as text.");
   }
 }
 
 async function copyDraft(){
   const refs = $("#refs").innerText.trim();
   const text = docToText() + (refs ? "\n\n" + refs : "");
-  try { await navigator.clipboard.writeText(text); toast("Draft copied as text"); }
-  catch { toast("Copy was blocked: select the text in the page and copy it"); }
+  try { await navigator.clipboard.writeText(text); toast("Copied as plain text"); }
+  catch { toast("Your browser blocked copying. Select the text and press Ctrl+C."); }
 }
 
 function init(){
@@ -1785,6 +2138,10 @@ function init(){
   document.addEventListener("keydown", e => { if (e.key === "Escape") $$("details.menu[open]").forEach(m => m.open = false); });
   $$("#exportMenu .mi").forEach(b => b.addEventListener("click", () => { $("#exportMenu").open = false; }));
   $("#copyBtn").onclick = copyDraft;
+  $("#saveBtn").onclick = manualSave;
+  if (onGitHub) $("#pushBtn").hidden = true; else $("#pushBtn").onclick = saveAndPush;
+  $("#reopenBtn").onclick = () => { $("#draftMenu").open = false; reopenDraft(draft); };
+  document.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s"){ e.preventDefault(); manualSave(); } });
   // Text size for the manuscript page (a display setting; remembered in this browser).
   const setSize = v => { document.documentElement.style.setProperty("--ed-size", v + "px"); $("#fontSize").value = v; };
   try { const s = localStorage.getItem("promptdesk.fontSize"); if (s) setSize(s); } catch {}
@@ -1802,7 +2159,9 @@ function init(){
   $("#briefToggle").onclick = () => { const b=$("#brief"); const c=b.classList.toggle("collapsed"); $("#briefToggle").textContent = c ? "Show full prompt" : "Hide prompt"; $("#briefToggle").setAttribute("aria-expanded", !c); };
   $$(".rtabs .tab").forEach(t => t.onclick = () => switchPane(t.dataset.pane));
   wireToolbar();
-  window.addEventListener("beforeunload", () => { if (draft) { try { localStore.put({...draft, html:$("#editor").innerHTML}); } catch {} } });
+  window.addEventListener("beforeunload", () => { if (draft) { try { localStore.put({...draft, html:editorHTML()}); } catch {} } });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && draft) saveNow(); });
+  window.addEventListener("pagehide", () => { if (draft) saveNow(); });
   setAIHint();
   renderDrafts();
   initPlatform().then(async () => {

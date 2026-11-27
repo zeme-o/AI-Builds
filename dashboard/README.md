@@ -39,6 +39,11 @@ A scheduled Claude task runs every day at 5:42 am (Eastern). It exports the clau
 changed there into the data repo (see `tools/sync_claude.py` in `ai-builds-data`). It can also be started from the
 **AI-Builds Push** page on claude.ai.
 
+## Writing app code
+`apps/writing/index.html` is generated from Prompt Desk on claude.ai by `tools/port_writing.py`, then
+`tools/csp.py`. Don't edit it by hand: the next push overwrites it. The daily push (and **Save & push** in
+Prompt Desk) downloads Prompt Desk's current code, converts it and commits it only if it changed.
+
 ## Where the AI runs
 Writing's AI steps (prompts, research, editor's notes, ink, summaries) run in **Claude**. The page
 shows the request, copies it and opens claude.ai; you paste Claude's reply back. No API key is
