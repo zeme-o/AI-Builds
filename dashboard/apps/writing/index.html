@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CuKLz5OMm2H5m2jPwLxaKF8UCbLaLDYfdauDlH4IM10=' 'sha256-Cl2LjhEL6h6t51j0dSswxRbvV7/2TqFMo9drnB8QmiU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Q8nt+zSWj4xN5e2HlTCqqdJfCmcPGE9A8oT7j2asu8o=' 'sha256-dK8IV5niJ7AMd6iTaLMUvuw/zHKniQ9+jOvCZLiMViE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <script src="../../shared/aib-store.js" data-app="writing" data-home="../../" data-title="Writing"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Writing</title>
-<script>try{document.documentElement.dataset.pal=localStorage.getItem("promptdesk.pal")||"ink"}catch(e){document.documentElement.dataset.pal="ink"}</script>
+<script>try{document.documentElement.dataset.pal=localStorage.getItem("promptdesk.palette")||"plum"}catch(e){document.documentElement.dataset.pal="plum"}</script>
 <meta name="claude:search" content="Prompt Desk is a writing-prompt dashboard: describe a situation, a place and a feeling, get three prompts in different forms, then write against a 72-hour countdown with research, editor's notes and ink illustrations beside the page. It looks like a writer's desk of washi paper and sumi ink. Similar to a writing app or a creative-writing workbook.">
 <link rel="stylesheet" href="../../vendor/fonts/desk-fonts.css">
 <style id="desk-fonts">/* Literata (TypeTogether/Google), Shippori Mincho (FONTDASU), iA Writer Quattro (iA, from IBM Plex): SIL Open Font License 1.1 */
@@ -34,10 +34,10 @@
 }
 /* Triadic palettes: hues 120° apart in OKLCH, chroma kept low so text stays calm.
    lead = backgrounds and links (60%), secondary = the floating panel and chips (30%), accent = actions and the seal (10%). */
-:root,:root[data-pal="ink"]{--paper:#f3f7fe;--surface:#fafcff;--panel:#e7f4e7;--rule:#d4d9e4;--ink:#1a1e27;--muted:#525865;--pencil:#3e5485;--pencil-soft:#dee8fd;--seal:#a34a3d;--on-seal:#fcfcfc;--seal-soft:#ffe4df;--cut:#ac3031;--cut-soft:#ffe4e1;--keep:#2c6d3e;--keep-soft:#def1e1;--warn:#8d5e00;--warn-soft:#fbedd1;--sec:oklch(0.62 0.09 145)}
+:root[data-pal="ink"]{--paper:#f3f7fe;--surface:#fafcff;--panel:#e7f4e7;--rule:#d4d9e4;--ink:#1a1e27;--muted:#525865;--pencil:#3e5485;--pencil-soft:#dee8fd;--seal:#a34a3d;--on-seal:#fcfcfc;--seal-soft:#ffe4df;--cut:#ac3031;--cut-soft:#ffe4e1;--keep:#2c6d3e;--keep-soft:#def1e1;--warn:#8d5e00;--warn-soft:#fbedd1;--sec:oklch(0.62 0.09 145)}
 :root[data-pal="teal"]{--paper:#f0f9fa;--surface:#f8fdfd;--panel:#f8ebf8;--rule:#cedcde;--ink:#142122;--muted:#4a5c5e;--pencil:#006169;--pencil-soft:#d2eef1;--seal:#7e5e00;--on-seal:#fcfcfc;--seal-soft:#f6ead1;--cut:#ac3031;--cut-soft:#ffe4e1;--keep:#2c6d3e;--keep-soft:#def1e1;--warn:#8d5e00;--warn-soft:#fbedd1;--sec:oklch(0.62 0.09 325)}
 :root[data-pal="sage"]{--paper:#f2f9f3;--surface:#f9fdfa;--panel:#eaf0ff;--rule:#d2dcd4;--ink:#18211a;--muted:#505c52;--pencil:#2e623b;--pencil-soft:#dbeede;--seal:#a34a3d;--on-seal:#fcfcfc;--seal-soft:#ffe4df;--cut:#ac3031;--cut-soft:#ffe4e1;--keep:#2c6d3e;--keep-soft:#def1e1;--warn:#8d5e00;--warn-soft:#fbedd1;--sec:oklch(0.62 0.09 270)}
-:root[data-pal="plum"]{--paper:#faf5fb;--surface:#fdfbfe;--panel:#f8efe0;--rule:#ded6e0;--ink:#221b23;--muted:#5e5460;--pencil:#6a4572;--pencil-soft:#f1e2f5;--seal:#00787d;--on-seal:#fcfcfc;--seal-soft:#d1f3f4;--cut:#ac3031;--cut-soft:#ffe4e1;--keep:#2c6d3e;--keep-soft:#def1e1;--warn:#8d5e00;--warn-soft:#fbedd1;--sec:oklch(0.62 0.09 80)}
+:root,:root[data-pal="plum"]{--paper:#faf5fb;--surface:#fdfbfe;--panel:#f8efe0;--rule:#ded6e0;--ink:#221b23;--muted:#5e5460;--pencil:#6a4572;--pencil-soft:#f1e2f5;--seal:#00787d;--on-seal:#fcfcfc;--seal-soft:#d1f3f4;--cut:#ac3031;--cut-soft:#ffe4e1;--keep:#2c6d3e;--keep-soft:#def1e1;--warn:#8d5e00;--warn-soft:#fbedd1;--sec:oklch(0.62 0.09 80)}
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){--paper:#131519;--surface:#191c21;--panel:#1c241c;--rule:#32353c;--ink:#e3e6ec;--muted:#a6abb5;--pencil:#a6beef;--pencil-soft:#263045;--seal:#e39385;--on-seal:#16100f;--seal-soft:#402622;--cut:#ed8c84;--cut-soft:#442321;--keep:#8ec899;--keep-soft:#1c3121;--warn:#e0b771;--warn-soft:#3a2b11;--sec:oklch(0.72 0.08 145);color-scheme:dark}
   :root[data-pal="teal"]:not([data-theme="light"]){--paper:#111617;--surface:#161d1e;--panel:#261f26;--rule:#2e3738;--ink:#e0e8e9;--muted:#a1aeaf;--pencil:#82ccd5;--pencil-soft:#14363a;--seal:#c8a65d;--on-seal:#14110d;--seal-soft:#372c15;--cut:#ed8c84;--cut-soft:#442321;--keep:#8ec899;--keep-soft:#1c3121;--warn:#e0b771;--warn-soft:#3a2b11;--sec:oklch(0.72 0.08 325)}
@@ -196,12 +196,6 @@ details.more[open] summary::before{content:"− "}
 details.menu.down .mlist{bottom:auto;top:calc(100% + 6px)}
 .rmenu summary{min-width:36px;justify-content:center;font-size:16px;line-height:1}
 .rmenu summary::after{display:none}
-.brief{align-items:center}
-.brief .bt{display:flex;gap:10px;align-items:center}
-.brief .bt .meta{margin:0;flex:0 0 auto;flex-wrap:nowrap}
-.brief .bt p{flex:1;min-width:0}
-.brief:not(.collapsed) .bt{flex-wrap:wrap}
-.brief:not(.collapsed) .bt .meta{flex-wrap:wrap}
 .tb[data-tip]{position:relative}
 .tb[data-tip]:hover::after,.tb[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--ink);color:var(--surface);font:500 12px/1.3 var(--font-ui);padding:5px 8px;border-radius:6px;white-space:nowrap;z-index:20;pointer-events:none}
 .tb.on{background:var(--pencil-soft);color:var(--pencil)}
@@ -260,11 +254,14 @@ details.menu.down .mlist{bottom:auto;top:calc(100% + 6px)}
 #v-write{display:none;min-height:0}
 #v-write.on{display:flex;position:relative;flex:1 1 auto;min-height:0}
 .left{display:flex;flex-direction:column;min-height:0}
-.brief{padding:12px 20px;border-bottom:1px solid var(--rule);background:var(--surface);display:flex;gap:12px;align-items:flex-start}
-.brief .bt{flex:1;min-width:0}
-.brief .bt .meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
-.brief p{margin:0;font-family:var(--font-body);font-size:15px}
-.brief.collapsed p{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.brief{padding:8px 8px 8px 14px;display:flex;gap:10px;align-items:flex-start}
+.brief .bt{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:32px}
+.brief .bt .meta{display:flex;gap:6px;flex:0 0 auto;margin:0}
+.brief p{margin:0;flex:1;min-width:0;font-family:var(--font-body);font-size:15px;cursor:pointer}
+.brief.collapsed p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brief:not(.collapsed) .bt{display:block;padding:4px 0 6px}
+.brief:not(.collapsed) .bt .meta{flex-wrap:wrap;margin-bottom:10px}
+.brief:not(.collapsed) p{font-size:16px;line-height:1.6;max-width:75ch;cursor:auto}
 .toolbar{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:8px 20px;border-bottom:1px solid var(--rule);background:var(--surface)}
 .toolbar .sep{width:1px;height:22px;background:var(--rule);margin:0 4px}
 .tb .ic{width:18px;height:18px;vertical-align:-4px}
@@ -314,11 +311,38 @@ details.menu .mlist{position:absolute;right:0;bottom:calc(100% + 6px);z-index:5;
 .meter b{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--cut)}
 
 .right{display:flex;flex-direction:column;min-height:0;background:var(--panel)}
+
+/* floating, expandable cards (everything except the header) */
+.left{gap:8px;padding-top:10px;padding-bottom:10px;padding-left:10px}
+#v-write.railoff .left,#v-write.focus .left{padding-right:10px}
+.brief,.clock,.toolbar,.foot,.reviewbar,#draftBanner{border:1px solid var(--rule);border-radius:14px;background:var(--surface);box-shadow:0 8px 22px -16px rgba(15,20,40,.3)}
+.reviewbar{background:var(--pencil-soft)}
+#draftBanner{margin:0;width:auto;max-width:none;background:var(--cut-soft);border-color:transparent}
+.clock{padding:12px 14px 6px}
+.toolbar{padding:4px 6px 4px 10px}
+.foot{padding:6px 8px 6px 14px}
+.scroller{padding:6px 12px 40px;background:transparent}
+.ctog{flex:0 0 auto;margin-left:auto;width:32px;height:32px;border:0;border-radius:999px;background:transparent;color:var(--muted);display:inline-grid;place-items:center;cursor:pointer}
+.ctog:hover{background:var(--pencil-soft);color:var(--ink)}
+.ctog .ic{width:18px;height:18px;transition:transform .2s ease}
+.ctog[aria-expanded="false"] .ic{transform:rotate(-90deg)}
+.toolbar.min .tmore{display:none}
+.foot.min .meter,.foot.min .fbtns{display:none}
+.panel,.home > section.options,.home > section.drafts{background:var(--surface);border:1px solid var(--rule);border-radius:16px;box-shadow:0 10px 26px -18px rgba(15,20,40,.3)}
+.home > section.options,.home > section.drafts{padding:16px 20px 18px}
+.fcard{position:relative}
+.fcard > .ctog{position:absolute;top:14px;right:14px}
+.dhead .ctog{margin-left:4px}
+.newp.min > :not(h2):not(.ctog){display:none}
+.newp.min h2{margin:0}
+#optSec.min #optBox{display:none}
+.drafts.min > :not(.dhead){display:none}
+@media (prefers-reduced-motion: reduce){.ctog .ic{transition:none}}
 /* floating panel: a card over the right side; the writing column keeps the rest */
 .left{flex:1 1 auto;min-width:0;padding-right:var(--rail,30%);transition:padding .2s ease}
 .right{position:absolute;top:10px;right:10px;bottom:10px;width:calc(var(--rail,30%) - 20px);border:1px solid var(--rule);border-radius:16px;box-shadow:0 22px 44px -22px rgba(15,20,40,.38),0 2px 8px rgba(15,20,40,.08);overflow:hidden;z-index:6}
 #v-write.railoff .right,#v-write.focus .right{display:none}
-#v-write.railoff .left,#v-write.focus .left{padding-right:0}
+#v-write.railoff .left,#v-write.focus .left{padding-right:10px}
 .railopen{position:absolute;right:14px;bottom:76px;z-index:6;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);background:var(--panel);color:var(--pencil);border-radius:999px;padding:8px 14px;font-weight:600;font-size:13px;cursor:pointer;box-shadow:0 10px 24px -12px rgba(15,20,40,.4)}
 .railopen[hidden],#v-write.focus .railopen{display:none}
 .railx{margin-left:4px}
@@ -498,7 +522,7 @@ b.lost{color:var(--cut)}
   #v-write.on{display:flex;flex-direction:column;overflow:hidden}
   .mswitch{display:flex;margin:8px 14px 0;align-self:stretch}
   .mswitch button{flex:1}
-  .left{padding-right:0} .right{position:static;width:auto;border:0;border-radius:0;box-shadow:none} .railopen{display:none!important} .railx{display:none}
+  .left{padding:6px;gap:6px} #v-write.railoff .left{padding-right:6px} .right{position:static;width:auto;border:0;border-radius:0;box-shadow:none} .railopen{display:none!important} .railx{display:none}
   #v-write .right{display:none}
   #v-write.mpanel .left{display:none}
   #v-write.mpanel .right{display:flex;flex:1 1 auto;min-height:0}
@@ -509,8 +533,8 @@ b.lost{color:var(--cut)}
   .brief .bt{gap:8px}
   .brief .bt .meta .chip:not(:first-child){display:none}
   .brief .bt p{font-size:14px}
-  .brief #briefToggle{font-size:12px;padding:2px 6px}
   .brief:not(.collapsed) .bt .meta .chip{display:inline-flex}
+  .brief.collapsed .bt .meta{display:none}
   .clock:not(.open){display:flex;flex-wrap:wrap;gap:4px 10px;padding:6px 14px}
   .clock:not(.open) .chead{flex-wrap:wrap;gap:6px 10px}
   .clock:not(.open) .due,.clock:not(.open) .chint{font-size:12px}
@@ -558,7 +582,7 @@ b.lost{color:var(--cut)}
 a.btn{text-decoration:none}
 
 /* review mode */
-.reviewbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 20px;background:var(--pencil-soft);color:var(--pencil);border-bottom:1px solid var(--rule);font-size:13px}
+.reviewbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 14px;background:var(--pencil-soft);color:var(--pencil);font-size:13px}
 .reviewbar b{font-size:14px}
 .reviewbar span{color:var(--ink)}
 .reviewbar .grow{flex:1}
@@ -673,6 +697,7 @@ details.form .spec h3{display:none}
   <symbol id="i-spark" viewBox="0 0 256 256" fill="currentColor"><path d="M196.89,130.94,144.4,111.6,125.06,59.11a13.92,13.92,0,0,0-26.12,0L79.6,111.6,27.11,130.94a13.92,13.92,0,0,0,0,26.12L79.6,176.4l19.34,52.49a13.92,13.92,0,0,0,26.12,0L144.4,176.4l52.49-19.34a13.92,13.92,0,0,0,0-26.12Zm-4.15,14.86-55.08,20.3a6,6,0,0,0-3.56,3.56l-20.3,55.08a1.92,1.92,0,0,1-3.6,0L89.9,169.66a6,6,0,0,0-3.56-3.56L31.26,145.8a1.92,1.92,0,0,1,0-3.6l55.08-20.3a6,6,0,0,0,3.56-3.56l20.3-55.08a1.92,1.92,0,0,1,3.6,0l20.3,55.08a6,6,0,0,0,3.56,3.56l55.08,20.3a1.92,1.92,0,0,1,0,3.6ZM146,40a6,6,0,0,1,6-6h18V16a6,6,0,0,1,12,0V34h18a6,6,0,0,1,0,12H182V64a6,6,0,0,1-12,0V46H152A6,6,0,0,1,146,40ZM246,88a6,6,0,0,1-6,6H230v10a6,6,0,0,1-12,0V94H208a6,6,0,0,1,0-12h10V72a6,6,0,0,1,12,0V82h10A6,6,0,0,1,246,88Z"/></symbol>
   <symbol id="i-x" viewBox="0 0 256 256" fill="currentColor"><path d="M204.24,195.76a6,6,0,1,1-8.48,8.48L128,136.49,60.24,204.24a6,6,0,0,1-8.48-8.48L119.51,128,51.76,60.24a6,6,0,0,1,8.48-8.48L128,119.51l67.76-67.75a6,6,0,0,1,8.48,8.48L136.49,128Z"/></symbol>
   <symbol id="i-panel" viewBox="0 0 256 256" fill="currentColor"><path d="M216,42H40A14,14,0,0,0,26,56V200a14,14,0,0,0,14,14H216a14,14,0,0,0,14-14V56A14,14,0,0,0,216,42ZM38,200V56a2,2,0,0,1,2-2H82V202H40A2,2,0,0,1,38,200Zm180,0a2,2,0,0,1-2,2H94V54H216a2,2,0,0,1,2,2Z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 256 256" fill="currentColor"><path d="M212.24,100.24l-80,80a6,6,0,0,1-8.48,0l-80-80a6,6,0,0,1,8.48-8.48L128,167.51l75.76-75.75a6,6,0,0,1,8.48,8.48Z"/></symbol>
   <symbol id="i-help" viewBox="0 0 256 256" fill="currentColor"><path d="M138,180a10,10,0,1,1-10-10A10,10,0,0,1,138,180ZM128,74c-21,0-38,15.25-38,34v4a6,6,0,0,0,12,0v-4c0-12.13,11.66-22,26-22s26,9.87,26,22-11.66,22-26,22a6,6,0,0,0-6,6v8a6,6,0,0,0,12,0v-2.42c18.11-2.58,32-16.66,32-33.58C166,89.25,149,74,128,74Zm102,54A102,102,0,1,1,128,26,102.12,102.12,0,0,1,230,128Zm-12,0a90,90,0,1,0-90,90A90.1,90.1,0,0,0,218,128Z"/></symbol>
 </svg>
 <header class="top">
@@ -681,7 +706,7 @@ details.form .spec h3{display:none}
     <button class="tab" id="nav-prompts" aria-current="true">Prompts</button>
     <button class="tab" id="nav-write" aria-current="false" disabled>Write</button>
   </nav>
-  <details class="menu down palmenu"><summary class="palbtn" aria-label="Colour scheme" title="Colour scheme"><span class="sw3 cur"><i></i><i></i><i></i></span></summary><div class="mlist" role="menu"><div class="mhead">Colour scheme</div><button class="mi palopt" role="menuitemradio" data-pal="ink" aria-checked="false"><span class="sw3"><i style="background:#3e5485"></i><i style="background:oklch(0.62 0.09 145)"></i><i style="background:#a34a3d"></i></span><span><b>Indigo, moss, vermilion</b><small>Recommended. Blue lead for creative work; red stays for deadlines.</small></span></button><button class="mi palopt" role="menuitemradio" data-pal="teal" aria-checked="false"><span class="sw3"><i style="background:#006169"></i><i style="background:oklch(0.62 0.09 325)"></i><i style="background:#7e5e00"></i></span><span><b>Teal, plum, ochre</b><small>Avoids the red–green pair most colour-blind readers confuse.</small></span></button><button class="mi palopt" role="menuitemradio" data-pal="sage" aria-checked="false"><span class="sw3"><i style="background:#2e623b"></i><i style="background:oklch(0.62 0.09 270)"></i><i style="background:#a34a3d"></i></span><span><b>Sage, violet, terracotta</b><small>Earthy and quiet; warm accent on actions.</small></span></button><button class="mi palopt" role="menuitemradio" data-pal="plum" aria-checked="false"><span class="sw3"><i style="background:#6a4572"></i><i style="background:oklch(0.62 0.09 80)"></i><i style="background:#00787d"></i></span><span><b>Plum, ochre, teal</b><small>Moody; strongest in dark mode.</small></span></button></div></details>
+  <details class="menu down palmenu"><summary class="palbtn" aria-label="Colour scheme" title="Colour scheme"><span class="sw3 cur"><i></i><i></i><i></i></span></summary><div class="mlist" role="menu"><div class="mhead">Colour scheme</div><button class="mi palopt" role="menuitemradio" data-pal="plum" aria-checked="false"><span class="sw3"><i style="background:#6a4572"></i><i style="background:oklch(0.62 0.09 80)"></i><i style="background:#00787d"></i></span><span><b>Plum, ochre, teal</b><small>Default. Plum backgrounds, ochre panel, teal buttons. Strongest in dark mode.</small></span></button><button class="mi palopt" role="menuitemradio" data-pal="ink" aria-checked="false"><span class="sw3"><i style="background:#3e5485"></i><i style="background:oklch(0.62 0.09 145)"></i><i style="background:#a34a3d"></i></span><span><b>Indigo, moss, vermilion</b><small>Backup. Blue backgrounds, which research links to creative work.</small></span></button><button class="mi palopt" role="menuitemradio" data-pal="teal" aria-checked="false"><span class="sw3"><i style="background:#006169"></i><i style="background:oklch(0.62 0.09 325)"></i><i style="background:#7e5e00"></i></span><span><b>Teal, plum, ochre</b><small>Avoids the red–green pair most colour-blind readers confuse.</small></span></button><button class="mi palopt" role="menuitemradio" data-pal="sage" aria-checked="false"><span class="sw3"><i style="background:#2e623b"></i><i style="background:oklch(0.62 0.09 270)"></i><i style="background:#a34a3d"></i></span><span><b>Sage, violet, terracotta</b><small>Earthy and quiet; warm accent on actions.</small></span></button></div></details>
   <span class="status" id="saveStatus" hidden>Not saved yet</span>
   <button class="btn small" id="saveBtn" hidden title="Save now (Ctrl+S)">Save</button>
 </header>
@@ -693,11 +718,12 @@ details.form .spec h3{display:none}
     <div id="continueBox"></div>
     <div class="lockbar" id="lockBanner" hidden></div>
 
-    <section class="panel newp" aria-labelledby="newH">
+    <section class="panel newp fcard" aria-labelledby="newH" data-card="newp">
       <ol class="steps" id="steps" aria-label="Progress">
         <li class="on"><span>1</span>Set the scene</li><li><span>2</span>Pick a prompt</li><li><span>3</span>Write</li>
       </ol>
       <h2 id="newH">Start a new piece</h2>
+      <button class="ctog" data-tog="newp" aria-expanded="true" aria-label="Collapse new piece"><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button>
       <p class="lede">Describe a situation, a place and a feeling. Claude writes three prompts, each in a different form chosen at random, and each tied to either a current issue or a random subject.</p>
       <div class="row3">
         <div class="field"><label for="in-sit">Situation</label><input id="in-sit" type="text" autocomplete="off" placeholder="e.g. the last night shift before a ward closes"></div>
@@ -717,14 +743,15 @@ details.form .spec h3{display:none}
       </details>
     </section>
 
-    <section class="options" id="optSec" hidden aria-labelledby="optH">
+    <section class="options fcard" id="optSec" hidden aria-labelledby="optH" data-card="opts">
       <h2 id="optH">Pick a prompt</h2>
+      <button class="ctog" data-tog="opts" aria-expanded="true" aria-label="Collapse prompt choices"><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button>
       <div id="optBox"></div>
     </section>
 
     <section class="drafts" id="pausedBox" aria-labelledby="pausedH" hidden></section>
-    <section class="drafts" aria-labelledby="draftsH">
-      <div class="dhead"><h2 id="draftsH">Your drafts</h2><button class="btn small ghost" id="pushHome" title="Save, then send your drafts and Prompt Desk's features to GitHub">Save &amp; push to GitHub</button></div>
+    <section class="drafts fcard" aria-labelledby="draftsH" data-card="drafts">
+      <div class="dhead"><h2 id="draftsH">Your drafts</h2><button class="btn small ghost" id="pushHome" title="Save, then send your drafts and Prompt Desk's features to GitHub">Save &amp; push to GitHub</button><button class="ctog" data-tog="drafts" aria-expanded="true" aria-label="Collapse drafts"><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button></div>
       <div class="seg dtabs" role="tablist" aria-label="Filter drafts">
         <button role="tab" data-dt="writing">Writing <span class="n" id="nWriting"></span></button>
         <button role="tab" data-dt="complete">Complete <span class="n" id="nComplete"></span></button>
@@ -743,17 +770,17 @@ details.form .spec h3{display:none}
 <section class="view" id="v-write" aria-label="Writing workspace">
   <div class="mswitch seg" role="tablist" aria-label="Show"><button data-m="write" aria-pressed="true">Write</button><button data-m="panel" aria-pressed="false">Notes &amp; tools</button></div>
   <div class="left">
-    <div class="brief collapsed" id="brief">
+    <div class="brief collapsed" id="brief" data-card="brief">
       <div class="thumb" id="briefArt" aria-hidden="true"></div>
       <div class="bt">
         <div class="meta" id="briefMeta"></div>
         <p id="briefText"></p>
       </div>
-      <button class="btn small ghost" id="briefToggle" aria-expanded="false">Show full prompt</button>
+      <button class="ctog" data-tog="brief" aria-expanded="false" aria-label="Expand prompt"><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button>
     </div>
     <div class="clock" id="clock" aria-live="off"></div>
     <div class="lockbar" id="draftBanner" hidden></div>
-    <div class="toolbar" role="toolbar" aria-label="Formatting">
+    <div class="toolbar" role="toolbar" aria-label="Formatting" data-card="toolbar">
       <button class="tb" data-block="P" aria-label="Paragraph" data-tip="Paragraph · Ctrl+Alt+0"><svg class="ic" aria-hidden="true"><use href="#i-para"/></svg></button>
       <button class="tb" data-block="H1" aria-label="Title" data-tip="Title · Ctrl+Alt+1">H1</button>
       <button class="tb" data-block="H2" aria-label="Section heading" data-tip="Section heading · Ctrl+Alt+2">H2</button>
@@ -763,36 +790,38 @@ details.form .spec h3{display:none}
       <button class="tb" data-cmd="bold" aria-label="Bold" data-tip="Bold · Ctrl+B"><svg class="ic" aria-hidden="true"><use href="#i-bold"/></svg></button>
       <button class="tb" data-cmd="italic" aria-label="Italic" data-tip="Italic · Ctrl+I"><svg class="ic" aria-hidden="true"><use href="#i-italic"/></svg></button>
       <button class="tb" data-cmd="underline" aria-label="Underline" data-tip="Underline · Ctrl+U"><svg class="ic" aria-hidden="true"><use href="#i-under"/></svg></button>
-      <span class="sep"></span>
-      <button class="tb" data-cmd="insertUnorderedList" aria-label="Bulleted list" data-tip="Bulleted list · Ctrl+Shift+8"><svg class="ic" aria-hidden="true"><use href="#i-ul"/></svg></button>
-      <button class="tb" data-cmd="insertOrderedList" aria-label="Numbered list" data-tip="Numbered list · Ctrl+Shift+7"><svg class="ic" aria-hidden="true"><use href="#i-ol"/></svg></button>
-      <button class="tb" id="breakBtn" aria-label="Section or scene break" data-tip="Scene break · Ctrl+Alt+B">* * *</button>
-      <span class="sep"></span>
-      <button class="tb" id="citeQuick" data-tip="Insert a citation">Cite</button>
+      
+      <span class="sep tmore"></span>
+      <button class="tb tmore" data-cmd="insertUnorderedList" aria-label="Bulleted list" data-tip="Bulleted list · Ctrl+Shift+8"><svg class="ic" aria-hidden="true"><use href="#i-ul"/></svg></button>
+      <button class="tb tmore" data-cmd="insertOrderedList" aria-label="Numbered list" data-tip="Numbered list · Ctrl+Shift+7"><svg class="ic" aria-hidden="true"><use href="#i-ol"/></svg></button>
+      <button class="tb tmore" id="breakBtn" aria-label="Section or scene break" data-tip="Scene break · Ctrl+Alt+B">* * *</button>
+      <span class="sep tmore"></span>
+      <button class="tb tmore" id="citeQuick" data-tip="Insert a citation">Cite</button>
       <button class="tb rvb" id="reviewBtn" hidden>Review edits</button>
-      <span class="sep"></span>
-      <label class="fsize" for="fontSize">Size
+      <span class="sep tmore"></span>
+      <label class="fsize tmore" for="fontSize">Size
         <select id="fontSize">
           <option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18" selected>18</option>
           <option value="20">20</option><option value="22">22</option><option value="24">24</option><option value="28">28</option>
         </select>
       </label>
-      <label class="fsize" for="edFont">Font
+      <label class="fsize tmore" for="edFont">Font
         <select id="edFont">
           <option value="sans">Sans</option><option value="lit">Serif</option><option value="ia">Quattro</option>
         </select>
       </label>
-      <button class="tb" data-cmd="undo" aria-label="Undo" data-tip="Undo · Ctrl+Z"><svg class="ic" aria-hidden="true"><use href="#i-undo"/></svg></button>
-      <button class="tb" data-cmd="redo" aria-label="Redo" data-tip="Redo · Ctrl+Y"><svg class="ic" aria-hidden="true"><use href="#i-redo"/></svg></button>
-      <span class="sep"></span>
-      <button class="tb" id="focusBtn" aria-pressed="false" data-tip="Hide the prompt and side panel · Ctrl+Shift+F">Focus</button>
+      <button class="tb tmore" data-cmd="undo" aria-label="Undo" data-tip="Undo · Ctrl+Z"><svg class="ic" aria-hidden="true"><use href="#i-undo"/></svg></button>
+      <button class="tb tmore" data-cmd="redo" aria-label="Redo" data-tip="Redo · Ctrl+Y"><svg class="ic" aria-hidden="true"><use href="#i-redo"/></svg></button>
+      <span class="sep tmore"></span>
+      <button class="tb tmore" id="focusBtn" aria-pressed="false" data-tip="Hide the prompt and side panel · Ctrl+Shift+F">Focus</button>
+      <button class="ctog" data-tog="toolbar" aria-expanded="true" aria-label="Collapse formatting tools"><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button>
     </div>
     <div class="reviewbar" id="reviewBar" hidden></div>
     <div class="scroller" id="scroller">
       <article class="page"><div id="editor" contenteditable="true" spellcheck="true" aria-label="Manuscript"></div></article>
       <div class="refs" id="refs"></div>
     </div>
-    <div class="foot">
+    <div class="foot" data-card="foot">
       <div class="wcount"><span class="num" id="wc">0 words</span><span id="target"></span></div>
       <div class="meter" title="Progress toward this form's word range. The red tick marks 1,000 words, when reviews begin."><i id="meterFill"></i><b id="meterTick"></b></div>
       <div class="fbtns">
@@ -811,6 +840,7 @@ details.form .spec h3{display:none}
             <button class="mi danger" id="deleteBtn" role="menuitem">Delete draft<small>Over 300 words: moves to the archive. Shorter: erased.</small></button>
           </div></details>
       </div>
+      <button class="ctog" data-tog="foot" aria-expanded="true" aria-label="Collapse word count and actions"><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button>
     </div>
   </div>
 
@@ -2603,9 +2633,21 @@ function init(){
   let rw = "30"; try { rw = localStorage.getItem("promptdesk.rail") || "30"; } catch {}
   setRail(rw);
   $$("[data-rail]").forEach(b => b.onclick = () => keepRail(b.dataset.rail));
-  const setPal = v => { if (!["ink","teal","sage","plum"].includes(v)) v = "ink"; document.documentElement.dataset.pal = v; $$(".palopt").forEach(b => b.setAttribute("aria-checked", b.dataset.pal === v)); try { localStorage.setItem("promptdesk.pal", v); } catch {} };
+  let CARDS = {}; try { CARDS = JSON.parse(localStorage.getItem("promptdesk.cards") || "{}"); } catch {}
+  const CARD_LABEL = { brief:"prompt", toolbar:"formatting tools", foot:"word count and actions", newp:"new piece", opts:"prompt choices", drafts:"drafts" };
+  const isMin = k => { const el = document.querySelector(`[data-card="${k}"]`); return !!el && el.classList.contains(k === "brief" ? "collapsed" : "min"); };
+  const setCard = (k, min, save) => {
+    const el = document.querySelector(`[data-card="${k}"]`); if (!el) return;
+    el.classList.toggle(k === "brief" ? "collapsed" : "min", min);
+    $$(`[data-tog="${k}"]`).forEach(b => { b.setAttribute("aria-expanded", !min); b.setAttribute("aria-label", (min ? "Expand " : "Collapse ") + CARD_LABEL[k]); b.title = (min ? "Expand " : "Collapse ") + CARD_LABEL[k]; });
+    if (save){ CARDS[k] = min; try { localStorage.setItem("promptdesk.cards", JSON.stringify(CARDS)); } catch {} }
+  };
+  Object.keys(CARD_LABEL).forEach(k => setCard(k, k in CARDS ? !!CARDS[k] : k === "brief"));
+  $$("[data-tog]").forEach(b => b.onclick = e => { e.stopPropagation(); setCard(b.dataset.tog, !isMin(b.dataset.tog), true); });
+  $("#briefText").onclick = () => { if (isMin("brief")) setCard("brief", false, true); };
+  const setPal = (v, save) => { if (!["plum","ink","teal","sage"].includes(v)) v = "plum"; document.documentElement.dataset.pal = v; $$(".palopt").forEach(b => b.setAttribute("aria-checked", b.dataset.pal === v)); if (save) try { localStorage.setItem("promptdesk.palette", v); } catch {} };
   setPal(document.documentElement.dataset.pal);
-  $$(".palopt").forEach(b => b.onclick = () => { setPal(b.dataset.pal); $(".palmenu").open = false; });
+  $$(".palopt").forEach(b => b.onclick = () => { setPal(b.dataset.pal, true); $(".palmenu").open = false; });
   const FONTS = { sans:'ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif', lit:'"Literata", Georgia, serif', ia:'"iA Writer Quattro", "IBM Plex Sans", system-ui, sans-serif' };
   const setFont = v => { if (!FONTS[v]) v = "sans"; document.documentElement.style.setProperty("--ed-font", FONTS[v]); $("#edFont").value = v; };
   try { setFont(localStorage.getItem("promptdesk.edFont") || "sans"); } catch { setFont("sans"); }
@@ -2616,7 +2658,6 @@ function init(){
   $("#deleteBtn").onclick = e => armed(e.currentTarget, () => act("delete", draft));
   $("#dlDocx").onclick = () => download("docx");
   $("#dlMd").onclick = () => download("md");
-  $("#briefToggle").onclick = () => { const b=$("#brief"); const c=b.classList.toggle("collapsed"); $("#briefToggle").textContent = c ? "Show full prompt" : "Hide prompt"; $("#briefToggle").setAttribute("aria-expanded", !c); };
   $$(".rtabs .tab").forEach(t => t.onclick = () => switchPane(t.dataset.pane));
   wireToolbar();
   window.addEventListener("beforeunload", () => { if (draft) { try { localStore.put({...draft, html:editorHTML()}); } catch {} } });

@@ -130,7 +130,7 @@ SYM = {"hourglass":"hourglass","bolt":"bolt","plusclock":"more_time","plus":"add
        "calendar":"calendar_today","start":"play_arrow","check":"check","lock":"lock","pen":"edit","pause":"pause","play":"play_arrow",
        "reset":"restart_alt","clock":"schedule","para":"format_paragraph","quote":"format_quote","bold":"format_bold","italic":"format_italic",
        "under":"format_underlined","ul":"format_list_bulleted","ol":"format_list_numbered","undo":"undo","redo":"redo","focus":"fullscreen_exit",
-       "spark":"casino","help":"help","x":"close","panel":"right_panel_open"}
+       "spark":"casino","help":"help","x":"close","panel":"right_panel_open","chev":"keyboard_arrow_down"}
 def sym(n):
     t = open(os.path.join(sym_dir, n + ".svg")).read()
     return re.search(r"<svg[^>]*>(.*)</svg>", t, re.S).group(1)
