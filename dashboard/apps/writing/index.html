@@ -2,12 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-b4L9AT7A59rN7Ly4Q59voLqXE7NtflRqZ2r8vPLNVn8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CuKLz5OMm2H5m2jPwLxaKF8UCbLaLDYfdauDlH4IM10=' 'sha256-Cl2LjhEL6h6t51j0dSswxRbvV7/2TqFMo9drnB8QmiU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <script src="../../shared/aib-store.js" data-app="writing" data-home="../../" data-title="Writing"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Writing</title>
+<script>try{document.documentElement.dataset.pal=localStorage.getItem("promptdesk.pal")||"ink"}catch(e){document.documentElement.dataset.pal="ink"}</script>
 <meta name="claude:search" content="Prompt Desk is a writing-prompt dashboard: describe a situation, a place and a feeling, get three prompts in different forms, then write against a 72-hour countdown with research, editor's notes and ink illustrations beside the page. It looks like a writer's desk of washi paper and sumi ink. Similar to a writing app or a creative-writing workbook.">
 <link rel="stylesheet" href="../../vendor/fonts/desk-fonts.css">
 <style id="desk-fonts">/* Literata (TypeTogether/Google), Shippori Mincho (FONTDASU), iA Writer Quattro (iA, from IBM Plex): SIL Open Font License 1.1 */
@@ -24,44 +25,32 @@
    a 70/30 split (side panel adjustable to 40 or 50%): manuscript page on the left, a research + editor's-notes rail on the right.
    Look: "ink desk" (Dec 19). Washi paper, sumi ink, indigo for actions, vermilion only for attention and the seal. */
 :root{
-  /* "Ink desk": washi paper, sumi ink, indigo for actions, vermilion seal red for attention only */
-  --paper:#f3eee3;
-  --surface:#fbf8f2;
-  --ink:#1d1b18;
-  --muted:#675f54;
-  --rule:#e3dac9;
-  --pencil:#2f4b6e;
-  --pencil-soft:#e4e9f0;
-  --cut:#b23b2b;
-  --cut-soft:#f6e2dd;
-  --keep:#3d6a49;
-  --keep-soft:#e2eee4;
-  --warn:#8a5d0c;
-  --warn-soft:#f6ecd6;
-  --seal:#b23b2b;
+  /* Colours come from the triadic palettes below (lead hue 60%, secondary 30%, accent 10%). */
   --font-display:"Shippori Mincho", "Newsreader", Georgia, serif;
   --font-body:"Literata", "Source Serif 4", Georgia, "Times New Roman", serif;
   --font-ui:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --r:8px;
   color-scheme:light;
 }
+/* Triadic palettes: hues 120° apart in OKLCH, chroma kept low so text stays calm.
+   lead = backgrounds and links (60%), secondary = the floating panel and chips (30%), accent = actions and the seal (10%). */
+:root,:root[data-pal="ink"]{--paper:#f3f7fe;--surface:#fafcff;--panel:#e7f4e7;--rule:#d4d9e4;--ink:#1a1e27;--muted:#525865;--pencil:#3e5485;--pencil-soft:#dee8fd;--seal:#a34a3d;--on-seal:#fcfcfc;--seal-soft:#ffe4df;--cut:#ac3031;--cut-soft:#ffe4e1;--keep:#2c6d3e;--keep-soft:#def1e1;--warn:#8d5e00;--warn-soft:#fbedd1;--sec:oklch(0.62 0.09 145)}
+:root[data-pal="teal"]{--paper:#f0f9fa;--surface:#f8fdfd;--panel:#f8ebf8;--rule:#cedcde;--ink:#142122;--muted:#4a5c5e;--pencil:#006169;--pencil-soft:#d2eef1;--seal:#7e5e00;--on-seal:#fcfcfc;--seal-soft:#f6ead1;--cut:#ac3031;--cut-soft:#ffe4e1;--keep:#2c6d3e;--keep-soft:#def1e1;--warn:#8d5e00;--warn-soft:#fbedd1;--sec:oklch(0.62 0.09 325)}
+:root[data-pal="sage"]{--paper:#f2f9f3;--surface:#f9fdfa;--panel:#eaf0ff;--rule:#d2dcd4;--ink:#18211a;--muted:#505c52;--pencil:#2e623b;--pencil-soft:#dbeede;--seal:#a34a3d;--on-seal:#fcfcfc;--seal-soft:#ffe4df;--cut:#ac3031;--cut-soft:#ffe4e1;--keep:#2c6d3e;--keep-soft:#def1e1;--warn:#8d5e00;--warn-soft:#fbedd1;--sec:oklch(0.62 0.09 270)}
+:root[data-pal="plum"]{--paper:#faf5fb;--surface:#fdfbfe;--panel:#f8efe0;--rule:#ded6e0;--ink:#221b23;--muted:#5e5460;--pencil:#6a4572;--pencil-soft:#f1e2f5;--seal:#00787d;--on-seal:#fcfcfc;--seal-soft:#d1f3f4;--cut:#ac3031;--cut-soft:#ffe4e1;--keep:#2c6d3e;--keep-soft:#def1e1;--warn:#8d5e00;--warn-soft:#fbedd1;--sec:oklch(0.62 0.09 80)}
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --paper:#151311; --surface:#1d1a17; --ink:#ece5d8; --muted:#a69c8d; --rule:#322c25;
-    --pencil:#a3b9d8; --pencil-soft:#222e3c; --cut:#e38672; --cut-soft:#3b221c; --seal:#c9503d;
-    --keep:#8cc29a; --keep-soft:#1c2c21; --warn:#e2bd72; --warn-soft:#332814;
-    color-scheme:dark;
-  }
+  :root:not([data-theme="light"]){--paper:#131519;--surface:#191c21;--panel:#1c241c;--rule:#32353c;--ink:#e3e6ec;--muted:#a6abb5;--pencil:#a6beef;--pencil-soft:#263045;--seal:#e39385;--on-seal:#16100f;--seal-soft:#402622;--cut:#ed8c84;--cut-soft:#442321;--keep:#8ec899;--keep-soft:#1c3121;--warn:#e0b771;--warn-soft:#3a2b11;--sec:oklch(0.72 0.08 145);color-scheme:dark}
+  :root[data-pal="teal"]:not([data-theme="light"]){--paper:#111617;--surface:#161d1e;--panel:#261f26;--rule:#2e3738;--ink:#e0e8e9;--muted:#a1aeaf;--pencil:#82ccd5;--pencil-soft:#14363a;--seal:#c8a65d;--on-seal:#14110d;--seal-soft:#372c15;--cut:#ed8c84;--cut-soft:#442321;--keep:#8ec899;--keep-soft:#1c3121;--warn:#e0b771;--warn-soft:#3a2b11;--sec:oklch(0.72 0.08 325)}
+  :root[data-pal="sage"]:not([data-theme="light"]){--paper:#121613;--surface:#191d19;--panel:#1e212a;--rule:#313732;--ink:#e3e8e3;--muted:#a4aea6;--pencil:#9ccca4;--pencil-soft:#213625;--seal:#e39385;--on-seal:#16100f;--seal-soft:#402622;--cut:#ed8c84;--cut-soft:#442321;--keep:#8ec899;--keep-soft:#1c3121;--warn:#e0b771;--warn-soft:#3a2b11;--sec:oklch(0.72 0.08 270)}
+  :root[data-pal="plum"]:not([data-theme="light"]){--paper:#171417;--surface:#1e1a1f;--panel:#262118;--rule:#383339;--ink:#e9e4ea;--muted:#afa8b1;--pencil:#d4afdc;--pencil-soft:#392a3d;--seal:#4fbec4;--on-seal:#0c1313;--seal-soft:#113436;--cut:#ed8c84;--cut-soft:#442321;--keep:#8ec899;--keep-soft:#1c3121;--warn:#e0b771;--warn-soft:#3a2b11;--sec:oklch(0.72 0.08 80)}
 }
-:root[data-theme="dark"]{
-  --paper:#151311; --surface:#1d1a17; --ink:#ece5d8; --muted:#a69c8d; --rule:#322c25;
-  --pencil:#a3b9d8; --pencil-soft:#222e3c; --cut:#e38672; --cut-soft:#3b221c; --seal:#c9503d;
-  --keep:#8cc29a; --keep-soft:#1c2c21; --warn:#e2bd72; --warn-soft:#332814;
-  color-scheme:dark;
-}
+:root[data-theme="dark"]{--paper:#131519;--surface:#191c21;--panel:#1c241c;--rule:#32353c;--ink:#e3e6ec;--muted:#a6abb5;--pencil:#a6beef;--pencil-soft:#263045;--seal:#e39385;--on-seal:#16100f;--seal-soft:#402622;--cut:#ed8c84;--cut-soft:#442321;--keep:#8ec899;--keep-soft:#1c3121;--warn:#e0b771;--warn-soft:#3a2b11;--sec:oklch(0.72 0.08 145);color-scheme:dark}
+:root[data-theme="dark"][data-pal="teal"]{--paper:#111617;--surface:#161d1e;--panel:#261f26;--rule:#2e3738;--ink:#e0e8e9;--muted:#a1aeaf;--pencil:#82ccd5;--pencil-soft:#14363a;--seal:#c8a65d;--on-seal:#14110d;--seal-soft:#372c15;--cut:#ed8c84;--cut-soft:#442321;--keep:#8ec899;--keep-soft:#1c3121;--warn:#e0b771;--warn-soft:#3a2b11;--sec:oklch(0.72 0.08 325)}
+:root[data-theme="dark"][data-pal="sage"]{--paper:#121613;--surface:#191d19;--panel:#1e212a;--rule:#313732;--ink:#e3e8e3;--muted:#a4aea6;--pencil:#9ccca4;--pencil-soft:#213625;--seal:#e39385;--on-seal:#16100f;--seal-soft:#402622;--cut:#ed8c84;--cut-soft:#442321;--keep:#8ec899;--keep-soft:#1c3121;--warn:#e0b771;--warn-soft:#3a2b11;--sec:oklch(0.72 0.08 270)}
+:root[data-theme="dark"][data-pal="plum"]{--paper:#171417;--surface:#1e1a1f;--panel:#262118;--rule:#383339;--ink:#e9e4ea;--muted:#afa8b1;--pencil:#d4afdc;--pencil-soft:#392a3d;--seal:#4fbec4;--on-seal:#0c1313;--seal-soft:#113436;--cut:#ed8c84;--cut-soft:#442321;--keep:#8ec899;--keep-soft:#1c3121;--warn:#e0b771;--warn-soft:#3a2b11;--sec:oklch(0.72 0.08 80)}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");color:var(--ink);font-family:var(--font-ui);font-size:15px;line-height:1.5;display:flex;flex-direction:column}
+body{background-color:var(--paper);--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-image:none;color:var(--ink);font-family:var(--font-ui);font-size:15px;line-height:1.5;display:flex;flex-direction:column}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--pencil);outline-offset:2px}
 a{color:var(--pencil)}
@@ -183,6 +172,21 @@ details.more summary::before{content:"+ "}
 details.more[open] summary::before{content:"− "}
 .srcCites{margin-top:24px;padding-top:16px;border-top:1px solid var(--rule)}
 .mswitch{display:none}
+.palmenu summary{list-style:none;cursor:pointer;padding:6px;border-radius:999px;display:inline-flex}
+.palmenu summary::-webkit-details-marker{display:none}
+.palmenu summary::after{display:none}
+.palmenu summary:hover{background:var(--pencil-soft)}
+.sw3{display:inline-flex}
+.sw3 i{width:14px;height:14px;border-radius:50%;border:2px solid var(--surface);margin-left:-5px}
+.sw3 i:first-child{margin-left:0}
+.sw3.cur i:nth-child(1){background:var(--pencil)} .sw3.cur i:nth-child(2){background:var(--sec)} .sw3.cur i:nth-child(3){background:var(--seal)}
+.palmenu .mlist{min-width:300px}
+.mhead{font-size:12px;color:var(--muted);padding:6px 10px 4px}
+.mi.palopt{flex-direction:row;align-items:center;gap:12px}
+.top{position:relative;z-index:20}
+.palopt span:last-child{display:flex;flex-direction:column;gap:1px}
+.palopt[aria-checked="true"]{background:var(--pencil-soft)}
+.field input,.field textarea,.field select{border-color:color-mix(in srgb,var(--muted) 55%,var(--rule))}
 .viewswitch{color:var(--pencil);font-size:13px;text-decoration:none;white-space:nowrap}
 .viewswitch:hover{text-decoration:underline}
 .fsize select{width:auto}
@@ -213,13 +217,11 @@ details.menu.down .mlist{bottom:auto;top:calc(100% + 6px)}
 .artempty{border:1px dashed var(--rule);border-radius:10px;padding:22px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
 /* ink desk accents */
 .brand{display:flex;align-items:center;gap:10px}
-.brand::before{content:"書";display:inline-grid;place-items:center;width:30px;height:30px;flex:0 0 auto;background:var(--seal);color:#fbf3ea;font:600 18px/1 "Shippori Mincho",serif;border-radius:4px;transform:rotate(-3deg);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
-.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.brand::before{content:"書";display:inline-grid;place-items:center;width:30px;height:30px;flex:0 0 auto;background:var(--seal);color:var(--on-seal);font:600 18px/1 "Shippori Mincho",serif;border-radius:4px;transform:rotate(-3deg);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
+.btn.primary{background:var(--seal);border-color:var(--seal);color:var(--on-seal)}
 .btn.primary:hover:not(:disabled){filter:brightness(1.25)}
 .top .tab[aria-current="true"],.rtabs .tab[aria-current="true"]{background:transparent;color:var(--ink);box-shadow:inset 0 -2px 0 var(--seal);border-radius:0}
-.page{background:color-mix(in srgb,var(--surface) 70%,#fff);box-shadow:0 1px 0 var(--rule),0 14px 32px -20px rgba(60,45,20,.4)}
 .cont .kicker,.spec .kicker{color:var(--seal)}
-#editor h1{font-family:var(--font-display);font-weight:600}
 .chip.alt{background:var(--paper);color:var(--muted);border:1px solid var(--rule)}
 .chip.warn{background:var(--warn-soft);color:var(--warn)}
 .chip.keep{background:var(--keep-soft);color:var(--keep)}
@@ -256,8 +258,8 @@ details.menu.down .mlist{bottom:auto;top:calc(100% + 6px)}
 .railw{margin-left:auto;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
 .railw .seg button{padding:3px 8px;font-size:12px}
 #v-write{display:none;min-height:0}
-#v-write.on{display:grid;grid-template-columns:minmax(0,1fr) var(--rail,30%);flex:1 1 auto}
-.left{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--rule)}
+#v-write.on{display:flex;position:relative;flex:1 1 auto;min-height:0}
+.left{display:flex;flex-direction:column;min-height:0}
 .brief{padding:12px 20px;border-bottom:1px solid var(--rule);background:var(--surface);display:flex;gap:12px;align-items:flex-start}
 .brief .bt{flex:1;min-width:0}
 .brief .bt .meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
@@ -271,22 +273,23 @@ details.menu.down .mlist{bottom:auto;top:calc(100% + 6px)}
 .tb b,.tb i,.tb u{font-family:var(--font-body);font-size:15px}
 .scroller{flex:1 1 auto;overflow:auto;padding:28px 20px 60px}
 /* Book-like measure: roughly 65-75 characters a line at any text size and panel width */
-:root{--pagew:calc(var(--ed-size,18px) * 34 + 112px)}
-.page{max-width:min(100%, var(--pagew));margin:0 auto;background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:48px 56px;min-height:70vh;box-shadow:0 1px 0 var(--rule)}
+:root{--pagew:calc(var(--ed-size,18px) * 40 + 32px)}
+.page{max-width:min(100%, var(--pagew));margin:0 auto;background:transparent;border:0;border-radius:0;padding:44px 16px 96px;min-height:70vh;box-shadow:none}
 #editor{outline:none;font-family:var(--ed-font,var(--font-body));font-size:var(--ed-size,18px);line-height:1.7;min-height:50vh}
 .fsize{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--muted)}
 .fsize select{border:1px solid var(--rule);border-radius:6px;background:var(--surface);padding:3px 6px;font-size:13px}
 #editor:empty::before{content:"Start writing…";color:var(--muted)}
-#editor h1{font-family:var(--font-display);font-size:1.9em;line-height:1.15;margin:0 0 18px;font-weight:600}
-#editor h2{font-family:var(--font-display);font-size:1.4em;line-height:1.25;margin:28px 0 8px;font-weight:600}
+#editor h1{font-family:inherit;font-size:2.4em;line-height:1.15;letter-spacing:-.015em;margin:0 0 .75em;font-weight:700}
+#editor > h1:first-child:empty::before,#editor > h1:first-child:has(> br:only-child)::before{content:"Untitled";color:var(--muted);opacity:.5;pointer-events:none}
+#editor h2{font-family:inherit;font-size:1.4em;line-height:1.25;margin:28px 0 8px;font-weight:600}
 #editor h3{font-family:var(--font-ui);font-size:.83em;letter-spacing:.06em;text-transform:uppercase;margin:24px 0 6px;font-weight:600}
-#editor p{margin:0 0 14px}
+#editor p{margin:0 0 .95em}
 #editor blockquote{margin:16px 0;padding:2px 0 2px 18px;border-left:3px solid var(--pencil);color:var(--muted);font-style:italic}
 #editor p.break{text-align:center;letter-spacing:.6em;color:var(--muted)}
 #editor ul,#editor ol{margin:0 0 14px;padding-left:26px}
 .cite{color:var(--pencil);background:var(--pencil-soft);border-radius:3px;padding:0 3px;font-size:.92em;cursor:default;white-space:nowrap}
 sup.cite{font-size:.7em;padding:0 2px}
-.refs{max-width:min(100%, var(--pagew));margin:18px auto 0;font-family:var(--font-body);font-size:15px;padding:0 56px}
+.refs{max-width:min(100%, var(--pagew));margin:18px auto 0;font-family:var(--font-body);font-size:15px;padding:0 16px}
 .refs h2{font-family:var(--font-display);font-size:20px;margin:18px 0 8px;font-weight:600}
 .refs ol,.refs ul{padding-left:22px;margin:0}
 .refs li{margin-bottom:6px;overflow-wrap:anywhere}
@@ -307,10 +310,18 @@ details.menu .mlist{position:absolute;right:0;bottom:calc(100% + 6px);z-index:5;
 .mi.danger{color:var(--cut)}
 .mi[hidden]{display:none}
 .meter{flex:1;min-width:160px;height:6px;background:var(--paper);border:1px solid var(--rule);border-radius:999px;position:relative;overflow:hidden}
-.meter i{position:absolute;left:0;top:0;bottom:0;background:var(--pencil);border-radius:999px}
+.meter i{position:absolute;left:0;top:0;bottom:0;background:var(--seal);border-radius:999px}
 .meter b{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--cut)}
 
-.right{display:flex;flex-direction:column;min-height:0;background:var(--surface)}
+.right{display:flex;flex-direction:column;min-height:0;background:var(--panel)}
+/* floating panel: a card over the right side; the writing column keeps the rest */
+.left{flex:1 1 auto;min-width:0;padding-right:var(--rail,30%);transition:padding .2s ease}
+.right{position:absolute;top:10px;right:10px;bottom:10px;width:calc(var(--rail,30%) - 20px);border:1px solid var(--rule);border-radius:16px;box-shadow:0 22px 44px -22px rgba(15,20,40,.38),0 2px 8px rgba(15,20,40,.08);overflow:hidden;z-index:6}
+#v-write.railoff .right,#v-write.focus .right{display:none}
+#v-write.railoff .left,#v-write.focus .left{padding-right:0}
+.railopen{position:absolute;right:14px;bottom:76px;z-index:6;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);background:var(--panel);color:var(--pencil);border-radius:999px;padding:8px 14px;font-weight:600;font-size:13px;cursor:pointer;box-shadow:0 10px 24px -12px rgba(15,20,40,.4)}
+.railopen[hidden],#v-write.focus .railopen{display:none}
+.railx{margin-left:4px}
 .rtabs{display:flex;gap:2px;padding:8px 12px;border-bottom:1px solid var(--rule)}
 .rtabs .tab{font-size:13px}
 .rbody{flex:1 1 auto;overflow:auto;padding:18px 20px 40px}
@@ -487,6 +498,7 @@ b.lost{color:var(--cut)}
   #v-write.on{display:flex;flex-direction:column;overflow:hidden}
   .mswitch{display:flex;margin:8px 14px 0;align-self:stretch}
   .mswitch button{flex:1}
+  .left{padding-right:0} .right{position:static;width:auto;border:0;border-radius:0;box-shadow:none} .railopen{display:none!important} .railx{display:none}
   #v-write .right{display:none}
   #v-write.mpanel .left{display:none}
   #v-write.mpanel .right{display:flex;flex:1 1 auto;min-height:0}
@@ -620,10 +632,6 @@ details.form .spec h3{display:none}
   .engine{grid-template-columns:1fr}
   .cats{grid-template-columns:repeat(3,minmax(0,1fr))}
   .cards{grid-template-columns:1fr}
-  #v-write.on{grid-template-columns:1fr;grid-template-rows:auto;overflow:auto}
-  .left{border-right:0;border-bottom:1px solid var(--rule)}
-  .scroller{overflow:visible}
-  .rbody{overflow:visible}
 }
 @media (max-width: 560px){
   .cats{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -663,6 +671,8 @@ details.form .spec h3{display:none}
   <symbol id="i-redo" viewBox="0 0 256 256" fill="currentColor"><path d="M171.76,131.76,209.51,94H88a50,50,0,0,0,0,100h88a6,6,0,0,1,0,12H88A62,62,0,0,1,88,82H209.51L171.76,44.24a6,6,0,0,1,8.48-8.48l48,48a6,6,0,0,1,0,8.48l-48,48a6,6,0,0,1-8.48-8.48Z"/></symbol>
   <symbol id="i-focus" viewBox="0 0 256 256" fill="currentColor"><path d="M154,96V48a6,6,0,0,1,12,0V90h42a6,6,0,0,1,0,12H160A6,6,0,0,1,154,96ZM96,154H48a6,6,0,0,0,0,12H90v42a6,6,0,0,0,12,0V160A6,6,0,0,0,96,154Zm112,0H160a6,6,0,0,0-6,6v48a6,6,0,0,0,12,0V166h42a6,6,0,0,0,0-12ZM96,42a6,6,0,0,0-6,6V90H48a6,6,0,0,0,0,12H96a6,6,0,0,0,6-6V48A6,6,0,0,0,96,42Z"/></symbol>
   <symbol id="i-spark" viewBox="0 0 256 256" fill="currentColor"><path d="M196.89,130.94,144.4,111.6,125.06,59.11a13.92,13.92,0,0,0-26.12,0L79.6,111.6,27.11,130.94a13.92,13.92,0,0,0,0,26.12L79.6,176.4l19.34,52.49a13.92,13.92,0,0,0,26.12,0L144.4,176.4l52.49-19.34a13.92,13.92,0,0,0,0-26.12Zm-4.15,14.86-55.08,20.3a6,6,0,0,0-3.56,3.56l-20.3,55.08a1.92,1.92,0,0,1-3.6,0L89.9,169.66a6,6,0,0,0-3.56-3.56L31.26,145.8a1.92,1.92,0,0,1,0-3.6l55.08-20.3a6,6,0,0,0,3.56-3.56l20.3-55.08a1.92,1.92,0,0,1,3.6,0l20.3,55.08a6,6,0,0,0,3.56,3.56l55.08,20.3a1.92,1.92,0,0,1,0,3.6ZM146,40a6,6,0,0,1,6-6h18V16a6,6,0,0,1,12,0V34h18a6,6,0,0,1,0,12H182V64a6,6,0,0,1-12,0V46H152A6,6,0,0,1,146,40ZM246,88a6,6,0,0,1-6,6H230v10a6,6,0,0,1-12,0V94H208a6,6,0,0,1,0-12h10V72a6,6,0,0,1,12,0V82h10A6,6,0,0,1,246,88Z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 256 256" fill="currentColor"><path d="M204.24,195.76a6,6,0,1,1-8.48,8.48L128,136.49,60.24,204.24a6,6,0,0,1-8.48-8.48L119.51,128,51.76,60.24a6,6,0,0,1,8.48-8.48L128,119.51l67.76-67.75a6,6,0,0,1,8.48,8.48L136.49,128Z"/></symbol>
+  <symbol id="i-panel" viewBox="0 0 256 256" fill="currentColor"><path d="M216,42H40A14,14,0,0,0,26,56V200a14,14,0,0,0,14,14H216a14,14,0,0,0,14-14V56A14,14,0,0,0,216,42ZM38,200V56a2,2,0,0,1,2-2H82V202H40A2,2,0,0,1,38,200Zm180,0a2,2,0,0,1-2,2H94V54H216a2,2,0,0,1,2,2Z"/></symbol>
   <symbol id="i-help" viewBox="0 0 256 256" fill="currentColor"><path d="M138,180a10,10,0,1,1-10-10A10,10,0,0,1,138,180ZM128,74c-21,0-38,15.25-38,34v4a6,6,0,0,0,12,0v-4c0-12.13,11.66-22,26-22s26,9.87,26,22-11.66,22-26,22a6,6,0,0,0-6,6v8a6,6,0,0,0,12,0v-2.42c18.11-2.58,32-16.66,32-33.58C166,89.25,149,74,128,74Zm102,54A102,102,0,1,1,128,26,102.12,102.12,0,0,1,230,128Zm-12,0a90,90,0,1,0-90,90A90.1,90.1,0,0,0,218,128Z"/></symbol>
 </svg>
 <header class="top">
@@ -671,6 +681,7 @@ details.form .spec h3{display:none}
     <button class="tab" id="nav-prompts" aria-current="true">Prompts</button>
     <button class="tab" id="nav-write" aria-current="false" disabled>Write</button>
   </nav>
+  <details class="menu down palmenu"><summary class="palbtn" aria-label="Colour scheme" title="Colour scheme"><span class="sw3 cur"><i></i><i></i><i></i></span></summary><div class="mlist" role="menu"><div class="mhead">Colour scheme</div><button class="mi palopt" role="menuitemradio" data-pal="ink" aria-checked="false"><span class="sw3"><i style="background:#3e5485"></i><i style="background:oklch(0.62 0.09 145)"></i><i style="background:#a34a3d"></i></span><span><b>Indigo, moss, vermilion</b><small>Recommended. Blue lead for creative work; red stays for deadlines.</small></span></button><button class="mi palopt" role="menuitemradio" data-pal="teal" aria-checked="false"><span class="sw3"><i style="background:#006169"></i><i style="background:oklch(0.62 0.09 325)"></i><i style="background:#7e5e00"></i></span><span><b>Teal, plum, ochre</b><small>Avoids the red–green pair most colour-blind readers confuse.</small></span></button><button class="mi palopt" role="menuitemradio" data-pal="sage" aria-checked="false"><span class="sw3"><i style="background:#2e623b"></i><i style="background:oklch(0.62 0.09 270)"></i><i style="background:#a34a3d"></i></span><span><b>Sage, violet, terracotta</b><small>Earthy and quiet; warm accent on actions.</small></span></button><button class="mi palopt" role="menuitemradio" data-pal="plum" aria-checked="false"><span class="sw3"><i style="background:#6a4572"></i><i style="background:oklch(0.62 0.09 80)"></i><i style="background:#00787d"></i></span><span><b>Plum, ochre, teal</b><small>Moody; strongest in dark mode.</small></span></button></div></details>
   <span class="status" id="saveStatus" hidden>Not saved yet</span>
   <button class="btn small" id="saveBtn" hidden title="Save now (Ctrl+S)">Save</button>
 </header>
@@ -768,7 +779,7 @@ details.form .spec h3{display:none}
       </label>
       <label class="fsize" for="edFont">Font
         <select id="edFont">
-          <option value="lit">Literata</option><option value="ia">Quattro</option>
+          <option value="sans">Sans</option><option value="lit">Serif</option><option value="ia">Quattro</option>
         </select>
       </label>
       <button class="tb" data-cmd="undo" aria-label="Undo" data-tip="Undo · Ctrl+Z"><svg class="ic" aria-hidden="true"><use href="#i-undo"/></svg></button>
@@ -803,6 +814,7 @@ details.form .spec h3{display:none}
     </div>
   </div>
 
+  <button class="railopen" id="railOpen" hidden aria-label="Show notes and tools"><svg class="ic" aria-hidden="true"><use href="#i-panel"/></svg> Notes &amp; tools</button>
   <aside class="right" aria-label="Research and notes">
     <div class="rtabs" role="tablist">
       <button class="tab" data-pane="research" aria-current="true" title="Research and citations">Sources</button>
@@ -811,7 +823,7 @@ details.form .spec h3{display:none}
       <button class="tab" data-pane="ink" aria-current="false" title="Ink illustrations">Ink</button>
       <button class="tab" data-pane="format" aria-current="false">Format</button>
       <button class="tab" data-pane="history" aria-current="false" hidden>History</button>
-      <span class="railw">Panel <span class="seg" role="group" aria-label="Side panel width"><button data-rail="30">30%</button><button data-rail="40">40%</button><button data-rail="50">50%</button></span></span>
+      <span class="railw">Panel <span class="seg" role="group" aria-label="Side panel width"><button data-rail="0">0%</button><button data-rail="30">30%</button><button data-rail="40">40%</button><button data-rail="50">50%</button></span><button class="tb railx" id="railHide" aria-label="Hide panel" data-tip="Hide panel"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></span>
     </div>
     <div class="rbody">
       <div class="rpane on" id="p-research"><div id="resBox"></div><div class="srcCites" id="p-cites"></div></div>
@@ -2584,13 +2596,19 @@ function init(){
   const setSize = v => { document.documentElement.style.setProperty("--ed-size", v + "px"); $("#fontSize").value = v; };
   try { const s = localStorage.getItem("promptdesk.fontSize"); if (s) setSize(s); } catch {}
   // Side panel width (remembered in this browser).
-  const setRail = v => { document.documentElement.style.setProperty("--rail", v + "%"); $$("[data-rail]").forEach(b => b.setAttribute("aria-pressed", b.dataset.rail === String(v))); };
+  const setRail = v => { v = String(v); document.documentElement.style.setProperty("--rail", v + "%"); $("#v-write").classList.toggle("railoff", v === "0"); $("#railOpen").hidden = v !== "0"; $$("[data-rail]").forEach(b => b.setAttribute("aria-pressed", b.dataset.rail === v)); if (v !== "0") try { localStorage.setItem("promptdesk.railLast", v); } catch {} };
+  const keepRail = v => { setRail(v); try { localStorage.setItem("promptdesk.rail", String(v)); } catch {} };
+  $("#railHide").onclick = () => keepRail(0);
+  $("#railOpen").onclick = () => { let v = "30"; try { v = localStorage.getItem("promptdesk.railLast") || "30"; } catch {} keepRail(v); };
   let rw = "30"; try { rw = localStorage.getItem("promptdesk.rail") || "30"; } catch {}
   setRail(rw);
-  $$("[data-rail]").forEach(b => b.onclick = () => { setRail(b.dataset.rail); try { localStorage.setItem("promptdesk.rail", b.dataset.rail); } catch {} });
-  const FONTS = { lit:'"Literata", Georgia, serif', ia:'"iA Writer Quattro", "IBM Plex Sans", system-ui, sans-serif' };
-  const setFont = v => { if (!FONTS[v]) v = "lit"; document.documentElement.style.setProperty("--ed-font", FONTS[v]); $("#edFont").value = v; };
-  try { setFont(localStorage.getItem("promptdesk.edFont") || "lit"); } catch { setFont("lit"); }
+  $$("[data-rail]").forEach(b => b.onclick = () => keepRail(b.dataset.rail));
+  const setPal = v => { if (!["ink","teal","sage","plum"].includes(v)) v = "ink"; document.documentElement.dataset.pal = v; $$(".palopt").forEach(b => b.setAttribute("aria-checked", b.dataset.pal === v)); try { localStorage.setItem("promptdesk.pal", v); } catch {} };
+  setPal(document.documentElement.dataset.pal);
+  $$(".palopt").forEach(b => b.onclick = () => { setPal(b.dataset.pal); $(".palmenu").open = false; });
+  const FONTS = { sans:'ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif', lit:'"Literata", Georgia, serif', ia:'"iA Writer Quattro", "IBM Plex Sans", system-ui, sans-serif' };
+  const setFont = v => { if (!FONTS[v]) v = "sans"; document.documentElement.style.setProperty("--ed-font", FONTS[v]); $("#edFont").value = v; };
+  try { setFont(localStorage.getItem("promptdesk.edFont") || "sans"); } catch { setFont("sans"); }
   $("#edFont").onchange = e => { setFont(e.target.value); try { localStorage.setItem("promptdesk.edFont", e.target.value); } catch {} };
   $("#fontSize").onchange = e => { setSize(e.target.value); try { localStorage.setItem("promptdesk.fontSize", e.target.value); } catch {} };
   $("#completeBtn").onclick = e => armed(e.currentTarget, () => act("complete", draft));

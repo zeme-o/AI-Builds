@@ -39,7 +39,7 @@ m3 = f"""
   --muted:var(--md-sys-color-on-surface-variant);--rule:var(--md-sys-color-outline-variant);
   --pencil:var(--md-sys-color-primary);--pencil-soft:color-mix(in srgb,var(--md-sys-color-primary) 11%,var(--md-sys-color-surface));
   --cut:var(--md-sys-color-error);--cut-soft:var(--md-sys-color-error-container);
-  --keep:var(--x-keep);--keep-soft:var(--x-keep-c);--warn:var(--x-warn);--warn-soft:var(--x-warn-c);--seal:var(--md-sys-color-primary);
+  --keep:var(--x-keep);--keep-soft:var(--x-keep-c);--warn:var(--x-warn);--warn-soft:var(--x-warn-c);--seal:var(--md-sys-color-primary);--on-seal:var(--md-sys-color-on-primary);--seal-soft:var(--md-sys-color-primary-container);--panel:var(--md-sys-color-surface-container);--sec:var(--md-sys-color-tertiary);
   --font-ui:"Roboto Flex","Roboto",system-ui,sans-serif;--font-display:"Roboto Flex","Roboto",system-ui,sans-serif;
   --md-ref-typeface-brand:"Roboto Flex";--md-ref-typeface-plain:"Roboto Flex";--r:12px}}
 body{{background-image:none;font-size:15px;letter-spacing:.01em}}
@@ -51,7 +51,9 @@ h1,h2,h3,.panel h2,.home h2,.drafts h2,.options h2,.spec h3,.card h3,.mbox h2{{f
 #editor h1{{font-family:var(--font-body);font-weight:600}}
 .panel,.cont,.card{{background:var(--md-sys-color-surface-container-low);border:0;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.18),0 1px 3px 1px rgba(0,0,0,.08)}}
 .drow{{background:var(--md-sys-color-surface-container-lowest);border:1px solid var(--md-sys-color-outline-variant);border-radius:12px}}
-.page{{background:var(--md-sys-color-surface-container-lowest);border:0;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.2),0 2px 6px 2px rgba(0,0,0,.1)}}
+.palmenu{{display:none}}
+.right{{border-radius:16px;border:0;box-shadow:0 2px 6px 2px rgba(0,0,0,.15),0 1px 2px rgba(0,0,0,.3)}}
+.railopen{{background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container);border:0;border-radius:16px;min-height:48px}}
 .chip{{border-radius:8px;font:500 13px/18px var(--font-ui);padding:3px 10px;letter-spacing:.01em}}
 .chip.alt{{background:transparent;border:1px solid var(--md-sys-color-outline-variant)}}
 .cont .kicker,.spec .kicker,.spec .h4{{color:var(--md-sys-color-primary);text-transform:none;letter-spacing:.01em;font-size:14px}}
@@ -128,7 +130,7 @@ SYM = {"hourglass":"hourglass","bolt":"bolt","plusclock":"more_time","plus":"add
        "calendar":"calendar_today","start":"play_arrow","check":"check","lock":"lock","pen":"edit","pause":"pause","play":"play_arrow",
        "reset":"restart_alt","clock":"schedule","para":"format_paragraph","quote":"format_quote","bold":"format_bold","italic":"format_italic",
        "under":"format_underlined","ul":"format_list_bulleted","ol":"format_list_numbered","undo":"undo","redo":"redo","focus":"fullscreen_exit",
-       "spark":"casino","help":"help"}
+       "spark":"casino","help":"help","x":"close","panel":"right_panel_open"}
 def sym(n):
     t = open(os.path.join(sym_dir, n + ".svg")).read()
     return re.search(r"<svg[^>]*>(.*)</svg>", t, re.S).group(1)
