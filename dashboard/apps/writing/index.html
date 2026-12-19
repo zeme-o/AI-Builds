@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Q8nt+zSWj4xN5e2HlTCqqdJfCmcPGE9A8oT7j2asu8o=' 'sha256-dK8IV5niJ7AMd6iTaLMUvuw/zHKniQ9+jOvCZLiMViE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Q8nt+zSWj4xN5e2HlTCqqdJfCmcPGE9A8oT7j2asu8o=' 'sha256-HeofQeMNmqjzLCPeNljyLBY4NwuaDe8beW/LKmF8p4Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <script src="../../shared/aib-store.js" data-app="writing" data-home="../../" data-title="Writing"></script>
@@ -724,7 +724,7 @@ details.form .spec h3{display:none}
       </ol>
       <h2 id="newH">Start a new piece</h2>
       <button class="ctog" data-tog="newp" aria-expanded="true" aria-label="Collapse new piece"><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button>
-      <p class="lede">Describe a situation, a place and a feeling. Claude writes three prompts, each in a different form chosen at random, and each tied to either a current issue or a random subject.</p>
+      <p class="lede">Give a situation, a place and a feeling. Claude writes three prompts, each in a different form.</p>
       <div class="row3">
         <div class="field"><label for="in-sit">Situation</label><input id="in-sit" type="text" autocomplete="off" placeholder="e.g. the last night shift before a ward closes"></div>
         <div class="field"><label for="in-loc">Location</label><input id="in-loc" type="text" autocomplete="off" placeholder="e.g. Hamilton, Ontario"></div>
@@ -733,7 +733,7 @@ details.form .spec h3{display:none}
       <div class="actions">
         <button class="btn primary big" id="genBtn">Generate 3 prompts</button>
         <button class="btn" id="surpriseBtn" title="Pick a random situation, place and feeling, then generate"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg> Surprise me</button>
-        <button class="btn ghost" id="exampleBtn">Fill an example</button>
+        <button class="btn ghost" id="exampleBtn">Use an example</button>
         <span class="hint" id="aiHint"></span>
       </div>
       <div class="draw" id="drawBox" aria-live="polite"></div>
@@ -751,7 +751,7 @@ details.form .spec h3{display:none}
 
     <section class="drafts" id="pausedBox" aria-labelledby="pausedH" hidden></section>
     <section class="drafts fcard" aria-labelledby="draftsH" data-card="drafts">
-      <div class="dhead"><h2 id="draftsH">Your drafts</h2><button class="btn small ghost" id="pushHome" title="Save, then send your drafts and Prompt Desk's features to GitHub">Save &amp; push to GitHub</button><button class="ctog" data-tog="drafts" aria-expanded="true" aria-label="Collapse drafts"><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button></div>
+      <div class="dhead"><h2 id="draftsH">Your drafts</h2><button class="btn small ghost" id="pushHome" title="Save, then send your drafts and Prompt Desk's features to GitHub">Back up to GitHub</button><button class="ctog" data-tog="drafts" aria-expanded="true" aria-label="Collapse drafts"><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button></div>
       <div class="seg dtabs" role="tablist" aria-label="Filter drafts">
         <button role="tab" data-dt="writing">Writing <span class="n" id="nWriting"></span></button>
         <button role="tab" data-dt="complete">Complete <span class="n" id="nComplete"></span></button>
@@ -759,7 +759,7 @@ details.form .spec h3{display:none}
       </div>
       <div class="dlist" id="draftList"><div class="hint">Loading your drafts…</div></div>
       <div id="archWrap" hidden>
-        <p class="hint sub" id="archH">Deleted drafts over 300 words are kept here with their prompt and a four-sentence summary. Reinstate one to keep writing it, with a 24-hour countdown.</p>
+        <p class="hint sub" id="archH">Deleted drafts over 300 words are kept here with their prompt and a four-sentence summary. Restore one to keep writing, with a 24-hour countdown.</p>
         <div class="dlist" id="archList"></div>
       </div>
     </section>
@@ -797,7 +797,7 @@ details.form .spec h3{display:none}
       <button class="tb tmore" id="breakBtn" aria-label="Section or scene break" data-tip="Scene break · Ctrl+Alt+B">* * *</button>
       <span class="sep tmore"></span>
       <button class="tb tmore" id="citeQuick" data-tip="Insert a citation">Cite</button>
-      <button class="tb rvb" id="reviewBtn" hidden>Review edits</button>
+      <button class="tb rvb" id="reviewBtn" hidden>Go through edits</button>
       <span class="sep tmore"></span>
       <label class="fsize tmore" for="fontSize">Size
         <select id="fontSize">
@@ -834,9 +834,9 @@ details.form .spec h3{display:none}
         <details class="menu up" id="draftMenu"><summary class="btn small">Draft</summary>
           <div class="mlist" role="menu">
             <button class="mi" id="reopenBtn" role="menuitem" hidden>Reopen for 6 hours<small>Revise it, then it completes itself</small></button>
-            <button class="mi" id="pushMi" role="menuitem">Save &amp; push to GitHub<small>Sends your drafts and Prompt Desk's features to GitHub</small></button>
+            <button class="mi" id="pushMi" role="menuitem">Back up to GitHub<small>Sends your drafts and Prompt Desk's features to GitHub</small></button>
             <button class="mi" id="completeBtn" role="menuitem">Complete draft<small>Marks it finished and read-only</small></button>
-            <button class="mi" id="restartBtn" role="menuitem">Restart draft<small>Clears the text and analysis; new 72 hours</small></button>
+            <button class="mi" id="restartBtn" role="menuitem">Start over<small>Clears the text and notes; new 72 hours</small></button>
             <button class="mi danger" id="deleteBtn" role="menuitem">Delete draft<small>Over 300 words: moves to the archive. Shorter: erased.</small></button>
           </div></details>
       </div>
@@ -851,7 +851,7 @@ details.form .spec h3{display:none}
       <button class="tab" data-pane="notes" aria-current="false" title="Editor's notes">Notes</button>
       <button class="tab" data-pane="cites" aria-current="false" hidden>Citations</button>
       <button class="tab" data-pane="ink" aria-current="false" title="Ink illustrations">Ink</button>
-      <button class="tab" data-pane="format" aria-current="false">Format</button>
+      <button class="tab" data-pane="format" aria-current="false">Form guide</button>
       <button class="tab" data-pane="history" aria-current="false" hidden>History</button>
       <span class="railw">Panel <span class="seg" role="group" aria-label="Side panel width"><button data-rail="0">0%</button><button data-rail="30">30%</button><button data-rail="40">40%</button><button data-rail="50">50%</button></span><button class="tb railx" id="railHide" aria-label="Hide panel" data-tip="Hide panel"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></span>
     </div>
@@ -1126,7 +1126,7 @@ function renderOptions(){
       <p class="why"><b>Why now:</b> ${esc(p.whyNow)}</p>
       <p class="why"><b>Format:</b> ${esc(CATS[p.category].structure.map(s=>s[0]).join(" → "))}. ${esc(CITE_STYLES[CATS[p.category].cite])} citations; target <span class="num">${Number(p.wordTarget)||CATS[p.category].range[0]}</span> words.</p></details>
       <div class="cbtns"><button class="btn primary go" data-i="${i}">Start writing</button>
-      <button class="btn pz" data-pause="${i}" ${pausedPrompt && pausedPrompt.prompt === p.prompt ? "disabled" : ""} title="Keep this prompt for later. Its countdown starts only when you start writing it.">${pausedPrompt && pausedPrompt.prompt === p.prompt ? "Paused" : "Pause for later"}</button></div>
+      <button class="btn pz" data-pause="${i}" ${pausedPrompt && pausedPrompt.prompt === p.prompt ? "disabled" : ""} title="Keep this prompt for later. Its countdown starts only when you start writing it.">${pausedPrompt && pausedPrompt.prompt === p.prompt ? "Saved" : "Save for later"}</button></div>
     </article>`).join("")}</div>
     <div class="actions" style="margin-top:12px"><button class="btn small" id="rerollBtn">Get 3 new prompts</button><span class="hint">Hot topics come from Claude's training data and may be out of date. Check that an issue is still current before you publish.</span></div>`;
   $("#rerollBtn").onclick = generate;
@@ -1134,8 +1134,8 @@ function renderOptions(){
   $$("#optBox [data-pause]").forEach(b => b.onclick = () => {
     const p = ui.options[+b.dataset.pause];
     if (pausedPrompt && pausedPrompt.prompt !== p.prompt && !b.dataset.armed){
-      b.dataset.armed = "1"; b.textContent = "Replace paused prompt?";
-      setTimeout(() => { if (b.isConnected && b.dataset.armed){ delete b.dataset.armed; b.textContent = "Pause for later"; } }, 4000);
+      b.dataset.armed = "1"; b.textContent = "Replace saved prompt?";
+      setTimeout(() => { if (b.isConnected && b.dataset.armed){ delete b.dataset.armed; b.textContent = "Save for later"; } }, 4000);
       return;
     }
     pausePrompt(p);
@@ -1147,9 +1147,9 @@ let pausedPrompt = null;
 async function loadPaused(){ try { pausedPrompt = await store.pausedGet(); } catch { pausedPrompt = null; } renderPaused(); }
 async function pausePrompt(p){
   pausedPrompt = { ...p, pausedAt: Date.now() };
-  try { await store.pausedSet(pausedPrompt); } catch { toast("Couldn't save the paused prompt. Try again."); return; }
+  try { await store.pausedSet(pausedPrompt); } catch { toast("Couldn't save the prompt. Try again."); return; }
   renderPaused(); renderOptions();
-  toast("Prompt paused. Start it from Paused prompt when you're ready.");
+  toast("Saved for later. Start it from Saved prompt when you're ready.");
 }
 async function clearPaused(){ pausedPrompt = null; try { await store.pausedSet(null); } catch {} renderPaused(); renderOptions(); }
 function renderPaused(){
@@ -1158,7 +1158,7 @@ function renderPaused(){
   if (!p){ box.innerHTML = ""; box.hidden = true; return; }
   box.hidden = false;
   const lock = promptLock();
-  box.innerHTML = `<h2 id="pausedH">Paused prompt</h2>
+  box.innerHTML = `<h2 id="pausedH">Saved prompt</h2>
     <div class="drow" style="align-items:flex-start">
       <div class="t"><b>${esc(p.title || "Prompt")}</b><span>${esc(CATS[p.category]?.name || "")} · ${p.inputs?.mode === "hot" ? "hot topic" : "random topic"} · paused ${new Date(p.pausedAt).toLocaleDateString([], {month:"short", day:"numeric"})} · no countdown until you start</span>
       <p class="q" style="margin:6px 0 0;font-family:var(--font-body);font-size:15px">${esc(p.prompt)}</p></div>
@@ -1192,7 +1192,7 @@ async function renderDrafts(){
     ${chip}
     <button class="btn small" data-open="${esc(d.id)}" ${L.gated?"disabled":""}>Open</button>
     ${(() => { const items = (s==="complete" ? `<button class="mi" data-act="reopen" data-id="${esc(d.id)}" role="menuitem">Reopen for 6 hours<small>Revise it, then it completes itself</small></button>` : "")
-      + (s==="closed" ? `<button class="mi" data-act="complete" data-id="${esc(d.id)}" role="menuitem">Complete</button><button class="mi" data-act="restart" data-id="${esc(d.id)}" role="menuitem">Restart</button>` : "")
+      + (s==="closed" ? `<button class="mi" data-act="complete" data-id="${esc(d.id)}" role="menuitem">Complete</button><button class="mi" data-act="restart" data-id="${esc(d.id)}" role="menuitem">Start over</button>` : "")
       + (L.gated ? "" : `<button class="mi danger" data-act="delete" data-id="${esc(d.id)}" role="menuitem">Delete draft<small>Over 300 words: moves to the archive</small></button>`);
       return items ? `<details class="menu down rmenu"><summary class="btn small ghost" aria-label="More actions for ${esc(titleOf(d))}" title="More actions">⋯</summary><div class="mlist" role="menu">${items}</div></details>` : ""; })()}</div>`; }).join("");
   const cur = list.find(d => !d.complete && !lockInfo(d, now).gated);
@@ -1203,7 +1203,7 @@ async function renderDrafts(){
       <div class="crow">
         <div class="ct"><h2 id="contH">${esc(titleOf(cur))}</h2>
           <p class="hint">${esc(c.name)} · <span class="num">${(cur.words||0).toLocaleString()}</span> of ${c.range[0].toLocaleString()}–${c.range[1].toLocaleString()} words · Day ${Math.min(7, Math.floor((now - startOf(cur)) / 86400e3) + 1)} of 7</p></div>
-        <div class="cstat">${s === "finishing" || s === "finished300" ? `<span class="chip">Finishing round</span>` : cur.pause ? `<span class="chip">${ic("pause")} Paused</span><span class="hint">${hm(deadlineOf(cur) - now)} left when you resume</span>` : `<span class="tchip">${ic(cur.arch && !cur.arch.met ? "archive" : "hourglass")}<span class="timer" data-deadline="${deadlineOf(cur)}"></span></span><span class="hint">Due ${when(deadlineOf(cur))}</span>`}</div>
+        <div class="cstat">${s === "finishing" || s === "finished300" ? `<span class="chip">Final round</span>` : cur.pause ? `<span class="chip">${ic("pause")} Paused</span><span class="hint">${hm(deadlineOf(cur) - now)} left when you resume</span>` : `<span class="tchip">${ic(cur.arch && !cur.arch.met ? "archive" : "hourglass")}<span class="timer" data-deadline="${deadlineOf(cur)}"></span></span><span class="hint">Due ${when(deadlineOf(cur))}</span>`}</div>
         <button class="btn primary big" data-open="${esc(cur.id)}">Continue writing</button>
       </div></section>`; })() : "";
   tickTimers();
@@ -1216,7 +1216,7 @@ async function renderDrafts(){
 // Two-step confirm for destructive buttons (the page can't use confirm()).
 function armed(b, fn){
   if (b.dataset.armed){ delete b.dataset.armed; fn(); return; }
-  const t = b.textContent; b.dataset.armed = "1"; b.textContent = "Click again to " + t.charAt(0).toLowerCase() + t.slice(1);
+  const t = b.textContent; b.dataset.armed = "1"; b.textContent = "Select again to " + t.charAt(0).toLowerCase() + t.slice(1);
   setTimeout(() => { if (b.isConnected && b.dataset.armed){ delete b.dataset.armed; b.textContent = t; } }, 4000);
 }
 async function renderArchive(){
@@ -1228,8 +1228,8 @@ async function renderArchive(){
     <p class="q" style="margin:6px 0 0;font-family:var(--font-body);font-size:15px">${esc(a.prompt?.prompt||"")}</p>
     ${a.summary ? `<p class="hint" style="margin:6px 0 0;white-space:normal">${esc(a.summary)}</p>` : ""}</div>
     <div class="abtns">
-      ${a.html ? `<button class="btn small primary" data-reinstate="${i}" ${lock?"disabled":""} title="Restore the text with a 24-hour countdown">Reinstate draft</button>` : `<span class="hint">Text wasn't saved</span>`}
-      <button class="btn small" data-reopen="${i}" ${lock?"disabled":""} title="Begin a new draft from this prompt on a blank page">Start over from prompt</button>
+      ${a.html ? `<button class="btn small primary" data-reinstate="${i}" ${lock?"disabled":""} title="Restore the text with a 24-hour countdown">Restore draft</button>` : `<span class="hint">Text wasn't saved</span>`}
+      <button class="btn small" data-reopen="${i}" ${lock?"disabled":""} title="Begin a new draft from this prompt on a blank page">New draft from this prompt</button>
     </div></div>`).join("")
     : `<div class="hint">No deleted drafts.</div>`;
   $$("[data-reopen]").forEach(b => b.onclick = () => { const a = l[+b.dataset.reopen]; startDraft({...a.prompt, category:a.category}); });
@@ -1299,13 +1299,13 @@ function lockInfo(d, now = Date.now()){
   const s = stateOf(d, now);
   if (s === "complete") return { readOnly:true, reason:"This draft is complete, so it's read-only. Reopen it for 6 hours from the Draft menu, or export it." };
   if (s === "reopen") return { reason:`Reopened. Edits close and the draft is completed again at ${when(d.reopen.end)}.` };
-  if (s === "closed") return { locked:true, reason:"This draft was closed when a newer one reached its one-week mark. Complete, restart or delete it to unlock new prompts." };
-  if (s === "decide") return { locked:true, reason:"This draft has run a full week. Choose Complete, Restart or Delete to continue." };
-  if (s === "finishing") return { reason:`Finishing round: write ${d.finishing.base + 300 - wordsOf(d)} more words, or press Complete draft, to unlock new prompts and older drafts.` };
+  if (s === "closed") return { locked:true, reason:"This draft was closed when a newer one reached its one-week mark. Complete, start over or delete it to unlock new prompts." };
+  if (s === "decide") return { locked:true, reason:"This draft has run a full week. Choose Complete, Start over or Delete to continue." };
+  if (s === "finishing") return { reason:`Final round: write ${d.finishing.base + 300 - wordsOf(d)} more words, or press Complete draft, to unlock new prompts and older drafts.` };
   for (const x of allList()){
     if (x.id === d.id || startOf(d) >= startOf(x)) continue;
     const sx = stateOf(x, now);
-    if (sx === "expired" || sx === "decide" || sx === "finishing") return { locked:true, gated:true, reason:`Locked while “${titleOf(x)}” ${sx === "expired" ? "is in its archive countdown" : sx === "decide" ? "waits for your decision" : "is in its finishing round"}.` };
+    if (sx === "expired" || sx === "decide" || sx === "finishing") return { locked:true, gated:true, reason:`Locked while “${titleOf(x)}” ${sx === "expired" ? "is in its grace period" : sx === "decide" ? "waits for your decision" : "is in its final round"}.` };
   }
   return {};
 }
@@ -1313,9 +1313,9 @@ function promptLock(now = Date.now()){
   for (const x of allList()){
     const s = stateOf(x, now);
     if (s === "expired") return `New prompts are locked because “${titleOf(x)}” ran out of time. Write 300 more words in it, or delete it.`;
-    if (s === "decide") return `New prompts are locked because “${titleOf(x)}” has run a full week. Complete, restart or delete it.`;
+    if (s === "decide") return `New prompts are locked because “${titleOf(x)}” has run a full week. Complete, start over or delete it.`;
     if (s === "finishing") return `New prompts are locked until you write ${x.finishing.base + 300 - wordsOf(x)} more words in “${titleOf(x)}” or complete it.`;
-    if (s === "closed") return `New prompts are locked until you complete, restart or delete “${titleOf(x)}”.`;
+    if (s === "closed") return `New prompts are locked until you complete, start over or delete “${titleOf(x)}”.`;
   }
   return "";
 }
@@ -1337,7 +1337,7 @@ async function tickRules(){
     for (const d of allList()){
       let ch = resetClocks(d); const mine = isOpen(d);
       if (d.reopen){ if (now >= d.reopen.end) completeDraft(d, true); else if (ch) persist(d); continue; } // a reopened draft only has its 6-hour window
-      if (d.complete || d.closed || d.finishing){ if (ch) persist(d); continue; } // a finishing round replaces the countdown rules
+      if (d.complete || d.closed || d.finishing){ if (ch) persist(d); continue; } // a final round replaces the countdown rules
       if (d.pause && deadlineOf(d) <= now){ resumeTimer(d, mine ? "Pausing used up your remaining time, so the countdown is running again." : ""); continue; }
       if (d.pause){ // paused: no countdown rules; remind once a day
         if (now - (d.pause.nudged || d.pause.start) >= 24*HR && $("#pmodal").hidden && !document.hidden){ d.pause.nudged = now; ch = true; pauseNudge(d); }
@@ -1345,19 +1345,19 @@ async function tickRules(){
       }
       if (!d.deadline){ d.deadline = deadlineOf(d); ch = true; }
       const w = wordsOf(d);
-      if (!d.earned12 && !d.used12 && !d.complete && w >= 1500 && d.deadline - now > 10*HR){ d.earned12 = true; ch = true; if (mine) toast("You reached 1,500 words. +12 hours is ready to add."); }
+      if (!d.earned12 && !d.used12 && !d.complete && w >= 1500 && d.deadline - now > 10*HR){ d.earned12 = true; ch = true; if (mine) toast("1,500 words. You can add 12 hours now."); }
       if (d.deadline <= now){
         if (!d.arch){ const st = Math.max(d.deadline, ARCH_LAUNCH); d.arch = { start:st, end:st + 12*HR, base:w, met:false, steps:0 }; ch = true; }
         else if (d.arch.met){ const rest = d.arch.left || 0; d.arch = { start:now, end:now + rest, base:w, met:false, steps:0 }; ch = true; }
       }
       if (d.arch && !d.arch.met){
-        if (w >= d.arch.base + 300){ d.arch.met = true; d.arch.left = Math.max(0, d.arch.end - now); d.deadline = now + 6*HR; ch = true; if (mine) toast("300 words written. 6 hours added and the archive countdown is paused."); }
+        if (w >= d.arch.base + 300){ d.arch.met = true; d.arch.left = Math.max(0, d.arch.end - now); d.deadline = now + 6*HR; ch = true; if (mine) toast("300 words written. 6 hours added and the grace period paused."); }
         else if (now >= d.arch.end){ await deleteDraft(d, true); continue; }
       }
       if (d.arch && d.arch.met){
         const earned = Math.floor(Math.max(0, w - d.arch.base - 300) / 200);
         while (d.arch.steps < earned && d.deadline - now < 15*HR){ d.deadline += 3*HR; d.arch.steps++; ch = true; }
-        if (d.deadline - now >= 15*HR){ d.arch = null; ch = true; if (mine) toast("15+ hours left. The archive countdown is gone."); }
+        if (d.deadline - now >= 15*HR){ d.arch = null; ch = true; if (mine) toast("Grace period over. You're back on the regular countdown."); }
       }
       if (ch) persist(d);
     }
@@ -1381,7 +1381,7 @@ function clockModel(now){
   if (d.pause){ mode = "pause"; label = "Paused"; icon = "pause"; }
   else if (d.reopen){ mode = left < HR ? "hot" : "warm"; label = "Reopened"; icon = "pen"; }
   else if (d.complete){ mode = "done"; label = "Complete"; icon = "check"; }
-  else if (d.finishing){ mode = "finish"; label = "Finishing round"; icon = "pen"; }
+  else if (d.finishing){ mode = "finish"; label = "Final round"; icon = "pen"; }
   else if (A && !A.met){ mode = "arch"; label = "Countdown ended"; icon = "flag"; }
   else if (left <= 0){ mode = "over"; label = "Time's up"; icon = "flag"; }
   else if (left < 6*HR) mode = "hot"; else if (left < 24*HR) mode = "warm";
@@ -1409,19 +1409,19 @@ function renderClock(){
         soon:  `<span id="x36txt"></span>`,
         gone:  `<span class="ln">${ic("lock")} Not available after zero</span>`
       }[st];
-      return `<div class="xcard ${st}">${ic(icon, "lg")}<div><b>${title}</b> <span class="once">one-time</span><div class="xs">${txt}</div></div></div>`;
+      return `<div class="xcard ${st}">${ic(icon, "lg")}<div><b>${title}</b> <span class="once">once</span><div class="xs">${txt}</div></div></div>`;
     };
     const pcard = d.pause
-      ? `<div class="xcard ready">${ic("pause","lg")}<div><b>Paused</b> <span class="once">${d.pause.kind === "early" ? "early pause" : "after Draft finished"}</span><div class="xs"><span id="pzTxt"></span><span class="mini"><i id="pzBar"></i></span><button class="btn small primary" id="pzGo">${ic("play")} Resume timer</button></div></div></div>`
-      : M.pk ? `<div class="xcard ready">${ic("pause","lg")}<div><b>Pause timer</b> <span class="once">one-time</span><div class="xs">${M.pk === "early" ? "Using it now changes +36 hours to +24 hours." : "Freezes the countdown and the week mark."} Change up to 200 words while paused.<button class="btn small primary" id="pzGo">${ic("pause")} Pause timer</button></div></div></div>`
-      : `<div class="xcard ${d.doneFlag ? (d.usedPauseDone ? "used" : "gone") : (d.usedPauseEarly ? "used" : "soon")}">${ic("pause","lg")}<div><b>Pause timer</b> <span class="once">one-time</span><div class="xs">${d.doneFlag ? (d.usedPauseDone ? `${ic("check")} Used` : `<span class="ln">${ic("lock")} Not available right now</span>`) : d.usedPauseEarly ? `<span class="ln">${ic("check")} Early pause used · one more after you tick Draft finished</span>` : "Unlocks under 16h left with 750+ words, or when you tick Draft finished"}</div></div></div>`;
-    const rcard = M.rs === "used" ? `<div class="xcard used">${ic("reset","lg")}<div><b>Restart timer</b> <span class="once">once per prompt</span><div class="xs">${ic("check")} Used</div></div></div>`
-      : M.rs === "ready" ? `<div class="xcard ready">${ic("reset","lg")}<div><b>Restart timer</b> <span class="once">once per prompt</span><div class="xs">New 72 hours, new +12h, +36h and pauses, and a new week. Your text stays. Gone after 750 words.<button class="btn small primary" id="rsGo">${ic("reset")} Restart timer</button></div></div></div>`
-      : M.rs === "soon" ? `<div class="xcard soon">${ic("reset","lg")}<div><b>Restart timer</b> <span class="once">once per prompt</span><div class="xs"><span id="rsTxt"></span></div></div></div>`
-      : M.rs === "past" ? `<div class="xcard gone">${ic("reset","lg")}<div><b>Restart timer</b> <span class="once">once per prompt</span><div class="xs"><span class="ln">${ic("lock")} Closed after 750 words</span></div></div></div>` : "";
-    const side = M.mode === "arch" ? `<div class="apanel">${ic("archive","lg")}<div><b>Archive countdown</b><div class="adig" id="aDig"></div><div class="xs" id="aTxt"></div><span class="mini red"><i id="aBar"></i></span></div></div>`
-      : M.mode === "finish" ? `<div class="apanel fin">${ic("pen","lg")}<div><b>Finishing round</b><div class="xs" id="aTxt"></div><span class="mini"><i id="aBar"></i></span></div></div>`
-      : (M.A && M.A.met) ? `<div class="apanel paused">${ic("archive","lg")}<div><b>Archive countdown paused</b><div class="xs" id="aTxt"></div><span class="mini"><i id="aBar"></i></span></div></div>` : "";
+      ? `<div class="xcard ready">${ic("pause","lg")}<div><b>Paused</b> <span class="once">${d.pause.kind === "early" ? "early pause" : "after Ready for review"}</span><div class="xs"><span id="pzTxt"></span><span class="mini"><i id="pzBar"></i></span><button class="btn small primary" id="pzGo">${ic("play")} Resume timer</button></div></div></div>`
+      : M.pk ? `<div class="xcard ready">${ic("pause","lg")}<div><b>Pause timer</b> <span class="once">once</span><div class="xs">${M.pk === "early" ? "Using it now changes +36 hours to +24 hours." : "Freezes the countdown and the week mark."} Change up to 200 words while paused.<button class="btn small primary" id="pzGo">${ic("pause")} Pause timer</button></div></div></div>`
+      : `<div class="xcard ${d.doneFlag ? (d.usedPauseDone ? "used" : "gone") : (d.usedPauseEarly ? "used" : "soon")}">${ic("pause","lg")}<div><b>Pause timer</b> <span class="once">once</span><div class="xs">${d.doneFlag ? (d.usedPauseDone ? `${ic("check")} Used` : `<span class="ln">${ic("lock")} Not available right now</span>`) : d.usedPauseEarly ? `<span class="ln">${ic("check")} Early pause used · one more after you tick Ready for review</span>` : "Unlocks under 16h left with 750+ words, or when you tick Ready for review"}</div></div></div>`;
+    const rcard = M.rs === "used" ? `<div class="xcard used">${ic("reset","lg")}<div><b>Reset timer</b> <span class="once">once per prompt</span><div class="xs">${ic("check")} Used</div></div></div>`
+      : M.rs === "ready" ? `<div class="xcard ready">${ic("reset","lg")}<div><b>Reset timer</b> <span class="once">once per prompt</span><div class="xs">New 72 hours, new +12h, +36h and pauses, and a new week. Your text stays. Gone after 750 words.<button class="btn small primary" id="rsGo">${ic("reset")} Reset timer</button></div></div></div>`
+      : M.rs === "soon" ? `<div class="xcard soon">${ic("reset","lg")}<div><b>Reset timer</b> <span class="once">once per prompt</span><div class="xs"><span id="rsTxt"></span></div></div></div>`
+      : M.rs === "past" ? `<div class="xcard gone">${ic("reset","lg")}<div><b>Reset timer</b> <span class="once">once per prompt</span><div class="xs"><span class="ln">${ic("lock")} Closed after 750 words</span></div></div></div>` : "";
+    const side = M.mode === "arch" ? `<div class="apanel">${ic("archive","lg")}<div><b>Grace period</b><div class="adig" id="aDig"></div><div class="xs" id="aTxt"></div><span class="mini red"><i id="aBar"></i></span></div></div>`
+      : M.mode === "finish" ? `<div class="apanel fin">${ic("pen","lg")}<div><b>Final round</b><div class="xs" id="aTxt"></div><span class="mini"><i id="aBar"></i></span></div></div>`
+      : (M.A && M.A.met) ? `<div class="apanel paused">${ic("archive","lg")}<div><b>Grace period paused</b><div class="xs" id="aTxt"></div><span class="mini"><i id="aBar"></i></span></div></div>` : "";
     $("#clock").className = "clock m-" + M.mode + (clockOpen ? " open" : "");
     $("#clock").innerHTML = `
       <div class="chead" id="cHead" role="button" tabindex="0" aria-expanded="${clockOpen}" aria-controls="cBody" title="${clockOpen ? "Collapse" : "Expand"} countdown details">
@@ -1429,7 +1429,7 @@ function renderClock(){
         <span class="due" id="hDue"></span>
         <span class="harch" id="hArch"></span>
         <span class="hlost" id="hLost" hidden></span>
-        <span class="xbtns">${d.pause ? `<button class="xbtn calm" id="hPz" title="Start the countdown again">${ic("play")}Resume</button>` : M.pk ? `<button class="xbtn calm" id="hPz" title="Pause the countdown (one-time)">${ic("pause")}Pause</button>` : ""}${!clockOpen && M.x12 === "ready" ? `<button class="xbtn" id="hx12" title="Add 12 hours (one-time)">${ic("bolt")}+12h</button>` : ""}${!clockOpen && M.x36 === "ready" ? `<button class="xbtn" id="hx36" title="Add ${M.n36} hours (one-time)">${ic("plusclock")}+${M.n36}h</button>` : ""}</span>
+        <span class="xbtns">${d.pause ? `<button class="xbtn calm" id="hPz" title="Start the countdown again">${ic("play")}Resume</button>` : M.pk ? `<button class="xbtn calm" id="hPz" title="Pause the countdown (once)">${ic("pause")}Pause</button>` : ""}${!clockOpen && M.x12 === "ready" ? `<button class="xbtn" id="hx12" title="Add 12 hours (once)">${ic("bolt")}+12h</button>` : ""}${!clockOpen && M.x36 === "ready" ? `<button class="xbtn" id="hx36" title="Add ${M.n36} hours (once)">${ic("plusclock")}+${M.n36}h</button>` : ""}</span>
         <span class="chint">${clockOpen ? "Less" : "Details"}<svg class="ic chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
       </div>
       <div class="tl"><div class="tbar" id="tbar"></div></div>
@@ -1437,7 +1437,7 @@ function renderClock(){
         <div class="xrow">${card(12, "bolt", "+12 hours", M.x12)}${card(36, "plusclock", `+${M.n36} hours`, M.x36)}</div>
         ${M.mode === "done" ? "" : `<div class="xrow two">${pcard}${rcard}</div>`}
         ${side}
-        <div class="tlegend"><span>${ic("start")} Start</span><span>${ic("plusclock")} +${M.n36}h unlocks</span><span>${ic("flag")} Zero</span><span>${ic("archive")} Archive deadline</span><span>${ic("calendar")} One week</span><span><i class="sw now"></i> Now</span></div>
+        <div class="tlegend"><span>${ic("start")} Start</span><span>${ic("plusclock")} +${M.n36}h unlocks</span><span>${ic("flag")} Zero</span><span>${ic("archive")} Grace period ends</span><span>${ic("calendar")} One week</span><span><i class="sw now"></i> Now</span></div>
         <div class="xs meta"><span id="cMeta"></span> <button class="linkbtn" id="clockHelp">${ic("help")} How the clock works</button></div>
       </div>`;
     $("#cHead").onclick = toggleClock;
@@ -1461,9 +1461,9 @@ function renderClock(){
   }
   // live numbers
   $("#hLeft").textContent = M.mode === "pause" ? `${hm(M.left)} left` : M.mode === "done" ? "Finished" : M.mode === "finish" ? "No countdown" : M.left > 0 ? `${hm(M.left)} left` : `${hm(M.left)} over`;
-  $("#hDue").innerHTML = M.mode === "pause" ? `${ic("pause")} Paused ${(now - d.pause.start) >= 48*HR ? `${Math.floor((now - d.pause.start) / 864e5)} days ${Math.floor((now - d.pause.start) % 864e5 / HR)}h` : hm(now - d.pause.start)} · due time and week mark wait for you` : M.mode === "done" ? "Read-only · export it from the footer" : M.mode === "finish" ? "Countdown paused for the finishing round"
+  $("#hDue").innerHTML = M.mode === "pause" ? `${ic("pause")} Paused ${(now - d.pause.start) >= 48*HR ? `${Math.floor((now - d.pause.start) / 864e5)} days ${Math.floor((now - d.pause.start) % 864e5 / HR)}h` : hm(now - d.pause.start)} · due time and week mark wait for you` : M.mode === "done" ? "Read-only · export it from the footer" : M.mode === "finish" ? "Countdown paused for the final round"
     : `${ic("calendar")} ${M.left > 0 ? "Due" : "Ended"} <b>${when(M.dl)}</b>`;
-  $("#hArch").innerHTML = M.mode === "arch" ? `${ic("archive")} Archive ${hm(M.A.end - now)} · ${Math.max(0, M.A.base + 300 - M.w)} words to go`
+  $("#hArch").innerHTML = M.mode === "arch" ? `${ic("archive")} Grace period ${hm(M.A.end - now)} · ${Math.max(0, M.A.base + 300 - M.w)} words to go`
     : M.mode === "finish" ? `${ic("pen")} ${Math.max(0, d.finishing.base + 300 - M.w)} words to unlock` : "";
   const x12t = clockOpen && $("#x12txt"); if (x12t){ x12t.textContent = `Write 1,500 words before 10h left · ${M.w.toLocaleString()} / 1,500`; $("#x12bar").style.width = Math.min(100, M.w / 15) + "%"; }
   const lt = lostTotal(d, now), hl = $("#hLost");
@@ -1500,7 +1500,7 @@ function renderClock(){
   bar += pin(s0, "start", "", "Start · " + when(s0));
   if (!d.used36 && !d.complete && M.left > 0) bar += pin(dl - M.th, "plusclock", "amber", `+${M.n36}h unlocks · ${when(dl - M.th)}`);
   bar += pin(dl, "flag", "red", "Zero · " + when(dl));
-  if (A && !A.met) bar += pin(A.end, "archive", "red", "Archive deadline · " + when(A.end));
+  if (A && !A.met) bar += pin(A.end, "archive", "red", "Grace period ends · " + when(A.end));
   bar += pin(wk, "calendar", "", "One week · " + when(wk));
   bar += `<span class="nowmk" style="left:${pc(now)}%" title="Now"></span>`;
   $("#tbar").innerHTML = bar;
@@ -1533,8 +1533,8 @@ setInterval(() => { tickTimers(); applyLocks(); }, 1000);
 setInterval(tickRules, 5000);
 
 /* ---------- pause and one-time timer restart ----------
-   Early pause: once, under 16h left with 750+ words, before Draft finished; using it turns +36h into +24h.
-   Finished pause: once, offered when Draft finished is ticked. Both last until resumed (daily reminder),
+   Early pause: once, under 16h left with 750+ words, before Ready for review; using it turns +36h into +24h.
+   Finished pause: once, offered when Ready for review is ticked. Both last until resumed (daily reminder),
    allow up to 200 changed words, and push the due time and the week mark back by the paused time.
    Timer restart: once per prompt, between 300 and 750 words: new 72h, bonuses, pauses and week. */
 function pauseKind(d, now = Date.now()){
@@ -1585,20 +1585,20 @@ function checkPauseEdit(){
   d.pause.changed = ch;
   if (ch < 200){ pauseSafe = editorHTML(); if (was < 150 && ch >= 150) toast("150 of 200 words changed. At 200 the timer starts again."); return; }
   if (pauseAsk) return; pauseAsk = true;
-  popup({ title:"Keep this edit and restart the timer?",
+  popup({ title:"Keep this edit and resume the countdown?",
     body:`<p>You've changed ${ch} words since pausing. A pause allows up to 200.</p><p class="hint">Keep the edit and the countdown runs again from ${hm(deadlineOf(d) - Date.now())} left, due ${when(deadlineOf(d))}. Undo it and you stay paused.</p>`,
-    ok:"Keep edit, restart timer", no:"Undo edit",
+    ok:"Keep edit and resume", no:"Undo edit",
     onOk:() => { pauseAsk = false; resumeTimer(d, "Edit kept. The countdown is running again."); },
     onNo:() => { pauseAsk = false; if (pauseSafe != null){ $("#editor").innerHTML = pauseSafe; d.pause.changed = changedWords(d.pause.base, htmlText(pauseSafe)); updateCount(); refreshCites(); scheduleSave(); } toast("Edit undone. Still paused."); } });
 }
 function showClockHelp(){
-  const bar = `<svg viewBox="0 0 560 92" class="helpbar" role="img" aria-label="Timeline: 72 hours, then a 12-hour archive countdown, with the one-week mark at day 7">
+  const bar = `<svg viewBox="0 0 560 92" class="helpbar" role="img" aria-label="Timeline: 72 hours, then a 12-hour grace period, with the one-week mark at day 7">
     <rect x="10" y="38" width="540" height="14" rx="7" fill="var(--paper)" stroke="var(--rule)"/>
     <rect x="10" y="38" width="231" height="14" rx="7" fill="var(--pencil-soft)"/>
     <rect x="241" y="38" width="39" height="14" fill="var(--cut-soft)"/>
     <line x1="10" x2="10" y1="26" y2="58" stroke="var(--ink)"/><text x="10" y="20" font-size="12" fill="var(--ink)">Start</text>
     <line x1="241" x2="241" y1="26" y2="58" stroke="var(--cut)"/><text x="241" y="20" font-size="12" fill="var(--cut)" text-anchor="middle">Zero (72h)</text>
-    <line x1="280" x2="280" y1="38" y2="66" stroke="var(--cut)" stroke-dasharray="2 2"/><text x="284" y="78" font-size="12" fill="var(--cut)">Archive deadline (+12h)</text>
+    <line x1="280" x2="280" y1="38" y2="66" stroke="var(--cut)" stroke-dasharray="2 2"/><text x="284" y="78" font-size="12" fill="var(--cut)">Grace period ends (+12h)</text>
     <line x1="550" x2="550" y1="26" y2="58" stroke="var(--ink)"/><text x="550" y="20" font-size="12" fill="var(--ink)" text-anchor="end">One week</text>
     <text x="125" y="78" font-size="12" fill="var(--muted)" text-anchor="middle">Your 72 hours</text></svg>`;
   popup({ cls:"wide help", title:"How the clock works", escOk:true,
@@ -1606,11 +1606,11 @@ function showClockHelp(){
       <li><b>72 hours</b> start when you pick a prompt.</li>
       <li><b>+12 hours, once:</b> reach 1,500 words while more than 10 hours remain.</li>
       <li><b>+36 hours, once:</b> appears under 10 hours left (6 if you used +12h). It drops to +24h if you use the early pause.</li>
-      <li><b>Pauses:</b> one early pause (under 16 hours left, 750+ words) and one after you tick Draft finished. You can change up to 200 words while paused. The first 7 days are free; after that each day costs 1 hour.</li>
-      <li><b>Restart timer, once per prompt:</b> between 300 and 750 words. You get new 72 hours, new bonuses and a new week. Your text stays.</li>
-      <li><b>Draft finished</b> moves the deadline once, to 24 hours from now or 12 hours before the week ends, whichever is later.</li>
-      <li><b>At zero</b> a 12-hour archive countdown starts and new prompts lock. Write 300 words to get 6 hours back, then 3 hours per 200 words until 15 hours remain. If it runs out, the draft is deleted (over 300 words, it goes to the archive).</li>
-      <li><b>At one week</b> you choose Complete, Restart or Delete. Pauses push this back.</li></ul>`,
+      <li><b>Pauses:</b> one early pause (under 16 hours left, 750+ words) and one after you tick Ready for review. You can change up to 200 words while paused. The first 7 days are free; after that each day costs 1 hour.</li>
+      <li><b>Reset timer, once per prompt:</b> between 300 and 750 words. You get new 72 hours, new bonuses and a new week. Your text stays.</li>
+      <li><b>Ready for review</b> moves the deadline once, to 24 hours from now or 12 hours before the week ends, whichever is later.</li>
+      <li><b>At zero</b> a 12-hour grace period starts and new prompts lock. Write 300 words to get 6 hours back, then 3 hours per 200 words until 15 hours remain. If it runs out, the draft is deleted (over 300 words, it goes to the archive).</li>
+      <li><b>At one week</b> you choose Complete, Start over or Delete. Pauses push this back.</li></ul>`,
     ok:"Got it" });
 }
 function showDoneCard(d){
@@ -1624,7 +1624,7 @@ function showDoneCard(d){
 function offerDonePause(){
   if (!$("#pmodal").hidden) return;
   popup({ title:"Pause the timer?",
-    body:`<p>Your draft is marked finished. You can pause the countdown once while you polish it.</p><p class="hint">While paused you can change up to 200 words. The due time and the week mark wait for you, and you'll get a reminder each day.</p>`,
+    body:`<p>Your draft is ready for review. You can pause the countdown once while you polish it.</p><p class="hint">While paused you can change up to 200 words. The due time and the week mark wait for you, and you'll get a reminder each day.</p>`,
     ok:"Pause timer", no:"Not now",
     onOk:() => pauseTimer("done"), onNo:() => toast("You can pause later from the countdown") });
 }
@@ -1650,11 +1650,11 @@ function maybeOfferReset(){
 }
 function offerReset(auto){
   const d = draft; if (!d || resetState(d, wordCount()) !== "ready") return;
-  popup({ title:"Restart the timer?",
-    body:`<p>${auto ? "You've passed 300 words. " : ""}You can restart this prompt's timer once, any time before 750 words.</p><p class="hint">You get a new 72 hours from now, +12h, +36h and both pauses become available again, and the week mark moves to ${when(Date.now() + WEEK)}. Your text stays.</p>`,
-    ok:"Restart timer", no:auto ? "Not now" : "Cancel",
+  popup({ title:"Reset the timer?",
+    body:`<p>${auto ? "You've passed 300 words. " : ""}You can reset this prompt's timer once, any time before 750 words.</p><p class="hint">You get a new 72 hours from now, +12h, +36h and both pauses become available again, and the week mark moves to ${when(Date.now() + WEEK)}. Your text stays.</p>`,
+    ok:"Reset timer", no:auto ? "Not now" : "Cancel",
     onOk:() => resetTimer(d),
-    onNo:() => { if (auto) toast("You can restart the timer from the countdown details until 750 words"); } });
+    onNo:() => { if (auto) toast("You can reset the timer from the countdown details until 750 words."); } });
 }
 function resetTimer(d){
   if (resetState(d, wordsOf(d)) !== "ready") return;
@@ -1662,15 +1662,15 @@ function resetTimer(d){
   Object.assign(d, { startAt:now, deadline:now + H72, arch:null, earned12:false, used12:false, used36:false, cut36:false,
     pause:null, pausedMs:0, lostH:0, usedPauseEarly:false, usedPauseDone:false, doneAdj:false, usedReset:true, resetAt:now });
   clockKey = ""; persist(d); applyLocks(); renderDrafts();
-  toast(`Timer restarted. Due ${when(d.deadline)}.`);
+  toast(`Timer reset. Due ${when(d.deadline)}.`);
 }
 
 function showDecision(d){
   const hrs = Math.floor((Date.now() - startOf(d)) / HR);
   $("#mbox").innerHTML = `<h2 id="modalTitle">A week on “${esc(titleOf(d))}”</h2>
   <p>It's been ${hrs} hours since you chose this prompt. New prompts, and writing in this draft and older ones, are locked until you choose.</p>
-  <p class="hint"><b>Complete</b> opens a finishing round: keep editing, and everything unlocks when you add 300 words or select Complete draft. <b>Restart</b> clears the text and analysis, keeps a four-sentence summary and outline, and gives you a new 72 hours with +12h and +36h available again. <b>Delete</b> moves a draft over 300 words to the archive, where you can reinstate it.</p>
-  <div class="actions"><button class="btn ghost danger" id="mDel">Delete draft</button><button class="btn" id="mRe">Restart draft</button><button class="btn primary" id="mDone">Complete draft</button></div>`;
+  <p class="hint"><b>Complete</b> opens a final round: keep editing, and everything unlocks when you add 300 words or select Complete draft. <b>Start over</b> clears the text and notes, keeps a four-sentence summary and outline, and gives you a new 72 hours with +12h and +36h available again. <b>Delete</b> moves a draft over 300 words to the archive, where you can restore it.</p>
+  <div class="actions"><button class="btn ghost danger" id="mDel">Delete draft</button><button class="btn" id="mRe">Start over</button><button class="btn primary" id="mDone">Complete draft</button></div>`;
   $("#modal").hidden = false; setTimeout(() => $("#mDone") && $("#mDone").focus(), 0);
   $("#mDone").onclick = e => armed(e.currentTarget, () => act("complete-week", d));
   $("#mRe").onclick = e => armed(e.currentTarget, () => act("restart", d));
@@ -1690,13 +1690,13 @@ async function act(kind, d){
   if (draft && draft.id === d.id){ draft.html = editorHTML(); draft.words = wordCount(); }
   if (kind === "complete" || kind === "complete-week"){
     if (kind === "complete-week"){
-      // One-week box → Complete: the draft stays open for a finishing round; older drafts and new prompts
+      // One-week box → Complete: the draft stays open for a final round; older drafts and new prompts
       // stay locked until 300 more words are written here or the draft is completed.
       d.finishing = { base: wordsOf(d), at: Date.now() }; d.arch = null; persist(d);
-      toast("Finishing round started. Add 300 words or complete the draft to unlock everything.");
+      toast("Final round started. Add 300 words or complete the draft to unlock everything.");
     } else completeDraft(d, false);
   } else if (kind === "restart"){
-    toast("Saving a summary before restarting…");
+    toast("Saving a summary before starting over…");
     const summary = await summarize(d);
     d.history = (d.history || []).concat([{ at:Date.now(), words:d.words || 0, summary, outline:outlineOf(d.html) }]);
     const head = d.prompt?.workingHeadline || d.prompt?.title || "Untitled";
@@ -1705,7 +1705,7 @@ async function act(kind, d){
       pause:null, pausedMs:0, lostH:0, usedPauseEarly:false, usedPauseDone:false, cut36:false }); // one-time bonuses renewed by a restart (the timer reset stays one per prompt)
     persist(d);
     if (draft && draft.id === d.id) loadWorkspace();
-    toast("Draft restarted. Your new 72 hours start now.");
+    toast("Started over. Your new 72 hours begin now.");
   } else if (kind === "delete"){ await deleteDraft(d, false); return; }
   $("#modal").hidden = true; lastLockKey = "";
   renderDrafts();
@@ -1724,7 +1724,7 @@ async function deleteDraft(d, auto){
   delete drafts[d.id];
   if (draft && draft.id === d.id){ clearTimeout(saveTimer); draft = null; $("#nav-write").disabled = true; showView("prompts"); }
   $("#modal").hidden = true; lastLockKey = "";
-  toast(auto ? `“${titleOf(d)}” was moved to the archive because its archive countdown ran out` : "Draft deleted");
+  toast(auto ? `“${titleOf(d)}” was moved to the archive because its grace period ran out` : "Draft deleted");
   renderDrafts();
 }
 // Reinstate an archived story: text, citations and earlier attempts come back, with fresh clocks.
@@ -1737,11 +1737,11 @@ async function reinstate(a){
     citations:a.citations || [], history:a.history || [], html:a.html, words:a.words || 0, research:null, notes:null, notesAt:null,
     createdAt:a.createdAt || now, startAt:now, deadline:now + 24*HR, updatedAt:now, reinstatedAt:now, timerReset:now, doneAdj:false,
     earned12:false, used12:false, used36:false, arch:null, finishing:null, closed:false, complete:false };
-  try { await store.put(draft); } catch { toast("Couldn't reinstate the draft because saving failed. Try again."); draft = null; return; }
+  try { await store.put(draft); } catch { toast("Couldn't restore the draft. Saving failed. Try again."); draft = null; return; }
   try { await store.archDel(a.id); } catch {}
   drafts[id] = draft;
   loadWorkspace();
-  toast("Story reinstated. You have 24 hours.");
+  toast("Draft restored. You have 24 hours.");
 }
 /* ---------- complete, reopen for 6 hours, version history ---------- */
 const REOPEN = 6*HR;
@@ -1788,7 +1788,7 @@ function renderHistory(){
     $("#vPreview").scrollIntoView({ block:"start", behavior: reduceMotion() ? "auto" : "smooth" });
   });
   $$("[data-vcopy]").forEach(b => b.onclick = async () => {
-    try { await navigator.clipboard.writeText(htmlText(v[+b.dataset.vcopy].html)); toast("Copied as plain text"); } catch { toast("Your browser blocked copying. Open View and copy from there."); }
+    try { await navigator.clipboard.writeText(htmlText(v[+b.dataset.vcopy].html)); toast("Copied as plain text"); } catch { toast("Couldn't copy. Select the text and press Ctrl+C."); }
   });
 }
 
@@ -1804,7 +1804,7 @@ async function saveAndPush(){
   if (draft) await saveNow();
   let copied = false;
   try { await navigator.clipboard.writeText(PUSH_COMMAND); copied = true; } catch {}
-  $("#mbox").innerHTML = `<h2 id="modalTitle">Push to GitHub</h2>
+  $("#mbox").innerHTML = `<h2 id="modalTitle">Back up to GitHub</h2>
     <p>${draft ? "Your draft is saved. " : ""}The push copies your drafts and archive to the private data repo, and Prompt Desk's latest features to the Writing app on your GitHub site.</p>
     <ol class="steps2"><li>${copied ? "The push command is copied." : `Copy this command: <code>${esc(PUSH_COMMAND)}</code>`}</li>
     <li>Open your push session, paste the command and send it. For safety, that session only acts on messages you send yourself.</li>
@@ -1833,7 +1833,7 @@ async function openDraft(id){
   let d = null;
   try { d = await store.get(id); } catch {}
   if (!d && store !== localStore) d = await localStore.get(id);
-  if (!d){ toast("Couldn't open this draft. It may have been deleted."); showView("prompts"); return; }
+  if (!d){ toast("Couldn't open this draft. Check the Archive tab."); showView("prompts"); return; }
   const L = lockInfo(d); if (L.gated){ toast(L.reason); return; }
   if (draft && draft.id !== d.id) await saveNow();
   if (reviewOn) exitReview();
@@ -2267,13 +2267,13 @@ function maybeAutoNotes(n){
   if (!draft || notesBusy || !sampleFn || draft.complete || Date.now() - notesFailAt < 10*60e3) return;
   if (n >= nextAutoAt(draft)) runNotes(true);
 }
-// Manual review unlocks at 2,000 words or when "Draft finished" is ticked.
+// Manual review unlocks at 2,000 words or when "Ready for review" is ticked.
 const reviewMissed = n => !!draft && !draft.complete && !notesBusy && n >= nextAutoAt(draft);
 const canReview = n => !!draft && (n >= 2000 || !!draft.doneFlag || reviewMissed(n));
 function setNotesGate(n){
   const b = $("#nGo"); if (!b) return;
   b.disabled = notesBusy || !canReview(n);
-  const g = $("#nGate"); if (g) g.textContent = canReview(n) ? "" : `Unlocks at 2,000 words (${(2000 - n).toLocaleString()} to go) or when Draft finished is ticked.`;
+  const g = $("#nGate"); if (g) g.textContent = canReview(n) ? "" : `Unlocks at 2,000 words (${(2000 - n).toLocaleString()} to go) or when you tick Ready for review.`;
   const a = $("#nAuto"); if (a){ a.textContent = draft.complete ? "" : reviewMissed(n) ? "Review due" : `Next auto-review at ${nextAutoAt(draft).toLocaleString()} words`; a.className = "chip " + (reviewMissed(n) ? "warn" : "alt"); a.hidden = !!draft.complete; }
 }
 
@@ -2343,15 +2343,15 @@ All 7 standards.`;
 function renderNotes(errMsg){
   const el = $("#p-notes"); if (!draft) return;
   const n = wordCount(), N = draft.notes;
-  const head = `<label class="donebox"><input type="checkbox" id="doneFlag" ${draft.doneFlag ? "checked" : ""} ${draft.complete ? "disabled" : ""}><span><b>Draft finished</b><small>You're done but still polishing. Unlocks Review now and a one-time pause.</small></span></label>
+  const head = `<label class="donebox"><input type="checkbox" id="doneFlag" ${draft.doneFlag ? "checked" : ""} ${draft.complete ? "disabled" : ""}><span><b>Ready for review</b><small>You're done but still polishing. Unlocks editor's notes and one pause.</small></span></label>
     <div class="rhead"><span class="num">${n.toLocaleString()} words</span><span class="chip alt" id="nAuto"></span>
-    <span class="grow"></span><button class="btn small primary" id="nGo">Review now</button></div>
+    <span class="grow"></span><button class="btn small primary" id="nGo">Get editor's notes</button></div>
     <p class="hint" id="nGate" style="margin:-6px 0 14px"></p>`;
   let body = "";
   if (errMsg) body = `<div class="err">${esc(errMsg)}</div>`;
   else if (notesBusy) body = loadingHTML("Your editor is reading the draft. This takes about a minute.");
   else if (!N) body = reviewMissed(n)
-    ? `<div class="empty"><b>No review yet.</b> The automatic review at ${nextAutoAt(draft).toLocaleString()} words didn't run${!sampleFn ? " because Claude isn't available here" : Date.now() - notesFailAt < 10*60e3 ? " because the last attempt failed" : ""}. Select Review now to run it.</div>`
+    ? `<div class="empty"><b>No review yet.</b> The automatic review at ${nextAutoAt(draft).toLocaleString()} words didn't run${!sampleFn ? " because Claude isn't available here" : Date.now() - notesFailAt < 10*60e3 ? " because the last attempt failed" : ""}. Select Get editor's notes to run it.</div>`
     : `<div class="empty">No notes yet. Your first review runs automatically at ${nextAutoAt(draft).toLocaleString()} words.</div>`;
   else {
     body = `
@@ -2373,7 +2373,7 @@ function renderNotes(errMsg){
     const pend = E.filter(e => !e.status).length, acc = E.filter(e => e.status === "accepted").length, dec = E.filter(e => e.status === "declined").length;
     etBlock += `<div class="sec"><h3>Line edits <span class="chip ${pend ? "" : "keep"}">${pend} to review</span></h3>
       <p class="hint" style="margin:0 0 8px">${acc} accepted · ${dec} declined${E.some(e => e.status === "gone") ? " · some no longer match the text" : ""}</p>
-      ${pend ? (reviewOn ? `<button class="btn small" id="nRvExit">Back to writing</button>` : `<button class="btn small primary" id="nRv">Review edits in the draft</button>`) : ""}
+      ${pend ? (reviewOn ? `<button class="btn small" id="nRvExit">Back to writing</button>` : `<button class="btn small primary" id="nRv">Go through edits in the draft</button>`) : ""}
       ${pend ? `<ul class="whys">${E.filter(e => !e.status).map(e => `<li><span class="src">“${esc(e.find.length > 60 ? e.find.slice(0,57) + "…" : e.find)}”</span> ${esc(e.why || "")}</li>`).join("")}</ul>` : ""}</div>`;
   }
   const T = (N && N.typos || []).filter(t => t && t.wrong && t.wrong !== t.fix);
@@ -2383,7 +2383,7 @@ function renderNotes(errMsg){
   $("#nGo").onclick = () => runNotes(false);
   $("#doneFlag").onchange = e => {
     draft.doneFlag = e.target.checked;
-    if (draft.doneFlag && draft.pause && draft.pause.kind === "early") resumeTimer(draft, "Draft finished. The early pause has ended.");
+    if (draft.doneFlag && draft.pause && draft.pause.kind === "early") resumeTimer(draft, "Ready for review. The early pause has ended.");
     const now = Date.now();
     if (draft.doneFlag && !draft.doneAdj && !draft.complete && !draft.finishing && !(draft.arch && !draft.arch.met) && deadlineOf(draft) > now){
       draft.deadline = Math.max(now + 24*HR, weekOf(draft, now) - 12*HR);
@@ -2471,7 +2471,7 @@ function enterReview(){
   ed.querySelectorAll("[data-acc]").forEach(b => b.onclick = () => resolveEdit(+b.dataset.acc, true));
   ed.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => resolveEdit(+b.dataset.dec, false));
   applyLocks(); renderReviewBar(); renderNotes();
-  if (!placed){ toast("These edits no longer match your text. Select Review now for fresh ones."); exitReview(); }
+  if (!placed){ toast("These edits no longer match your text. Select Get editor's notes for fresh ones."); exitReview(); }
 }
 function resolveEdit(i, accept){
   const s = editor().querySelector(`.sug[data-i="${i}"]`), e = draft.notes.edits[i]; if (!s || !e) return;
@@ -2495,7 +2495,7 @@ function renderReviewBar(){
     <button class="btn small" id="rvAcc">Accept all</button><button class="btn small" id="rvDec">Decline all</button><button class="btn small primary" id="rvDone">Back to writing</button>`;
   if (reviewOn){ $("#rvAcc").onclick = () => resolveAll(true); $("#rvDec").onclick = () => resolveAll(false); $("#rvDone").onclick = () => exitReview(); }
   const n = pendingEdits().length, tb = $("#reviewBtn");
-  tb.hidden = !n || reviewOn; tb.textContent = `Review edits (${n})`;
+  tb.hidden = !n || reviewOn; tb.textContent = `Go through edits (${n})`;
 }
 
 /* =====================================================================
@@ -2581,7 +2581,7 @@ async function copyDraft(){
   const refs = $("#refs").innerText.trim();
   const text = docToText() + (refs ? "\n\n" + refs : "");
   try { await navigator.clipboard.writeText(text); toast("Copied as plain text"); }
-  catch { toast("Your browser blocked copying. Select the text and press Ctrl+C."); }
+  catch { toast("Couldn't copy. Select the text and press Ctrl+C."); }
 }
 
 function init(){

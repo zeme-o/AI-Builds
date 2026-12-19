@@ -123,7 +123,7 @@ for fid, lab in (("in-sit", "Situation"), ("in-loc", "Location"), ("in-emo", "Em
     need(m, "field " + fid)
     s = s.replace(m.group(0), f'<md-outlined-text-field id="{fid}" label="{lab}" placeholder="{m.group(1)}" autocomplete="off"></md-outlined-text-field>')
 R('<input type="checkbox" id="doneFlag" ${draft.doneFlag ? "checked" : ""} ${draft.complete ? "disabled" : ""}>',
-  '<md-checkbox id="doneFlag" touch-target="wrapper" aria-label="Draft finished" ${draft.doneFlag ? "checked" : ""} ${draft.complete ? "disabled" : ""}></md-checkbox>')
+  '<md-checkbox id="doneFlag" touch-target="wrapper" aria-label="Ready for review" ${draft.doneFlag ? "checked" : ""} ${draft.complete ? "disabled" : ""}></md-checkbox>')
 
 # ---- 5. Material Symbols (Rounded) instead of Phosphor ----
 SYM = {"hourglass":"hourglass","bolt":"bolt","plusclock":"more_time","plus":"add","flag":"flag","archive":"inventory_2",
@@ -139,7 +139,7 @@ s, n = re.subn(r'  <!-- Phosphor Icons \(Light\), MIT License -->\n(?:  <symbol[
 need(n == 1, "icon sprite")
 
 # ---- 6. view switch, and a warning if this page can't reach the account ----
-R('<a class="viewswitch" href="material.html" title="Same drafts in Google\'s Material Design 3 style">Material view</a>', '<a class="viewswitch" href="index.html" title="Back to the ink view (same drafts)">Ink view</a>')
-R('<main>', '<div class="acctwarn" id="acctWarn" hidden>This view can\'t reach your account, so anything you write here saves only in this browser. <a href="index.html">Go back to the ink view</a> to keep writing in your account.</div>\n<main>')
+R('<a class="viewswitch" href="material.html" title="Same drafts in Google\'s Material Design 3 style">Material view</a>', '<a class="viewswitch" href="index.html" title="Back to the desk view (same drafts)">Desk view</a>')
+R('<main>', '<div class="acctwarn" id="acctWarn" hidden>This view can\'t reach your account, so anything you write here saves only in this browser. <a href="index.html">Go back to the desk view</a> to keep writing in your account.</div>\n<main>')
 R('let storeKind = "browser";', 'let storeKind = "browser";\nsetTimeout(() => { const w = document.getElementById("acctWarn"); if (w) w.hidden = storeKind === "account"; }, 12000);')
 print(s, end="")
