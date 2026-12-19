@@ -36,7 +36,7 @@ def policy(html):
     connect = "connect-src 'self' https://api.github.com" if uses_scripts else "connect-src 'none'"
     return "; ".join([
         "default-src 'none'", script, "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob:",
-        "font-src 'self'", connect, "base-uri 'none'", "form-action 'none'", "object-src 'none'",
+        "font-src 'self' data:", connect, "base-uri 'none'", "form-action 'none'", "object-src 'none'",
         "frame-src 'none'", "worker-src 'none'", "manifest-src 'self'",
     ])
 
