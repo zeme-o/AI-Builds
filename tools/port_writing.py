@@ -38,6 +38,8 @@ def port(html):
     html = html[: m.start()] + line + STORE + html[m.end():]
     html = html.replace("<title>Prompt Desk</title>", "<title>Writing</title>", 1)
     html = re.sub(r'<h1 class="brand">Prompt Desk', '<h1 class="brand">Writing', html, count=1)
+    # The Material view (material.html) exists only on claude.ai; drop its link here.
+    html = re.sub(r'\s*<a class="viewswitch" href="material\.html"[^>]*>[^<]*</a>', "", html, count=1)
     html = re.sub(r'<link rel="preconnect" href="https://fonts\.g[^"]*"[^>]*>\n?', "", html)
     html = re.sub(r'<link href="https://fonts\.googleapis\.com/[^"]*" rel="stylesheet">',
                   '<link rel="stylesheet" href="../../vendor/fonts/desk-fonts.css">', html)
